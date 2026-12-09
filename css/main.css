@@ -4558,6 +4558,54 @@ main {
   border-color: rgba(200, 150, 62, 0.25);
 }
 
+.job-meta-pill.status-open {
+  background: #eaf5ee;
+  color: #1f6b3d;
+  border-color: rgba(31, 107, 61, 0.22);
+}
+
+.job-meta-pill.status-closed {
+  background: rgba(16, 25, 30, 0.06);
+  color: var(--color-text-muted);
+  border-color: rgba(16, 25, 30, 0.14);
+}
+
+.job-role-card.is-closed {
+  background: #faf9f6;
+  border-color: rgba(216, 213, 205, 0.75);
+  opacity: 0.78;
+}
+
+.job-role-card.is-closed:hover {
+  border-color: rgba(216, 213, 205, 0.75);
+  box-shadow: none;
+}
+
+.job-role-card.is-closed .job-responsibilities-list li::before {
+  color: var(--color-text-subtle);
+}
+
+.closed-roles-header {
+  max-width: 1040px;
+  margin: 56px auto 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.closed-roles-header h3 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 24px);
+  color: var(--color-ink);
+  margin: 0 0 8px;
+}
+
+.closed-roles-header p {
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
 .job-role-body {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -4644,6 +4692,19 @@ main {
 .job-apply-btn:hover {
   background: var(--color-warm);
   transform: translateY(-2px);
+}
+
+.job-apply-btn.is-closed {
+  background: rgba(16, 25, 30, 0.08);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  cursor: default;
+  pointer-events: none;
+}
+
+.job-apply-btn.is-closed:hover {
+  background: rgba(16, 25, 30, 0.08);
+  transform: none;
 }
 
 /* How to Apply Guide Box */
