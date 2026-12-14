@@ -15,19 +15,39 @@
     </image:image>
   </url>
 
-  <!-- 11 Core Services Catalog -->
+  <!-- Core Practices Hub -->
   <url>
     <loc>https://duotek.ae/services</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://duotek.ae/assets/images/service-infrastructure-hero.webp</image:loc>
+      <image:title>Duotek IT, ELV and Software Practices Dubai</image:title>
+    </image:image>
+  </url>
+
+  <!-- IT Services & Managed Support -->
+  <url>
+    <loc>https://duotek.ae/it-services</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://duotek.ae/assets/images/service-amc-v2.webp</image:loc>
       <image:title>IT Annual Maintenance Contract Services Dubai</image:title>
     </image:image>
+  </url>
+
+  <!-- ELV, Security & Smart Building Systems -->
+  <url>
+    <loc>https://duotek.ae/elv-services</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://duotek.ae/assets/images/service-cabling.webp</image:loc>
-      <image:title>Structured Cabling Cat6 and Server Rack Installation</image:title>
+      <image:title>Structured Cabling Cat6 and ELV Security Systems Dubai</image:title>
     </image:image>
   </url>
 

@@ -6,7 +6,9 @@
 export class CatalogController {
   constructor() {
     this.filterButtons = [...document.querySelectorAll('[data-filter]')];
-    this.cards = [...document.querySelectorAll('.catalog-card')];
+    this.cards = [...document.querySelectorAll('.catalog-card, .service-modern-card')];
+    this.groups = [...document.querySelectorAll('.catalog-group')];
+    this.cardTimers = new WeakMap();
     this.init();
   }
 
@@ -17,30 +19,64 @@ export class CatalogController {
       btn.addEventListener('click', () => {
         const category = btn.dataset.filter;
 
-        this.filterButtons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        this.filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
 
         this.filterCards(category);
       });
     });
   }
 
-  filterCards(category) {
+  matchesFilter(card, filter) {
+    if (filter === 'all') return true;
+    return card.dataset.category === filter || card.dataset.subcategory === filter;
+  }
+
+  filterCards(filter) {
     this.cards.forEach((card) => {
-      const cardCategory = card.dataset.category;
-      if (category === 'all' || cardCategory === category) {
+      const pending = this.cardTimers.get(card);
+      if (pending) {
+        clearTimeout(pending);
+        this.cardTimers.delete(card);
+      }
+
+      if (this.matchesFilter(card, filter)) {
         card.style.display = 'flex';
-        setTimeout(() => {
+        const t = setTimeout(() => {
           card.style.opacity = '1';
           card.style.transform = 'translateY(0)';
-        }, 30);
+        }, 20);
+        this.cardTimers.set(card, t);
       } else {
         card.style.opacity = '0';
         card.style.transform = 'translateY(10px)';
-        setTimeout(() => {
+        const t = setTimeout(() => {
           card.style.display = 'none';
-        }, 200);
+        }, 180);
+        this.cardTimers.set(card, t);
       }
     });
+
+    this.groups.forEach((group, idx) => {
+      const groupCards = [...group.querySelectorAll('.catalog-card')];
+      const hasMatch = groupCards.some((card) => this.matchesFilter(card, filter));
+      group.style.display = hasMatch ? 'block' : 'none';
+      if (hasMatch && filter !== 'all') {
+        group.style.marginTop = '0';
+        group.style.paddingTop = '0';
+        group.style.borderTop = 'none';
+      } else if (hasMatch && idx > 0) {
+        group.style.marginTop = '';
+        group.style.paddingTop = '';
+        group.style.borderTop = '';
+      }
+    });
+
+    if (window.ScrollTrigger) {
+      setTimeout(() => window.ScrollTrigger.refresh(), 220);
+    }
   }
 }

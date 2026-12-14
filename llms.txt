@@ -9,7 +9,9 @@ Duotek Group was established in Dubai in 2015. The company helps businesses and 
 ## Primary Pages
 
 - [Home](https://duotek.ae/): Overview of Duotek's IT, ELV, automation, security, communications, and software capabilities.
-- [IT & ELV Services](https://duotek.ae/services): Detailed service scopes and project enquiry options across 11 IT & ELV infrastructure areas.
+- [Services Overview](https://duotek.ae/services): Overview hub connecting Duotek's IT Services, ELV Systems, and Custom Software practices.
+- [IT Services](https://duotek.ae/it-services): Managed IT AMC support, business networking, server setup, and Microsoft 365 / Google Workspace email.
+- [ELV Systems](https://duotek.ae/elv-services): Cat6/Cat6A structured cabling, server racks, IP telephony, 3CX PBX, CCTV surveillance, biometric access control, and smart automation.
 - [Software](https://duotek.ae/software): Bespoke web applications, iOS/Android mobile apps, client portals, APIs, and business automation in Dubai.
 - [About](https://duotek.ae/about): Company background, delivery approach, industries served, and selected client relationships.
 - [Careers](https://duotek.ae/careers): Technology careers, open positions (Outdoor Sales Executive, Sales & Marketing Executive, IT Sales Executive), and CV submissions to sales@duotek.ae / info@duotek.ae.

@@ -130,6 +130,7 @@ export const corePillars = [
 
 export const allServicesCatalog = [
   {
+    practice: 'IT Services',
     category: 'IT Support & Systems',
     code: 'A',
     title: 'IT AMC – Annual Maintenance Contract',
@@ -147,6 +148,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Infrastructure & Cabling',
     code: 'B',
     title: 'Structured Cabling Solutions',
@@ -167,6 +169,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Infrastructure & Cabling',
     code: 'C',
     title: 'Network Rack Installation & Management',
@@ -187,6 +190,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Business Communication',
     code: 'D',
     title: 'IP Telephony & Business Phone Systems',
@@ -206,6 +210,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Business Communication',
     code: 'E',
     title: '3CX IP PBX Solutions',
@@ -227,6 +232,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Security & Access',
     code: 'F',
     title: 'CCTV Surveillance Systems',
@@ -247,6 +253,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Security & Access',
     code: 'G',
     title: 'Access Control Systems',
@@ -268,6 +275,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'ELV Systems',
     category: 'Smart Automation',
     code: 'H',
     title: 'Home Automation & Smart Solutions',
@@ -288,6 +296,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'IT Services',
     category: 'IT Support & Systems',
     code: 'I',
     title: 'Server Installation & Configuration',
@@ -310,6 +319,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'IT Services',
     category: 'IT Support & Systems',
     code: 'J',
     title: 'Business Email Solutions & Configuration',
@@ -330,6 +340,7 @@ export const allServicesCatalog = [
     ]
   },
   {
+    practice: 'IT Services',
     category: 'Infrastructure & Cabling',
     code: 'K',
     title: 'IT Networking Solutions',
