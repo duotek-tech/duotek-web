@@ -4,8 +4,8 @@
 
 - Canonical GitHub repository: `https://github.com/nadeerep07/duotek-web.git`. The former `duotek-preview` URL redirects to this same repository; it is not a separate repository.
 - Before migration promotion, `main` pointed to legacy HTML/CSS/JavaScript commit `d11b5722b5bf81fce4d7b13c59a0058ceeb14e3d`. It is preserved by annotated tag `duotek-legacy-main-before-nextjs-2026-12-15`. This is a backup of the GitHub `main` commit only; it is not represented as the live Hostinger commit.
-- The Next.js migration source and workflow are committed on `feature/nextjs-stitch-redesign` and are intended to be reviewed and merged into `main`. The `main` source branch is the only workflow input; the `production` branch is generated static output.
-- No `production` deployment branch or deployment workflow existed before this migration was promoted. The Hostinger-connected branch and exact live commit were not independently confirmed. Verify them in Hostinger deployment history before changing any branch settings. Do not assume the tagged legacy GitHub commit is the live Hostinger commit.
+- The migration branch `feature/nextjs-stitch-redesign` is pushed. A regular merge commit (`7a9d2a165a0032b41ffea6cc9af62efd281ebb1`) is prepared on local `main`, retaining the existing history, but has not been pushed because Hostinger's existing `main` auto-deployment status has not been verified. GitHub `origin/main` remains at the preserved legacy commit until that is safe to push. The `main` source branch is the workflow input; `production` is reserved for generated static output.
+- The deployment workflow is included in the pushed feature branch and prepared local merge, but is not yet available on GitHub `main`. The `production` deployment branch has not been created. The Hostinger-connected branch and exact live commit were not independently confirmed. Verify Hostinger's Auto-deployment status before pushing the source merge to `main`; do not assume the tagged legacy GitHub commit is the live Hostinger commit.
 
 The workflow intentionally does not deploy by default. A push to `main` is skipped unless the repository variable `HOSTINGER_AUTODEPLOY_ENABLED` is set to `true`. A manual dispatch requires `approve_production: true`. It also runs only when dispatched from `main`. The `production` GitHub Environment can add a further review gate.
 
@@ -28,7 +28,7 @@ The workflow writes the triggering source SHA, workflow run ID and run URL into 
 2. Keep `HOSTINGER_AUTODEPLOY_ENABLED` unset (or false) until production automation is explicitly authorized. To authorize automatic deployment on future `main` pushes, set it as a repository Actions variable to the exact string `true`. Manual dispatch is separate and requires checking the explicit production confirmation input.
 3. Allow the workflow's `GITHUB_TOKEN` to write repository contents. Do not add Hostinger passwords, API tokens or `.env` values as workflow secrets: the workflow publishes through the same Git repository only.
 4. If `production` has branch protection, configure it so this workflow can create/update the branch. Preserve commits; do not configure force-push as the deployment mechanism.
-5. The complete Next.js migration source and workflow must be merged into `main` before Actions can run. The prepared source commit is on `feature/nextjs-stitch-redesign`; merge it through the reviewed, non-force-push path. Do not enable automatic deployment until explicitly authorized.
+5. The reviewed merge is prepared locally. Before pushing it to `main`, verify Hostinger Auto-deployment is paused for the current `main` connection. Automatic GitHub Actions deployment remains unauthorized; do not set `HOSTINGER_AUTODEPLOY_ENABLED` to `true` until separately approved.
 
 ## Preserve the existing live release first
 
