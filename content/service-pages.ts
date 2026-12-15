@@ -1,0 +1,119 @@
+import { allServicesCatalog } from "./services";
+
+const servicePaths: Record<string, string> = {
+  A: "/it-services/it-amc/",
+  B: "/elv-services/structured-cabling/",
+  C: "/elv-services/network-racks/",
+  D: "/elv-services/ip-telephony/",
+  E: "/elv-services/3cx/",
+  F: "/elv-services/cctv/",
+  G: "/elv-services/access-control/",
+  H: "/elv-services/smart-automation/",
+  I: "/it-services/server-installation/",
+  J: "/it-services/business-email/",
+  K: "/it-services/networking/",
+};
+
+const serviceVisuals: Record<string, { image: string; alt: string }> = {
+  A: { image: "/images/service-amc-v2.webp", alt: "Network equipment in a maintained enterprise IT environment" },
+  B: { image: "/images/service-cabling.webp", alt: "Organized structured cabling and network cabinet installation" },
+  C: { image: "/images/service-infrastructure-hero.webp", alt: "Network racks installed in a commercial infrastructure room" },
+  D: { image: "/images/service-telephony.webp", alt: "Business IP phone equipment for office communications" },
+  E: { image: "/images/telephony-options/telephony-03.webp", alt: "IP telephony equipment in an office setting" },
+  F: { image: "/images/service-security-v2.webp", alt: "Commercial CCTV and security monitoring environment" },
+  G: { image: "/images/service-security.webp", alt: "Electronic access and security technology" },
+  H: { image: "/images/service-automation-v2.webp", alt: "Lighting and smart building controls in an interior" },
+  I: { image: "/images/service-amc.webp", alt: "Server infrastructure being configured in a business environment" },
+  J: { image: "/images/service-cloud.webp", alt: "Business email and cloud collaboration environment" },
+  K: { image: "/images/industry-logistics.webp", alt: "Commercial network infrastructure supporting a facility" },
+};
+
+const serviceSecondaryVisuals: Record<string, { secondaryImage: string; secondaryAlt: string }> = {
+  A: { secondaryImage: "/images/service-infrastructure-hero.webp", secondaryAlt: "A separate view of commercial server infrastructure" },
+  B: { secondaryImage: "/images/service-infrastructure-hero.webp", secondaryAlt: "Network equipment room supporting structured cabling" },
+  C: { secondaryImage: "/images/service-cabling.webp", secondaryAlt: "Patch panels and organized data cabling" },
+  D: { secondaryImage: "/images/telephony-options/telephony-03.webp", secondaryAlt: "Business communication equipment" },
+  E: { secondaryImage: "/images/service-telephony.webp", secondaryAlt: "Office IP telephony system" },
+  F: { secondaryImage: "/images/industry-commercial-building.webp", secondaryAlt: "Commercial premises for surveillance planning" },
+  G: { secondaryImage: "/images/service-cabling.webp", secondaryAlt: "Building infrastructure coordinated with access systems" },
+  H: { secondaryImage: "/images/industry-office.webp", secondaryAlt: "Office environment for smart control planning" },
+  I: { secondaryImage: "/images/service-amc-v2.webp", secondaryAlt: "Enterprise infrastructure in a managed IT environment" },
+  J: { secondaryImage: "/images/service-software.webp", secondaryAlt: "Business software and cloud workspace" },
+  K: { secondaryImage: "/images/service-infrastructure-hero.webp", secondaryAlt: "Enterprise networking equipment in a commercial facility" },
+};
+
+const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> = {
+  A: [
+    { question: "How is an IT AMC scope defined?", answer: "The scope is agreed around the covered locations, users, devices, business systems, maintenance tasks and support arrangements." },
+    { question: "Can the contract cover both preventive and reported support?", answer: "Preventive checks and support for reported issues can be discussed. Visit frequency, channels, covered work and exclusions should be confirmed in the agreement." },
+  ],
+  B: [
+    { question: "How do I choose between Cat6 and Cat6A?", answer: "Consider the applications, link lengths, connected equipment, pathway space and future capacity. The complete channel should be specified and verified as a system." },
+    { question: "Are outlets and patch panels labelled and tested?", answer: "Termination, labeling and project-specific connectivity verification can be included in the agreed installation scope." },
+  ],
+  C: [
+    { question: "What size network rack does a site need?", answer: "Rack size depends on equipment units, patching, power distribution, cable management, ventilation and room clearances. A site review helps establish capacity." },
+    { question: "Can an existing network rack be reorganized?", answer: "Existing cabinets can be reviewed for equipment layout, cable dressing, labels and access before cleanup or changes are agreed." },
+  ],
+  D: [
+    { question: "Can IP telephony support staff working remotely?", answer: "Compatible systems can be configured with remote extensions or softphone clients when the network, security and service requirements support them." },
+    { question: "Can call routing be changed for different business hours?", answer: "Call flows, extensions, hunt groups, voicemail and operating schedules can be configured within the selected system scope." },
+  ],
+  E: [
+    { question: "Can 3CX be hosted on-site or in the cloud?", answer: "Deployment options depend on the organization's hosting, licensing, connectivity and support requirements. These are reviewed before implementation." },
+    { question: "Can 3CX include queues and a digital receptionist?", answer: "Compatible 3CX configurations can include IVR, ring groups, queues, business-hour routing and desktop or mobile softphones." },
+  ],
+  F: [
+    { question: "How are CCTV camera positions selected?", answer: "Planning considers entrances, areas of interest, viewing angles, lighting, cabling routes and the operational purpose of each camera." },
+    { question: "Can the system include recording and remote viewing?", answer: "The agreed setup can include recorder configuration, storage sizing, playback and authorized remote access, subject to the selected equipment and site requirements." },
+  ],
+  G: [
+    { question: "What access credentials can a system use?", answer: "Depending on the selected readers and controllers, credentials can include cards, PINs or supported biometric methods. Door hardware and permissions are scoped per site." },
+    { question: "Can access control be planned alongside CCTV?", answer: "Compatible access and surveillance requirements can be coordinated during site planning, including locations, network connectivity and operating needs." },
+  ],
+  H: [
+    { question: "Which controls can smart automation bring together?", answer: "The scope may include compatible lighting, climate, blinds, sensors and control interfaces for selected rooms or operating scenes." },
+    { question: "Can existing automation be adjusted?", answer: "Existing devices and control protocols can be reviewed first. Changes depend on compatibility, condition and the intended operation." },
+  ],
+  I: [
+    { question: "What is covered in server installation?", answer: "A project can include hardware placement, operating-system setup, identity or directory services, storage, network settings and backup configuration as agreed." },
+    { question: "Does server deployment include backup planning?", answer: "Backup requirements can be reviewed alongside workloads, retention, storage, recovery objectives and the customer's existing systems." },
+  ],
+  J: [
+    { question: "Can business email move to Microsoft 365 or Google Workspace?", answer: "Migration planning can cover mailboxes, domains, DNS records, client setup and user guidance, depending on the current provider and data requirements." },
+    { question: "Which domain records are needed for business email?", answer: "MX and provider-required authentication records such as SPF, DKIM and DMARC may be configured and checked as part of the agreed email setup." },
+  ],
+  K: [
+    { question: "Can an office network include wired and wireless access?", answer: "Planning can cover switches, access points, cabling, coverage, capacity and user requirements across the site." },
+    { question: "Can staff, voice and CCTV traffic be separated?", answer: "Network segmentation can be planned using supported VLANs and security policies, subject to the equipment and the customer's operational requirements." },
+  ],
+};
+
+const detail: Record<string, { title: string; description: string; intro: string; needs: string[]; deliverables: string[]; benefit: string }> = {
+  A: { title: "IT AMC support for Dubai businesses", description: "Preventive IT maintenance and responsive technical support for business devices, users and office systems in Dubai.", intro: "An IT Annual Maintenance Contract gives a business a defined way to maintain everyday IT systems and request support. Duotek scopes the arrangement around the devices, users and operational requirements at each site.", needs: ["Recurring device or user issues", "Unplanned maintenance and unclear ownership", "Limited visibility into equipment health", "A need for an agreed support scope"], deliverables: ["Preventive checks for covered systems", "Hardware, software and user support within the agreed scope", "Network and connectivity troubleshooting", "Service records and maintenance recommendations"], benefit: "A documented support arrangement helps teams understand what is covered and gives maintenance a regular place in the operating routine." },
+  B: { title: "Structured cabling in Dubai", description: "Cat6 and Cat6A data and voice cabling design and installation for offices, fit-outs and commercial buildings.", intro: "Structured cabling is the physical pathway for reliable business connectivity. Duotek plans and installs copper data and voice links with clear termination, labeling and project-specific verification.", needs: ["New office fit-out or building handover", "Unlabeled outlets and patch panels", "Moves, adds or changes to network points", "Existing cabling that needs inspection or rectification"], deliverables: ["Cat6/Cat6A data and voice runs", "RJ45 outlets, faceplates and keystone terminations", "Patch panel installation and cable dressing", "Labels and project-specific connectivity verification"], benefit: "Consistent labeling and organized termination make the physical network easier to understand, maintain and extend." },
+  C: { title: "Network rack installation and management", description: "Network rack planning, installation, cable dressing and equipment organization for commercial IT environments.", intro: "A well-planned rack supports safe access and clearer maintenance. Duotek installs and organizes wall-mounted or floor-standing cabinets around equipment, cable routes, power distribution and available space.", needs: ["A new server or communications room", "Crowded racks and difficult maintenance access", "Unlabeled or untidy patching", "Equipment changes or a rack relocation"], deliverables: ["Rack layout and cabinet installation", "Mounting of switches, routers and patch panels", "Cable management and port labeling", "PDU placement and rack documentation"], benefit: "A documented, serviceable rack helps teams identify connections and work around installed equipment more confidently." },
+  D: { title: "IP telephony for business teams", description: "IP phone systems, SIP configuration and business call routing for offices and distributed teams.", intro: "IP telephony carries business calls over a managed network. Duotek configures compatible desk phones, extensions, SIP connectivity and call handling to fit the way a team receives and routes calls.", needs: ["A phone system for a new office", "Changing extension or call-routing requirements", "Remote staff needing business calling", "A legacy PBX that needs review"], deliverables: ["IP phone deployment and extension setup", "SIP trunk and dial-plan configuration", "Call routing, hunt groups and IVR", "Voicemail and remote extension setup"], benefit: "A clearly configured phone system makes call flows easier for staff to use and administrators to maintain." },
+  E: { title: "3CX IP PBX solutions in the UAE", description: "3CX deployment, SIP trunk configuration, extensions, queues and softphone setup for business communications.", intro: "Duotek supports 3CX installations for organizations looking to manage office and remote calling through an IP PBX. Deployment options, licensing and integrations depend on the project requirements.", needs: ["A centralized business phone platform", "Extensions for on-site and remote teams", "Call queues or a digital receptionist", "A PBX upgrade or configuration review"], deliverables: ["3CX deployment and extension management", "SIP trunk and compatible phone provisioning", "IVR, ring groups and business-hour routing", "Desktop and mobile softphone configuration"], benefit: "A single, planned call flow gives teams and administrators a clearer view of how calls are handled." },
+  F: { title: "CCTV surveillance systems in Dubai", description: "IP camera, NVR, storage and remote viewing systems planned for commercial premises in Dubai.", intro: "A useful CCTV system starts with the areas and events a business needs to observe. Duotek coordinates camera locations, network connectivity, recording storage and access to the system within the project scope.", needs: ["Coverage gaps at entrances or work areas", "New premises or fit-out requirements", "Existing camera or recorder issues", "A need to review storage and remote access"], deliverables: ["Camera position and field-of-view planning", "IP cameras, cabling and PoE connectivity", "NVR configuration and storage sizing", "Recording, playback and authorized remote-view setup"], benefit: "Planning camera views and recording needs together can make the installed system more useful for day-to-day review." },
+  G: { title: "Access control systems for commercial premises", description: "Door readers, credentials, controllers and access schedules for offices and controlled areas.", intro: "Access control manages entry according to a site's doors, users and operating routines. Duotek installs compatible readers, controllers and door hardware, then configures credentials and access rules around the agreed requirements.", needs: ["Controlled access to offices or server rooms", "Credential changes for staff and visitors", "A new fit-out requiring secured doors", "Integration planning alongside CCTV"], deliverables: ["Reader, controller and door hardware coordination", "RFID, PIN or supported biometric terminals", "Credential enrollment and permission setup", "Time schedules, testing and handover"], benefit: "Clear permissions and a maintained access record help operators manage who can enter designated areas." },
+  H: { title: "Smart automation for connected spaces", description: "Practical lighting, climate, blind and control integrations for residential and commercial environments.", intro: "Smart automation connects selected controls around how a space is used. Duotek configures compatible lighting, climate, blind and control systems for the intended rooms and operating scenes.", needs: ["Lighting or climate controls across multiple areas", "A new home or executive-office fit-out", "A desire to coordinate supported devices", "Existing automation needing adjustments"], deliverables: ["Control and scene requirements review", "Compatible lighting, thermostat and blind control", "Touch panel or mobile application setup", "Testing and commissioning of agreed scenes"], benefit: "Purposeful scenes bring frequently used controls together while keeping manual operation understandable." },
+  I: { title: "Server installation and configuration", description: "Business server deployment, Windows Server configuration, directory services, storage and backup planning.", intro: "Server infrastructure supports shared files, identity and business applications. Duotek plans the hardware and core configuration around the organization’s user, storage, network and backup requirements.", needs: ["A new server or hardware refresh", "Centralized user and device administration", "Shared storage and permissions", "A need to review backup and recovery"], deliverables: ["Rackmount or virtual server setup", "Operating-system installation and baseline configuration", "Directory, DNS, DHCP and file services as scoped", "Backup configuration and recovery checks"], benefit: "A documented server setup gives administrators a clearer foundation for routine maintenance and future changes." },
+  J: { title: "Business email solutions and configuration", description: "Microsoft 365 and Google Workspace business email setup, domain configuration and mailbox migration support.", intro: "Business email combines hosted mailboxes with domain records and user configuration. Duotek assists with Microsoft 365 or Google Workspace deployment, mailbox setup and authentication records for the customer’s domain.", needs: ["A new domain or email platform", "Mailbox setup for staff and departments", "Migration from a previous provider", "Email deliverability or authentication issues"], deliverables: ["Tenant and mailbox configuration", "Domain and MX record setup", "SPF, DKIM and DMARC configuration where supported", "Client setup, migration planning and user guidance"], benefit: "Correctly configured domain records and accounts support more reliable business email administration." },
+  K: { title: "Enterprise networking solutions in Dubai", description: "LAN, WAN, business Wi-Fi, managed switching, VLANs, firewalls and VPN connectivity for UAE organizations.", intro: "Business networking connects users, devices and sites. Duotek plans wired and wireless infrastructure, switching, routing and network security around the capacity and access requirements of the environment.", needs: ["Unreliable Wi-Fi or network coverage", "A new office or multi-area deployment", "Segmentation between voice, CCTV and staff traffic", "Internet failover or secure site connectivity"], deliverables: ["LAN/WAN and Wi-Fi planning", "Managed switches, routers and access points", "VLAN, firewall and VPN configuration as scoped", "Network documentation and topology records"], benefit: "A clearly planned network makes it easier to understand how devices connect and where future capacity may be needed." },
+};
+
+export const services = allServicesCatalog.map((service) => {
+  const path = servicePaths[service.code];
+  const additional = detail[service.code];
+  const visual = serviceVisuals[service.code];
+  const secondaryVisual = serviceSecondaryVisuals[service.code];
+  const faqs = serviceFaqs[service.code];
+  if (!path || !additional || !visual || !secondaryVisual || !faqs) throw new Error(`Missing service page data for ${service.code}`);
+  return { ...service, ...additional, ...visual, ...secondaryVisual, faqs, path, slug: path.split("/").filter(Boolean).at(-1)! };
+});
+
+export type ServicePage = (typeof services)[number];
+export const itServices = services.filter((service) => service.practice === "IT Services");
+export const elvServices = services.filter((service) => service.practice === "ELV Systems");
+export function serviceBySlug(slug: string) { return services.find((service) => service.slug === slug); }

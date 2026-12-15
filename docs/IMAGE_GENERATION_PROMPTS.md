@@ -1,0 +1,9 @@
+# Image generation prompts and Canva capability notes
+
+Canva MCP was inspected. Existing designs include “Duotek Beyond Connectivity” and “Duotek homepage website”; the connected account exposed image generation and video creation capabilities, but no media export/download tool was available in the inspected toolset. No existing Canva design was modified, no Canva media was generated or exported in this pass, and no paid credits were purchased. Existing Duotek design links: [Beyond Connectivity](https://www.canva.com/d/Xdhh35sTdUQXda4), [homepage design](https://www.canva.com/d/FC_8n8FIM_DYuKw), [prior storyboard](https://canva.link/ysyxiuwolob5wjc).
+
+The current website uses local repository assets. Where replacement media is needed, use distinct prompts in this shared art direction:
+
+> Photorealistic editorial photograph for a premium UAE commercial technology company website. Show [specific real infrastructure subject] inside a believable contemporary Dubai commercial environment. Warm natural daylight, graphite equipment, precise copper-orange details only where physically plausible, clean materials, architectural composition, professional lens perspective, restrained contrast, ample negative space at [side] for layout, [16:9 / 4:5] crop. No readable signage, no logos, no watermark, no holograms, no cyberpunk lighting, no tangled or impossible cabling, no fabricated people presented as Duotek staff, no text embedded in image.
+
+Generate one prompt per use: enterprise server room hero; labeled patch panel/cable organization; office access-control entrance; corporate boardroom; healthcare IT environment; logistics facility; retail checkout/back office; hospitality building; software engineering workstation. Treat generated images as illustrative only. Export availability and costs must be confirmed before using Canva outputs; do not assume preview URLs are downloadable assets.

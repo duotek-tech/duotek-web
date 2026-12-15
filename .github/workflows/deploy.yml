@@ -1,0 +1,129 @@
+name: Build and publish Hostinger static site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      approve_production:
+        description: Confirm that this run may publish to the Hostinger production branch
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: duotek-hostinger-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    if: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'push' && vars.HOSTINGER_AUTODEPLOY_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.approve_production)) }}
+    runs-on: ubuntu-latest
+    environment:
+      name: hostinger-production
+    steps:
+      - name: Check out the source branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Lint source
+        run: npm run lint
+
+      - name: Typecheck source
+        run: npm run typecheck
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Validate exported site and deployment-only contents
+        run: |
+          npm test
+          node --input-type=module <<'NODE'
+          import { readdir, access, readFile } from 'node:fs/promises';
+          import path from 'node:path';
+
+          const root = path.resolve('out');
+          for (const file of ['index.html', '404.html', 'sitemap.xml', 'robots.txt', '.htaccess']) {
+            await access(path.join(root, file));
+          }
+          const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+          const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+
+          const prohibitedRootItems = new Set(['.github', '.git', '.gitignore', '.env', 'node_modules', 'docs', 'scripts', 'app', 'components', 'content', 'lib', 'package.json', 'package-lock.json', 'tsconfig.json', 'next.config.ts', 'next-env.d.ts', 'postcss.config.mjs', 'eslint.config.mjs', 'README.md', 'AGENTS.md']);
+          const rootItems = await readdir(root);
+          const leaked = rootItems.filter((item) => prohibitedRootItems.has(item));
+          if (leaked.length) throw new Error(`Source/development files found in export: ${leaked.join(', ')}`);
+
+          async function walk(directory) {
+            const files = [];
+            for (const entry of await readdir(directory, { withFileTypes: true })) {
+              const target = path.join(directory, entry.name);
+              if (entry.isDirectory()) files.push(...await walk(target));
+              else files.push(target);
+            }
+            return files;
+          }
+          const routeFiles = (await walk(root)).filter((file) => file.endsWith(`${path.sep}index.html`));
+          const generatedRoutes = new Set(routeFiles.map((file) => {
+            const relative = path.relative(root, path.dirname(file)).split(path.sep).join('/');
+            return !relative || relative === '.' ? '/' : `/${relative}/`;
+          }).filter((route) => route !== '/404/' && route !== '/_not-found/'));
+          const sitemapRoutes = new Set(urls.map((url) => new URL(url).pathname));
+          if (generatedRoutes.size !== sitemapRoutes.size || [...generatedRoutes].some((route) => !sitemapRoutes.has(route))) {
+            throw new Error(`Sitemap inventory (${sitemapRoutes.size}) does not match generated canonical page inventory (${generatedRoutes.size})`);
+          }
+          const leakedSecrets = (await walk(root)).filter((file) => /(^|\/)\.env(?:\.|$)/i.test(file) || /(^|\/)\.git(?:\/|$)/i.test(file));
+          if (leakedSecrets.length) throw new Error(`Environment or Git files found in export: ${leakedSecrets.join(', ')}`);
+          NODE
+
+      - name: Record source commit in static release
+        run: |
+          printf 'source_commit=%s\nworkflow_run=%s\nworkflow_run_url=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > out/RELEASE.txt
+
+      - name: Publish only out/ to the production branch
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          deploy_tree="$RUNNER_TEMP/duotek-production-tree"
+          mkdir -p "$deploy_tree"
+          cp -a out/. "$deploy_tree/"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            git fetch origin production
+            git switch --force-create production refs/remotes/origin/production
+          else
+            git switch --orphan production
+          fi
+
+          # Remove the previous tracked export so files deleted from a new build
+          # cannot survive as stale production content. Then copy every exported
+          # file, including dotfiles such as .htaccess.
+          git rm -rf --ignore-unmatch .
+          git clean -fdx
+          cp -a "$deploy_tree/." .
+          git add --all
+          git add --force .htaccess
+          git commit -m "Deploy static site from $GITHUB_SHA"
+          git push origin HEAD:production
