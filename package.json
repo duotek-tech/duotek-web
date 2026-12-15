@@ -1,19 +1,39 @@
 {
-  "name": "duotek-human-editorial",
-  "version": "1.0.0",
-  "description": "Duotek website — Human by Design editorial direction",
+  "name": "duotek-group-website",
+  "version": "2.0.0",
   "private": true,
+  "description": "Duotek Group — IT, ELV and software engineering in Dubai",
   "scripts": {
-    "dev": "npx -y serve . -l 3000",
-    "start": "npx -y serve . -l 3000"
+    "predev": "node scripts/prepare-public.mjs",
+    "dev": "next dev --webpack",
+    "prebuild": "node scripts/prepare-public.mjs",
+    "build": "next build --webpack",
+    "start": "node scripts/serve-export.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app components content lib scripts",
+    "test": "node scripts/check-export.mjs",
+    "verify:historical-urls": "node scripts/verify-historical-urls.mjs",
+    "verify:browser": "node scripts/release-browser-check.mjs",
+    "verify:lighthouse": "node scripts/release-lighthouse.mjs"
   },
-  "keywords": [
-    "duotek",
-    "dubai",
-    "editorial-web-design",
-    "gsap",
-    "lenis"
-  ],
-  "author": "Duotek",
-  "license": "UNLICENSED"
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.1",
+    "lighthouse": "^13.8.0",
+    "playwright": "^1.66.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
 }

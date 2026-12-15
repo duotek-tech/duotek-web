@@ -1,0 +1,9 @@
+# Robots.txt for Duotek Group (DUOTEK Information Technologies LLC)
+# Official Website: https://duotek.ae/
+
+User-agent: *
+Allow: /
+
+# Sitemaps & LLM Context
+Sitemap: https://duotek.ae/sitemap.xml
+# LLM Context: https://duotek.ae/llms.txt

@@ -1,73 +1,36 @@
-# Duotek — Human by Design Website
+# Duotek Group website
 
-Client-approved production website built on the **Human Editorial** design direction (Concept 02) from the interactive preview concepts.
+Next.js App Router website for Duotek Group, built for static export to Hostinger Apache. The public brand is Duotek Group; the legal company is DUOTEK Information Technologies LLC.
 
----
+## Local development
 
-## 📁 Project Structure
-
-```
-duotek-client-preview/
-├── index.html                   # Clean, semantic HTML5 entrypoint
-├── css/
-│   ├── variables.css            # Design tokens (warm identity, typography, glassmorphism)
-│   ├── base.css                 # Reset, typography baselines, accessible motion queries
-│   ├── layout.css               # Header, split stage grid (56% text / 44% sticky photo), mobile
-│   ├── components.css           # Progress indicator, contact modal, floating badges
-│   └── main.css                 # Master stylesheet import
-├── js/
-│   ├── data/
-│   │   └── services.js          # Structured service records (AMC, Cloud, Security, etc.)
-│   ├── modules/
-│   │   ├── editorial.js         # Sticky split-screen stage controller & photo cross-fades
-│   │   ├── scroll.js            # GSAP ScrollTrigger & Lenis smooth scroll orchestrator
-│   │   └── modal.js             # Accessible contact dialog & direct inquiry controller
-│   └── main.js                  # Application initialization
-├── assets/
-│   ├── icons/
-│   │   └── favicon.svg          # Brand SVG favicon
-│   └── images/
-│       ├── hero-workspace.webp  # Hero contemporary technology workspace
-│       ├── service-amc.webp     # Annual Maintenance Contract visual
-│       ├── service-cloud.webp   # Cloud Solutions visual
-│       ├── service-security.webp# Security Systems visual
-│       ├── service-automation.webp# Home Automation visual
-│       └── service-web.webp     # Web Designing visual
-└── package.json                 # Optional local dev scripts
-```
-
----
-
-## 🎨 Design System Specifications
-
-- **Design Philosophy**: *"Human by design"* — warm, editorial, tactile technology.
-- **Color Palette**:
-  - Background: `#f3f0eb` (Warm editorial linen)
-  - Card & Surfaces: `#f7f5f0d9` (Glassmorphic 22px blur)
-  - Ink: `#10191e` / `#182126`
-  - Accent: `#e77947` (Warm orange-amber)
-  - Gradient: `linear-gradient(95deg, #e6932a, #e7744d, #dba79c)`
-- **Typography**:
-  - Display: **Manrope** (800 / 700 / 600)
-  - Body: **DM Sans** (400 / 500 / 700)
-- **Interactions**:
-  - Sticky split-stage with cross-fading imagery and Ken Burns scale transitions
-  - GSAP typography scrub reveal staggers
-  - Lenis smooth momentum wheel scrolling
-  - Inline mobile imagery with responsive card layout
-
----
-
-## 🚀 Running Locally
-
-You can open `index.html` directly in any modern browser, or run a local static server:
+Requires Node.js 20.9 or later.
 
 ```bash
-# Using Python:
-python3 -m http.server 3000
-
-# Or using npx:
+npm install
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) to preview.
+## Production export
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm test
+```
+
+The static website is written to `out/`. Upload the contents of that directory to the Apache document root. It includes `.htaccess`, `404.html`, `robots.txt`, `sitemap.xml` and `llms.txt`. `npm start` serves the exported output locally for a simple smoke check.
+
+## Architecture
+
+- `app/`: statically generated routes and metadata.
+- `components/`: shared layout, motion, forms and page compositions.
+- `content/`: centralized company, service and article data.
+- `public/images/`: approved local site imagery and client marks.
+- `scripts/prepare-public.mjs`: stages deployable public assets and removes stale public files.
+- `scripts/check-export.mjs`: validates routes, metadata, local asset references and static-host files.
+
+Enquiry forms use the existing Web3Forms public access keys. Analytics is initialized only after optional analytics consent. No private credentials are stored in this repository.
+
+See `docs/DEPLOYMENT_GUIDE.md` for static hosting details, `docs/GITHUB_ACTIONS_HOSTINGER_DEPLOYMENT.md` for the gated GitHub Actions → Hostinger branch workflow and rollback instructions, and `docs/NEXTJS_MIGRATION_REPORT.md` for migration notes. Production deployment remains disabled until explicitly authorized; this setup has not pushed a branch or changed Hostinger settings.

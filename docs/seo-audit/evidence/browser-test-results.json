@@ -1,0 +1,116 @@
+{
+  "base": "http://localhost:4173",
+  "testedAt": "2026-12-15T09:22:23.141Z",
+  "results": [
+    {
+      "name": "Desktop 1440×900 homepage renders without horizontal overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Desktop Services mega menu opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Mega-menu service link navigates and closes menu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Service consultation dialog opens with the page service preselected",
+      "status": "PASS",
+      "detail": "selected=3CX IP PBX solutions in the UAE; heading=3CX IP PBX solutions in the UAE"
+    },
+    {
+      "name": "Mocked service consultation submission reaches success state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Service filters show 4 IT, 7 ELV and 11 total routes",
+      "status": "PASS",
+      "detail": "IT=4, ELV=7, all=11"
+    },
+    {
+      "name": "Industry tabs update selected state and image",
+      "status": "PASS",
+      "detail": "selected=true; image alt=Healthcare facilities environment"
+    },
+    {
+      "name": "Homepage FAQ accordion opens accessibly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Scroll reveal initializes without hiding essential content",
+      "status": "PASS",
+      "detail": "opacity=1"
+    },
+    {
+      "name": "Failed mocked enquiry shows error and no lead-success UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Successful mocked site-survey submission reaches success state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Enquiry retry submits once per user action",
+      "status": "PASS",
+      "detail": "mock requests=2"
+    },
+    {
+      "name": "Contact-page enquiry form submits through mocked Web3Forms",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Careers application submits through mocked Web3Forms",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "All 28 sitemap URLs return static HTTP 200",
+      "status": "PASS",
+      "detail": "urls=28; non-200=none"
+    },
+    {
+      "name": "Mobile 390×844 homepage renders without horizontal overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Responsive widths 320–1920px have no horizontal overflow",
+      "status": "PASS",
+      "detail": "[{\"width\":320,\"overflow\":false},{\"width\":360,\"overflow\":false},{\"width\":390,\"overflow\":false},{\"width\":414,\"overflow\":false},{\"width\":768,\"overflow\":false},{\"width\":1024,\"overflow\":false},{\"width\":1440,\"overflow\":false},{\"width\":1920,\"overflow\":false}]"
+    },
+    {
+      "name": "Mobile drawer opens, navigates and closes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Reduced-motion mode leaves hero content visible",
+      "status": "PASS",
+      "detail": "opacity=1"
+    },
+    {
+      "name": "No uncaught client-side JavaScript errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "No hydration mismatch in clean Playwright profile",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    "docs/seo-audit/evidence/desktop-1440x900.png",
+    "docs/seo-audit/evidence/mobile-390x844.png"
+  ]
+}

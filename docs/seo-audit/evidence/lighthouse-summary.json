@@ -1,0 +1,360 @@
+{
+  "testedAt": "2026-12-15T09:21:26.017Z",
+  "url": "static export via localhost preview",
+  "results": {
+    "desktop": {
+      "scores": {
+        "performance": 99,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": "0.8 s",
+        "cumulative-layout-shift": "0.013",
+        "interaction-to-next-paint": "not reported",
+        "total-blocking-time": "0 ms",
+        "first-contentful-paint": "0.8 s"
+      },
+      "failedAudits": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.96,
+          "displayValue": "0.8 s",
+          "nodes": []
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.97,
+          "displayValue": "0.8 s",
+          "nodes": []
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.97,
+          "displayValue": "1.0 s",
+          "nodes": []
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0,
+          "displayValue": "Est savings of 1,269 KiB",
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5,
+          "displayValue": "Est savings of 71 KiB",
+          "nodes": []
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 362 KiB",
+          "nodes": [
+            {
+              "selector": "div.wrap > div.challenge-heading > div.challenge-image > img",
+              "snippet": "<img alt=\"An organized network cabinet with clearly routed structured cabling\" loading=\"lazy\" width=\"1536\" height=\"1024\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/service-cabling.webp\">"
+            },
+            {
+              "selector": "div.wrap > div.practice-composition > a.practice-panel > img",
+              "snippet": "<img alt=\"Digital engineering workstations in a modern Dubai office\" loading=\"lazy\" width=\"1280\" height=\"720\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/service-software-v2.webp\">"
+            },
+            {
+              "selector": "section.home-hero > div.hero-grid > div.hero-visual > img",
+              "snippet": "<img alt=\"Technology workspace with enterprise network racks overlooking Dubai\" width=\"900\" height=\"1200\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/hero-workspace-v2.webp\">"
+            },
+            {
+              "selector": "div.wrap > div.practice-composition > a.practice-panel > img",
+              "snippet": "<img alt=\"Enterprise server racks in a managed business infrastructure room\" loading=\"lazy\" width=\"1000\" height=\"720\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/service-amc-v2.webp\">"
+            },
+            {
+              "selector": "div.industry-explorer > div#industry-panel > div.industry-image > img",
+              "snippet": "<img alt=\"Corporate offices environment\" loading=\"lazy\" width=\"1200\" height=\"820\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/industry-office.webp\">"
+            }
+          ]
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "title": "LCP request discovery",
+          "score": 0,
+          "nodes": [
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 43 KiB",
+          "nodes": [
+            {}
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "nodes": [
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 440 ms",
+          "nodes": [
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0,
+          "displayValue": "Est savings of 44 KiB",
+          "nodes": [
+            {}
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 216 KiB",
+          "nodes": [
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "nodes": [
+            {
+              "selector": "footer.site-footer > div.footer-main > div.footer-brand > p.footer-address",
+              "snippet": "<p class=\"footer-address\">",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #727576, background color: #0b1216, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "selector": "footer.site-footer > div.footer-bottom > div > button.privacy-settings-button",
+              "snippet": "<button class=\"privacy-settings-button\" type=\"button\">",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.93 (foreground color: #6f7374, background color: #0b1216, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "selector": "body > aside.consent-banner > div > p",
+              "snippet": "<p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "selector": "aside.consent-banner > div > p > a",
+              "snippet": "<a href=\"/privacy/\">",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    "mobile": {
+      "scores": {
+        "performance": 83,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": "3.9 s",
+        "cumulative-layout-shift": "0",
+        "interaction-to-next-paint": "not reported",
+        "total-blocking-time": "10 ms",
+        "first-contentful-paint": "2.6 s"
+      },
+      "failedAudits": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.63,
+          "displayValue": "2.6 s",
+          "nodes": []
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.52,
+          "displayValue": "3.9 s",
+          "nodes": []
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.91,
+          "displayValue": "3.2 s",
+          "nodes": []
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0,
+          "displayValue": "Est savings of 1,214 KiB",
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5,
+          "displayValue": "Est savings of 71 KiB",
+          "nodes": []
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 197 KiB",
+          "nodes": [
+            {
+              "selector": "div.wrap > div.challenge-heading > div.challenge-image > img",
+              "snippet": "<img alt=\"An organized network cabinet with clearly routed structured cabling\" loading=\"lazy\" width=\"1536\" height=\"1024\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/service-cabling.webp\">"
+            },
+            {
+              "selector": "div.wrap > div.practice-composition > a.practice-panel > img",
+              "snippet": "<img alt=\"Enterprise server racks in a managed business infrastructure room\" loading=\"lazy\" width=\"1000\" height=\"720\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/service-amc-v2.webp\">"
+            },
+            {
+              "selector": "header.site-header > div.header-inner > a.brand > img",
+              "snippet": "<img alt=\"Duotek Group\" width=\"218\" height=\"64\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/duotek-logo-transparent.webp\">"
+            },
+            {
+              "selector": "section.home-hero > div.hero-grid > div.hero-visual > img",
+              "snippet": "<img alt=\"Technology workspace with enterprise network racks overlooking Dubai\" width=\"900\" height=\"1200\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" src=\"/images/hero-workspace-v2.webp\">"
+            }
+          ]
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "title": "LCP request discovery",
+          "score": 0,
+          "nodes": [
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 43 KiB",
+          "nodes": [
+            {}
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "nodes": [
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 1,370 ms",
+          "nodes": [
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.65,
+          "displayValue": "6.0 s",
+          "nodes": []
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.99,
+          "displayValue": "70 ms",
+          "nodes": []
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0,
+          "displayValue": "Est savings of 38 KiB",
+          "nodes": [
+            {}
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 216 KiB",
+          "nodes": [
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "nodes": [
+            {
+              "selector": "footer.site-footer > div.footer-main > div.footer-brand > p.footer-address",
+              "snippet": "<p class=\"footer-address\">",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #727576, background color: #0b1216, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "selector": "footer.site-footer > div.footer-bottom > div > button.privacy-settings-button",
+              "snippet": "<button class=\"privacy-settings-button\" type=\"button\">",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.93 (foreground color: #6f7374, background color: #0b1216, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "selector": "body > aside.consent-banner > div > p",
+              "snippet": "<p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "selector": "aside.consent-banner > div > p > a",
+              "snippet": "<a href=\"/privacy/\">",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

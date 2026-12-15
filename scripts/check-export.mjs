@@ -1,0 +1,153 @@
+import { access, readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+
+const root = path.resolve("out");
+const requiredRoutes = [
+  "/", "/services/", "/it-services/", "/elv-services/", "/industries/", "/software/", "/about/", "/insights/", "/careers/", "/contact/", "/privacy/", "/terms/",
+  "/it-services/it-amc/", "/it-services/networking/", "/it-services/server-installation/", "/it-services/business-email/",
+  "/elv-services/structured-cabling/", "/elv-services/network-racks/", "/elv-services/ip-telephony/", "/elv-services/3cx/", "/elv-services/cctv/", "/elv-services/access-control/", "/elv-services/smart-automation/",
+  "/insights/cat6-vs-cat6a-structured-cabling/", "/insights/it-amc-scope-for-dubai-businesses/", "/insights/planning-a-maintainable-network-rack/",
+  "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", "/insights/choosing-a-3cx-implementation-partner-in-dubai/",
+];
+const errors = [];
+const outputFile = (route) => path.join(root, route.replace(/^\//, ""), "index.html");
+async function exists(file) { try { await access(file); return true; } catch { return false; } }
+async function walk(folder) {
+  const files = [];
+  for (const entry of await readdir(folder, { withFileTypes: true })) {
+    const file = path.join(folder, entry.name);
+    if (entry.isDirectory()) files.push(...await walk(file)); else files.push(file);
+  }
+  return files;
+}
+const exportedRoutes = (await walk(root)).filter((file) => file.endsWith("/index.html") && !file.includes(`${path.sep}_next${path.sep}`)).map((file) => {
+  const route = path.relative(root, path.dirname(file)).split(path.sep).join("/");
+  return route ? `/${route}/` : "/";
+}).filter((route) => route !== "/404/" && route !== "/_not-found/");
+const routeTitles = new Set();
+const routeDescriptions = new Set();
+const serviceRoutes = requiredRoutes.filter((route) => (route.startsWith("/it-services/") && route !== "/it-services/") || (route.startsWith("/elv-services/") && route !== "/elv-services/"));
+const retiredPaths = ["/author/it-duotek/", "/author/it-duotek/feed/", "/benefits-of-3cx-ip-pbx-for-your-dubai-business/feed/", "/2/", "/blog-fintech-v1/", "/page/2/", "/elementor-1363/", "/why-choose-duotek-information-technologies-for-your-3cx-needs/feed/"];
+const redirectSourcePaths = ["/about", "/contact", "/services", "/index.html", "/services.html", "/software", "/terms", "/careers", "/benefits-of-3cx-ip-pbx-for-your-dubai-business/", "/why-choose-duotek-information-technologies-for-your-3cx-needs/"];
+const historicalRedirects = [
+  "RewriteRule ^about$", "RewriteRule ^contact$", "RewriteRule ^services$", "RewriteRule ^index\\.html$", "RewriteRule ^services\\.html$", "RewriteRule ^software$", "RewriteRule ^terms$", "RewriteRule ^careers$",
+  "benefits-of-3cx-ip-pbx-for-your-dubai-business/?$ https://duotek.ae/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/",
+  "why-choose-duotek-information-technologies-for-your-3cx-needs/?$ https://duotek.ae/insights/choosing-a-3cx-implementation-partner-in-dubai/",
+];
+
+for (const route of requiredRoutes) {
+  const file = outputFile(route);
+  if (!(await exists(file))) { errors.push(`Missing exported route: ${route}`); continue; }
+  const html = await readFile(file, "utf8");
+  const linkedPaths = [...html.matchAll(/\shref="([^"]+)"/g)].map((match) => { try { return new URL(match[1], "https://duotek.ae").pathname; } catch { return ""; } });
+  for (const retired of retiredPaths) if (linkedPaths.includes(retired)) errors.push(`${route} internally links to retired URL ${retired}`);
+  for (const source of redirectSourcePaths) if (linkedPaths.includes(source)) errors.push(`${route} internally links to redirect source ${source}`);
+  const headings = html.match(/<h1(?:\s|>)/gi) || [];
+  const canonicals = html.match(/<link[^>]+rel="canonical"/gi) || [];
+  if (headings.length !== 1) errors.push(`${route} contains ${headings.length} H1 elements`);
+  if (!/class="floating-whatsapp(?: is-occluded)?"/.test(html)) errors.push(`${route} is missing the global WhatsApp button`);
+  if (!html.includes('aria-label="Chat with us on WhatsApp"') || !html.includes('target="_blank" rel="noopener noreferrer"')) errors.push(`${route} has an inaccessible or insecure floating WhatsApp link`);
+  if (!html.includes("https://wa.me/971505049838?text=Hello%20Duotek%20Group%2C%20I%20would%20like%20to%20enquire%20about%20your%20IT%20and%20ELV%20services.")) errors.push(`${route} has the wrong floating WhatsApp destination or default message`);
+  if (!html.includes('class="footer-socials"') || !html.includes('https://www.instagram.com/duotekit/') || !html.includes("facebook.com/share/1C9YsbggDi/")) errors.push(`${route} is missing the verified Instagram/Facebook footer links`);
+  if (!html.includes('aria-label="Chat with Duotek Group on WhatsApp"')) errors.push(`${route} is missing the accessible WhatsApp footer link`);
+  if (!html.includes("sameAs") || !html.includes('https://www.instagram.com/duotekit/') || !html.includes("facebook.com/share/1C9YsbggDi/")) errors.push(`${route} Organization data is missing the verified social profiles`);
+  if (canonicals.length !== 1) errors.push(`${route} contains ${canonicals.length} canonical links`);
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1] || "";
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "";
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || "";
+  if (!title) errors.push(`${route} has no title`);
+  if (!description || description.length < 40 || description.length > 320) errors.push(`${route} has a missing or implausible meta description (${description.length} chars)`);
+  if (routeTitles.has(title)) errors.push(`${route} duplicates a page title`);
+  if (routeDescriptions.has(description)) errors.push(`${route} duplicates a meta description`);
+  routeTitles.add(title);
+  routeDescriptions.add(description);
+  const expectedCanonical = `https://duotek.ae${route}`;
+  if (canonical !== expectedCanonical) errors.push(`${route} canonical is ${canonical || "missing"}; expected ${expectedCanonical}`);
+  for (const tag of [`property="og:title"`, `property="og:description"`, `property="og:url"`, `name="twitter:card"`]) {
+    if (!html.includes(`<meta ${tag}`)) errors.push(`${route} is missing social metadata ${tag}`);
+  }
+  const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (!ogImage) errors.push(`${route} has no Open Graph image`);
+  else {
+    const ogPath = new URL(ogImage, "https://duotek.ae").pathname;
+    if (ogPath.startsWith("/images/") && !(await exists(path.join(root, ogPath.slice(1)))) ) errors.push(`${route} references missing Open Graph image ${ogPath}`);
+  }
+  if (route === "/" && !html.includes('name="google-site-verification"')) errors.push("Homepage lacks the Google Search Console verification meta tag");
+  if (html.includes('name="robots" content="noindex')) errors.push(`${route} is accidentally noindex`);
+  if (/localhost|127\.0\.0\.1/i.test(canonical)) errors.push(`${route} has a development canonical`);
+  if (serviceRoutes.includes(route)) {
+    for (const schema of ['"@type":"Service"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"']) {
+      if (!html.includes(schema)) errors.push(`${route} is missing ${schema} structured data`);
+    }
+  }
+  if (route.startsWith("/insights/") && ["benefits-of-3cx-ip-pbx-for-dubai-businesses", "choosing-a-3cx-implementation-partner-in-dubai"].some((slug) => route.includes(slug))) {
+    if (!html.includes('"@type":"Article"') || !html.includes('"datePublished":"2026-12-15"') || !html.includes('"dateModified":"2026-12-15"')) errors.push(`${route} is missing Article schema or valid publication dates`);
+    if (!html.includes('"@type":"BreadcrumbList"')) errors.push(`${route} is missing BreadcrumbList structured data`);
+    for (const target of ["/elv-services/3cx/", "/elv-services/ip-telephony/", "/it-services/networking/"]) if (!html.includes(`href="${target}"`)) errors.push(`${route} is missing related service link ${target}`);
+    if (!html.includes("Authoritative references") || !html.includes("Frequently asked questions")) errors.push(`${route} is missing citations or FAQs`);
+  }
+  for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
+    if (!/\balt="[^"]*"/i.test(image[1])) errors.push(`${route} contains an image missing its alt attribute`);
+    if (!/\bwidth="\d+"/i.test(image[1]) || !/\bheight="\d+"/i.test(image[1])) errors.push(`${route} contains an image without intrinsic dimensions`);
+  }
+  for (const data of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+    try { JSON.parse(data[1]); }
+    catch { errors.push(`${route} contains invalid JSON-LD`); }
+  }
+
+  for (const match of html.matchAll(/\s(?:src|href)="(\/(?:images|icons|_next)\/[^"?#]+)"/g)) {
+    const assetPath = path.join(root, decodeURIComponent(match[1].replace(/^\//, "")));
+    if (!(await exists(assetPath))) errors.push(`${route} references missing asset ${match[1]}`);
+  }
+  for (const match of html.matchAll(/\shref="(\/[^"#]+)"/g)) {
+    const href = match[1];
+    if (/^\/(?:images|icons|_next)\//.test(href) || /\.(?:ico|png|webp|jpg|jpeg|svg|css|js|woff2?)$/i.test(href)) continue;
+    const pathname = new URL(href, "https://duotek.ae").pathname;
+    const internalRoute = pathname === "/" ? "/" : `${pathname.replace(/\/+$/, "")}/`;
+    if (!(await exists(outputFile(internalRoute)))) errors.push(`${route} links to missing local route ${href}`);
+  }
+}
+
+for (const required of [".htaccess", "robots.txt", "sitemap.xml", "404.html", "llms.txt"]) {
+  if (!(await exists(path.join(root, required)))) errors.push(`Missing static hosting file: ${required}`);
+}
+const apacheRules = await readFile(path.join(root, ".htaccess"), "utf8").catch(() => "");
+const apacheLines = apacheRules.split("\n");
+for (const rule of historicalRedirects) {
+  const line = apacheLines.find((candidate) => candidate.includes(rule));
+  if (!line) errors.push(`Exported .htaccess is missing historical redirect rule fragment: ${rule}`);
+  else if (!line.includes("[R=301,L")) errors.push(`Historical redirect is not permanent/direct: ${line}`);
+}
+const retiredSources = ["author/it-duotek/", "author/it-duotek/feed/", "benefits-of-3cx-ip-pbx-for-your-dubai-business/feed/", "2/", "blog-fintech-v1/", "page/2/", "elementor-1363/", "why-choose-duotek-information-technologies-for-your-3cx-needs/feed/"];
+const retiredPatterns = apacheLines.filter((line) => line.startsWith("RewriteRule") && line.includes("[R=404,L")).map((line) => line.match(/^RewriteRule\s+(\S+)/)?.[1]).filter(Boolean);
+for (const retired of retiredSources) {
+  if (!retiredPatterns.some((pattern) => { try { return new RegExp(pattern, "i").test(retired); } catch { return false; } })) errors.push(`Exported .htaccess has no genuine 404 rule matching historical URL /${retired}`);
+}
+
+if (await exists(path.join(root, "sitemap.xml"))) {
+  const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  if (locations.length !== exportedRoutes.length) errors.push(`Sitemap has ${locations.length} URLs; exported route inventory has ${exportedRoutes.length}`);
+  if (new Set(locations).size !== locations.length) errors.push("Sitemap contains duplicate URLs");
+  const sitemapRoutes = locations.map((location) => new URL(location).pathname).sort();
+  if (JSON.stringify(sitemapRoutes) !== JSON.stringify([...exportedRoutes].sort())) errors.push("Sitemap does not exactly match generated static route inventory");
+  for (const location of locations) {
+    const route = new URL(location).pathname;
+    if (!(await exists(outputFile(route)))) errors.push(`Sitemap URL does not resolve to static HTML: ${route}`);
+    const page = await readFile(outputFile(route), "utf8").catch(() => "");
+    const canonical = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (canonical !== location) errors.push(`Sitemap URL is not the page canonical: ${location}`);
+  }
+}
+
+const robots = await readFile(path.join(root, "robots.txt"), "utf8").catch(() => "");
+if (!robots.includes("Allow: /") || !robots.includes("https://duotek.ae/sitemap.xml")) errors.push("robots.txt does not allow crawling or point to the sitemap");
+
+if (await exists(root)) {
+  const htmlFiles = (await walk(root)).filter((file) => file.endsWith(".html"));
+  const legacy = htmlFiles.filter((file) => !file.startsWith(path.join(root, "_next")) && !file.endsWith("index.html") && !file.endsWith("404.html"));
+  if (legacy.length) errors.push(`Legacy HTML files remain in the export: ${legacy.slice(0, 5).map((file) => path.relative(root, file)).join(", ")}`);
+}
+
+if (errors.length) { process.stderr.write(`${errors.map((error) => `✗ ${error}`).join("\n")}\n`); process.exitCode = 1; }
+else process.stdout.write(`Export checks passed: ${exportedRoutes.length} generated routes (including all required routes), unique metadata, canonicals, sitemap, schemas, host files, assets, and no legacy HTML.\n`);
