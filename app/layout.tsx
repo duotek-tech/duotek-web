@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   title: { default: "IT, ELV & Software Company in Dubai | Duotek Group", template: "%s | Duotek Group" },
   description: "IT infrastructure, ELV systems and custom software for businesses in Dubai and across the UAE. Plan IT AMC, networking, structured cabling, CCTV and connected building projects with Duotek Group.",
   applicationName: site.publicName,
-  alternates: { canonical: "/" },
   verification: { google: site.searchConsoleVerification },
   openGraph: { type: "website", locale: "en_AE", siteName: site.publicName, title: "IT, ELV & Software Company in Dubai | Duotek Group", description: "IT infrastructure, ELV systems and custom software for businesses in Dubai and across the UAE.", url: site.url, images: [{ url: "/images/og-duotek-share.jpg", width: 1200, height: 630, alt: "Duotek Group — IT, ELV and technology solutions in Dubai" }] },
   twitter: { card: "summary_large_image", title: "IT, ELV & Software Company in Dubai | Duotek Group", description: "IT infrastructure, ELV systems and custom software for businesses in Dubai and across the UAE.", images: ["/images/og-duotek-share.jpg"] },

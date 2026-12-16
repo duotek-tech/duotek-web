@@ -111,7 +111,20 @@ for (const route of requiredRoutes) {
 for (const required of [".htaccess", "robots.txt", "sitemap.xml", "404.html", "llms.txt"]) {
   if (!(await exists(path.join(root, required)))) errors.push(`Missing static hosting file: ${required}`);
 }
+for (const errorPage of ["404.html", "404/index.html", "_not-found/index.html"]) {
+  const errorPath = path.join(root, errorPage);
+  if (await exists(errorPath)) {
+    const errorHtml = await readFile(errorPath, "utf8");
+    if (!/name="robots"\s+content="noindex/i.test(errorHtml)) errors.push(`${errorPage} is missing noindex robots metadata`);
+    if (/<link[^>]+rel="canonical"/i.test(errorHtml)) errors.push(`${errorPage} incorrectly contains a canonical link tag`);
+    if (!/<title>Page Not Found/i.test(errorHtml)) errors.push(`${errorPage} is missing dedicated Page Not Found title`);
+  }
+}
 const apacheRules = await readFile(path.join(root, ".htaccess"), "utf8").catch(() => "");
+if (/^RewriteRule\s+\^404\\\.html\$/m.test(apacheRules)) errors.push("Exported .htaccess contains recursive ^404\\.html$ rewrite rule");
+for (const requiredHeader of ["Strict-Transport-Security", "Content-Security-Policy", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy", "RELEASE\\.txt"]) {
+  if (!apacheRules.includes(requiredHeader)) errors.push(`Exported .htaccess is missing Phase B security directive: ${requiredHeader}`);
+}
 const apacheLines = apacheRules.split("\n");
 for (const rule of historicalRedirects) {
   const line = apacheLines.find((candidate) => candidate.includes(rule));

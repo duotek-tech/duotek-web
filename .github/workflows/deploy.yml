@@ -72,7 +72,7 @@ jobs:
           const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
           const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 
-          const prohibitedRootItems = new Set(['.github', '.git', '.gitignore', '.env', 'node_modules', 'docs', 'scripts', 'app', 'components', 'content', 'lib', 'package.json', 'package-lock.json', 'tsconfig.json', 'next.config.ts', 'next-env.d.ts', 'postcss.config.mjs', 'eslint.config.mjs', 'README.md', 'AGENTS.md']);
+          const prohibitedRootItems = new Set(['.github', '.git', '.gitignore', '.env', 'RELEASE.txt', 'node_modules', 'docs', 'scripts', 'app', 'components', 'content', 'lib', 'package.json', 'package-lock.json', 'tsconfig.json', 'next.config.ts', 'next-env.d.ts', 'postcss.config.mjs', 'eslint.config.mjs', 'README.md', 'AGENTS.md']);
           const rootItems = await readdir(root);
           const leaked = rootItems.filter((item) => prohibitedRootItems.has(item));
           if (leaked.length) throw new Error(`Source/development files found in export: ${leaked.join(', ')}`);
@@ -99,9 +99,14 @@ jobs:
           if (leakedSecrets.length) throw new Error(`Environment or Git files found in export: ${leakedSecrets.join(', ')}`);
           NODE
 
-      - name: Record source commit in static release
+      - name: Record deployment provenance in workflow summary
         run: |
-          printf 'source_commit=%s\nworkflow_run=%s\nworkflow_run_url=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > out/RELEASE.txt
+          {
+            echo "### Duotek Static Production Release"
+            echo "- Source commit: \`$GITHUB_SHA\`"
+            echo "- Workflow run ID: \`$GITHUB_RUN_ID\`"
+            echo "- Workflow URL: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish only out/ to the production branch
         env:
