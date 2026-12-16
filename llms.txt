@@ -1,0 +1,63 @@
+# DUOTEK Information Technologies LLC (Duotek Group)
+
+> Dubai technology company delivering IT support, ELV infrastructure, business communications, security, automation, and custom software across the UAE.
+
+## About
+
+Duotek Group was established in Dubai in 2015. The company helps businesses and property owners plan, install, support, and improve workplace technology and connected systems. Its core practice covers IT and ELV infrastructure, supported by a dedicated custom software and digital engineering capability.
+
+## Primary Pages
+
+- [Home](https://duotek.ae/): Overview of Duotek's IT, ELV, automation, security, communications, and software capabilities.
+- [Services Overview](https://duotek.ae/services/): Overview hub connecting Duotek's IT Services, ELV Systems, and Custom Software practices.
+- [IT Services](https://duotek.ae/it-services/): Managed IT AMC support, business networking, server setup, and Microsoft 365 / Google Workspace email.
+- [ELV Systems](https://duotek.ae/elv-services/): Cat6/Cat6A structured cabling, server racks, IP telephony, 3CX PBX, CCTV surveillance, biometric access control, and smart automation.
+- [Software](https://duotek.ae/software/): Bespoke web applications, iOS/Android mobile apps, client portals, APIs, and business automation in Dubai.
+- [About](https://duotek.ae/about/): Company background, delivery approach, industries served, and selected client relationships.
+- [Careers](https://duotek.ae/careers/): Technology careers, open positions (Outdoor Sales Executive, Sales & Marketing Executive, IT Sales Executive), and CV submissions to sales@duotek.ae / info@duotek.ae.
+- [Contact](https://duotek.ae/contact/): Dubai office details and project enquiry form.
+- [Terms & Conditions](https://duotek.ae/terms/): Official legal and commercial terms of engagement.
+
+## IT and ELV Services
+
+- IT AMC and ongoing user support.
+- Cat6/Cat6A structured cabling and fiber infrastructure.
+- Network rack installation, cleanup, labeling, and power organization.
+- Business networking, managed switches, Wi-Fi, firewalls, and VPNs.
+- Physical and virtual server installation and configuration.
+- IP telephony, business phone systems, and 3CX IP PBX.
+- CCTV surveillance and remote viewing.
+- Biometric, card, and facial-recognition access control.
+- Smart home and commercial automation.
+- Business email configuration and migration planning.
+
+## Custom Software Services
+
+- Custom web applications and client portals.
+- Business dashboards and workflow tools.
+- iOS and Android mobile applications.
+- Cloud backends and secure APIs.
+- ERP and CRM integrations.
+- Workflow automation and compatible IoT or ELV system integration.
+
+Software engagements begin with requirements discovery and are scoped around the users, workflows, data, integrations, security needs, and deployment plan of each project.
+
+## Industries and Project Types
+
+Duotek works with requirements across corporate offices, commercial fit-outs, logistics, healthcare facilities, retail, hospitality, education, sports facilities, warehouses, SMEs, and residential properties. Services are subject to project assessment, site conditions, and an agreed scope.
+
+## Company Details
+
+- Legal name: DUOTEK Information Technologies LLC
+- Trade name: Duotek Group
+- Established: 2015
+- Office: Business Village, Block B, Suite 903, Deira, Dubai, United Arab Emirates
+- Phone: +971 50 504 9838
+- Sales email: sales@duotek.ae
+- Careers & General email: info@duotek.ae
+- Website: https://duotek.ae/
+- Working hours: Monday–Friday 08:30–17:30, Saturday 08:30–13:00 GST, Sunday Closed
+
+## Accuracy Note
+
+Vendor certification, authorized-partner status, regulatory approvals, warranties, response times, and service-level commitments apply only when explicitly documented in a current proposal or contract.

@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://duotek.ae
+Sitemap: https://duotek.ae/sitemap.xml

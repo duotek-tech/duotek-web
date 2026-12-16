@@ -1,0 +1,104 @@
+# Duotek Group — static Next.js export on Hostinger Apache
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+
+# Resolve the recovered Search Console URLs directly to canonical destinations.
+# The original query string is preserved by mod_rewrite when the target omits one.
+RewriteRule ^about$ https://duotek.ae/about/ [R=301,L,NC]
+RewriteRule ^contact$ https://duotek.ae/contact/ [R=301,L,NC]
+RewriteRule ^services$ https://duotek.ae/services/ [R=301,L,NC]
+RewriteRule ^index\.html$ https://duotek.ae/ [R=301,L,NC]
+RewriteRule ^services\.html$ https://duotek.ae/services/ [R=301,L,NC]
+RewriteRule ^software$ https://duotek.ae/software/ [R=301,L,NC]
+RewriteRule ^terms$ https://duotek.ae/terms/ [R=301,L,NC]
+RewriteRule ^careers$ https://duotek.ae/careers/ [R=301,L,NC]
+
+# Confirmed historical 3CX article URLs now map directly to one updated article.
+RewriteRule ^benefits-of-3cx-ip-pbx-for-your-dubai-business/?$ https://duotek.ae/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/ [R=301,L,NC]
+RewriteRule ^why-choose-duotek-information-technologies-for-your-3cx-needs/?$ https://duotek.ae/insights/choosing-a-3cx-implementation-partner-in-dubai/ [R=301,L,NC]
+
+# Retired WordPress archives, feeds, pagination and template/demo URLs are true 404s.
+RewriteRule ^author/it-duotek(?:/feed)?/?$ - [R=404,L,NC]
+RewriteRule ^benefits-of-3cx-ip-pbx-for-your-dubai-business/feed/?$ - [R=404,L,NC]
+RewriteRule ^why-choose-duotek-information-technologies-for-your-3cx-needs/feed/?$ - [R=404,L,NC]
+RewriteRule ^(?:2|page/2|elementor-1363|blog-fintech-v1)/?$ - [R=404,L,NC]
+
+# Redirect known legacy paths directly to their final canonical URL. Keep these
+# above generic host and extension rules to avoid redirect chains.
+RewriteRule ^software-development(?:\.html|/index\.html|/.*)?$ https://duotek.ae/software/ [R=301,L,NC]
+RewriteRule ^(terms-and-conditions|terms-of-service)(?:\.html|/index\.html|/.*)?$ https://duotek.ae/terms/ [R=301,L,NC]
+RewriteRule ^(jobs|careers-at-duotek)(?:\.html|/index\.html|/.*)?$ https://duotek.ae/careers/ [R=301,L,NC]
+RewriteRule ^about-us(?:\.html|/index\.html|/.*)?$ https://duotek.ae/about/ [R=301,L,NC]
+RewriteRule ^contact-us(?:\.html|/index\.html|/.*)?$ https://duotek.ae/contact/ [R=301,L,NC]
+
+# Map recognized historic service slugs, including service-hub aliases.
+RewriteRule ^(?:services/)?(it-amc|annual-maintenance-contract|it-annual-maintenance-contract)(?:\.html|/.*)?$ https://duotek.ae/it-services/it-amc/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(structured-cabling|structured-cabling-solutions)(?:\.html|/.*)?$ https://duotek.ae/elv-services/structured-cabling/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(network-rack|network-racks|server-rack)(?:\.html|/.*)?$ https://duotek.ae/elv-services/network-racks/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(it-networking|networking-solutions|business-networking)(?:\.html|/.*)?$ https://duotek.ae/it-services/networking/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(server-installation|server-configuration)(?:\.html|/.*)?$ https://duotek.ae/it-services/server-installation/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(business-email|microsoft-365|google-workspace)(?:\.html|/.*)?$ https://duotek.ae/it-services/business-email/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(cctv|cctv-installation|surveillance)(?:\.html|/.*)?$ https://duotek.ae/elv-services/cctv/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(biometric|access-control|door-access)(?:\.html|/.*)?$ https://duotek.ae/elv-services/access-control/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(3cx|ip-pbx)(?:\.html|/.*)?$ https://duotek.ae/elv-services/3cx/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(ip-telephony|telephony|business-phone)(?:\.html|/.*)?$ https://duotek.ae/elv-services/ip-telephony/ [R=301,L,NC]
+RewriteRule ^(?:services/)?(smart-home|smart-automation|home-automation)(?:\.html|/.*)?$ https://duotek.ae/elv-services/smart-automation/ [R=301,L,NC]
+RewriteRule ^it-support(?:\.html|/.*)?$ https://duotek.ae/it-services/ [R=301,L,NC]
+RewriteRule ^(elv|elv-systems)(?:\.html|/.*)?$ https://duotek.ae/elv-services/ [R=301,L,NC]
+RewriteRule ^(solutions|products)(?:\.html|/index\.html)?$ https://duotek.ae/services/ [R=301,L,NC]
+
+# Return 404 routes to the exported error document without indexing or rewrite recursion.
+RewriteRule ^404/index\.html$ - [R=404,L]
+RewriteRule ^404/?$ - [R=404,L]
+RewriteRule ^RELEASE\.txt$ - [R=404,L,NC]
+
+# Protect sensitive hidden files and dotfiles while allowing .well-known paths.
+RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+RewriteRule (?:^|/)\. - [F,L]
+
+# Normalize only known legacy HTML and index routes. Unknown removed URLs should
+# reach the genuine 404 instead of being redirected to a guessed same-slug URL.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://duotek.ae/ [R=301,L]
+RewriteRule ^(about|careers|contact|it-services|elv-services|services|software|terms)/index\.html$ https://duotek.ae/$1/ [R=301,L,NC]
+RewriteRule ^(about|careers|contact|it-services|elv-services|services|software|terms)\.html$ https://duotek.ae/$1/ [R=301,L,NC]
+RewriteRule ^it-services/(it-amc|networking|server-installation|business-email)\.html$ https://duotek.ae/it-services/$1/ [R=301,L,NC]
+RewriteRule ^elv-services/(structured-cabling|network-racks|ip-telephony|3cx|cctv|access-control|smart-automation)\.html$ https://duotek.ae/elv-services/$1/ [R=301,L,NC]
+
+# Add a trailing slash for exported app routes
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://duotek.ae/$1/ [R=301,L]
+
+# Canonical HTTPS and apex host for otherwise canonical URLs.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^duotek\.ae$ [NC]
+RewriteRule ^ https://duotek.ae%{REQUEST_URI} [R=301,L]
+
+# Static HTML stays revalidatable; fingerprinted Next assets are immutable.
+# Security headers align with software.duotek.ae without HSTS includeSubDomains/preload until all subdomains verify.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "base-uri 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com https://wa.me; upgrade-insecure-requests"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com https://wa.me; upgrade-insecure-requests"
+
+  <Files "404.html">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </Files>
+
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+  </FilesMatch>
+</IfModule>
+
+ErrorDocument 404 /404.html
