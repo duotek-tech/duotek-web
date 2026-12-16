@@ -143,7 +143,7 @@ dig +short TXT duotek.ae
 ## 7. Rollback Instructions
 1. Every release on `origin/production` is a standard commit. To revert `production` quickly if Apache rejects any new `.htaccess` directive:
    ```bash
-   git clone --branch production https://github.com/nadeerep07/duotek-web.git duotek-rollback
+   git clone --branch production https://github.com/duotek-tech/duotek-web.git duotek-rollback
    cd duotek-rollback
    git log --oneline -5
    git revert --no-edit <BAD_PRODUCTION_COMMIT_SHA>
