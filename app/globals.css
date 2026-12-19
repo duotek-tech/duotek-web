@@ -131,6 +131,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--font-display);letter-spacing:
 .article-related li,.article-references li{border-bottom:1px solid var(--line)}
 .article-related a,.article-references a{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;color:#a74e2d;font-size:14px;font-weight:650}
 .article-related a:hover,.article-references a:hover{text-decoration:underline}
+.article-body>section p a{color:#963f1e;text-decoration:underline;font-weight:600}
 .service-reading{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .service-reading>.eyebrow{grid-column:1/-1;color:#a65331}
 .service-reading>a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:var(--linen);font-size:13px;font-weight:650}

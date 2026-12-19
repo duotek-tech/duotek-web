@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = serviceBySlug(slug);
   if (!service || service.practice !== "IT Services") return {};
-  return pageMetadata({ title: `${service.title} in Dubai`, description: service.description, canonical: service.path, image: service.image, imageAlt: service.alt });
+  return pageMetadata({ title: service.seoTitle ?? `${service.title} in Dubai`, description: service.description, canonical: service.path, image: service.image, imageAlt: service.alt });
 }
 export default async function ItServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

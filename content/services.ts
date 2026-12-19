@@ -136,15 +136,15 @@ export const allServicesCatalog = [
     title: 'IT AMC – Annual Maintenance Contract',
     shortDesc: 'Structured maintenance and support plans designed to reduce disruption and keep day-to-day IT operations reliable.',
     items: [
-      'Desktop and laptop maintenance and troubleshooting',
-      'Hardware and software support & OS configuration',
-      'Network troubleshooting and connectivity support',
-      'Printer installation and diagnostic troubleshooting',
-      'User account, credentials and access management',
-      'IT equipment health audits & preventive maintenance',
-      'Basic server and corporate email support',
-      'Technical support for office IT infrastructure',
-      'Scheduled preventive visits and detailed service reports'
+      'Desktop, laptop, OS and printer maintenance and troubleshooting',
+      'Enterprise networking, managed switches, Wi-Fi, firewall and VPN support',
+      'Physical and virtual server maintenance, directory services and backup checks',
+      'Business email administration for Microsoft 365 and Google Workspace',
+      'Structured cabling (Cat6/Cat6A) and network rack inspection, patching and labeling',
+      'User account, permissions and access management',
+      'Scheduled preventive health checks and IT equipment audits',
+      'Optional coordination with IP telephony, 3CX, CCTV and access control where agreed in scope',
+      'Maintenance records, issue logs and technical recommendations'
     ]
   },
   {

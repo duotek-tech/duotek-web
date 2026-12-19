@@ -1,8 +1,11 @@
-type InsightSection = { heading: string; paragraphs: string[] };
+type InsightParagraph = string | { before: string; linkText: string; href: string; after: string };
+type InsightSection = { heading: string; paragraphs: InsightParagraph[] };
 type Insight = {
-  slug: string; category: string; title: string; description: string; readTime: string;
+  slug: string; category: string; seoTitle?: string; seoDescription?: string; title: string; description: string; readTime: string;
   sections: InsightSection[];
   image?: string; imageAlt?: string; publishedAt?: string; modifiedAt?: string;
+  ctaTitle?: string; ctaDescription?: string; ctaHref?: string; ctaLabel?: string;
+  ctaSecondaryHref?: string; ctaSecondaryLabel?: string;
   faqs?: Array<{ question: string; answer: string }>;
   references?: Array<{ title: string; url: string }>;
   relatedLinks?: Array<{ title: string; href: string }>;
@@ -24,13 +27,38 @@ export const insights: Insight[] = [
   {
     slug: "it-amc-scope-for-dubai-businesses",
     category: "Managed IT",
+    seoTitle: "IT Annual Maintenance Contract Scope in Dubai",
+    seoDescription: "What to define in an IT annual maintenance contract in Dubai: covered systems, preventive checks, reactive support, reporting and exclusions.",
     title: "What to define in an IT Annual Maintenance Contract",
     description: "Understand the systems, support tasks, preventive checks and reporting to clarify before an IT AMC begins.",
     readTime: "4 min read",
+    ctaTitle: "Need an IT AMC for your Dubai business?",
+    ctaDescription: "Review covered systems, preventive maintenance and support options, or request a site-scoped IT AMC proposal from Duotek Group.",
+    ctaHref: "/contact/?service=IT%20AMC%20%E2%80%93%20Annual%20Maintenance%20Contract",
+    ctaLabel: "Request an IT AMC quote",
+    ctaSecondaryHref: "/it-services/it-amc/",
+    ctaSecondaryLabel: "Explore IT AMC services in Dubai",
     sections: [
-      { heading: "Define the environment", paragraphs: ["An IT AMC is a support arrangement, so its usefulness depends on a clear description of the environment it covers. List locations, users, devices, network equipment and business systems that are in scope.", "Existing infrastructure, software subscriptions and support from other suppliers can affect how an AMC is planned. Record those dependencies before agreeing the service scope."] },
+      {
+        heading: "Define the environment",
+        paragraphs: [
+          "An IT AMC is a support arrangement, so its usefulness depends on a clear description of the environment it covers. List locations, users, devices, network equipment and business systems that are in scope.",
+          {
+            before: "Existing infrastructure, software subscriptions and support from other suppliers can affect how an AMC is planned. Record those dependencies before agreeing the service scope, or review ",
+            linkText: "our IT AMC services in Dubai",
+            href: "/it-services/it-amc/",
+            after: " to see what Duotek covers across business networks, servers, email and workstations.",
+          },
+        ],
+      },
       { heading: "Agree preventive and reactive work", paragraphs: ["Preventive maintenance can include scheduled health checks and reviews of covered systems. Reactive support covers troubleshooting when an issue is reported. The response channel, service hours, covered work and exclusions should be stated in the agreement.", "Avoid assuming that every AMC includes unlimited visits, replacement hardware, cybersecurity incident response or third-party license costs. Confirm what is included and how additional work is approved."] },
       { heading: "Plan useful service records", paragraphs: ["A maintenance record can document reported issues, work completed and recommendations. Regular records help a customer understand recurring problems and plan equipment or configuration changes.", "Duotek Group scopes IT AMC support around the customer's users and infrastructure. A site discussion helps establish what should be included."] },
+    ],
+    relatedLinks: [
+      { title: "IT AMC services in Dubai", href: "/it-services/it-amc/" },
+      { title: "Enterprise networking solutions", href: "/it-services/networking/" },
+      { title: "Server installation and configuration", href: "/it-services/server-installation/" },
+      { title: "Business email solutions", href: "/it-services/business-email/" },
     ],
   },
   {

@@ -44,8 +44,11 @@ const serviceSecondaryVisuals: Record<string, { secondaryImage: string; secondar
 
 const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> = {
   A: [
-    { question: "How is an IT AMC scope defined?", answer: "The scope is agreed around the covered locations, users, devices, business systems, maintenance tasks and support arrangements." },
-    { question: "Can the contract cover both preventive and reported support?", answer: "Preventive checks and support for reported issues can be discussed. Visit frequency, channels, covered work and exclusions should be confirmed in the agreement." },
+    { question: "What does a Duotek IT AMC cover?", answer: "Coverage is agreed in writing around your site and can include desktops, laptops, printers, user accounts, enterprise networking and Wi-Fi, servers, Microsoft 365 or Google Workspace business email, and structured cabling or network rack checks. Replacement hardware and third-party software licenses are excluded unless specified in the agreement." },
+    { question: "How is IT AMC pricing decided in Dubai?", answer: "Pricing is scoped per site around the number of users, workstations, servers, network devices, locations, preventive maintenance schedule and required support arrangement." },
+    { question: "Can an IT AMC include CCTV, access control or other ELV systems?", answer: "Yes, where agreed in the contract scope. Because Duotek also delivers CCTV surveillance, access control, IP telephony, 3CX and structured cabling, maintenance for compatible ELV systems can be coordinated alongside your IT AMC." },
+    { question: "What is the typical IT AMC contract length?", answer: "An IT AMC is structured as an annual maintenance agreement, with term, renewal and scope adjustments confirmed in the written contract around your business needs." },
+    { question: "How do onsite visits, remote support and response times work?", answer: "Support combines remote troubleshooting and onsite engineer visits when physical work is required, alongside scheduled preventive checks. Support hours, response arrangements and visit frequency are confirmed in the written agreement." },
   ],
   B: [
     { question: "How do I choose between Cat6 and Cat6A?", answer: "Consider the applications, link lengths, connected equipment, pathway space and future capacity. The complete channel should be specified and verified as a system." },
@@ -89,8 +92,27 @@ const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> =
   ],
 };
 
-const detail: Record<string, { title: string; description: string; intro: string; needs: string[]; deliverables: string[]; benefit: string }> = {
-  A: { title: "IT AMC support for Dubai businesses", description: "Preventive IT maintenance and responsive technical support for business devices, users and office systems in Dubai.", intro: "An IT Annual Maintenance Contract gives a business a defined way to maintain everyday IT systems and request support. Duotek scopes the arrangement around the devices, users and operational requirements at each site.", needs: ["Recurring device or user issues", "Unplanned maintenance and unclear ownership", "Limited visibility into equipment health", "A need for an agreed support scope"], deliverables: ["Preventive checks for covered systems", "Hardware, software and user support within the agreed scope", "Network and connectivity troubleshooting", "Service records and maintenance recommendations"], benefit: "A documented support arrangement helps teams understand what is covered and gives maintenance a regular place in the operating routine." },
+const detail: Record<string, { seoTitle?: string; title: string; description: string; intro: string; needs: string[]; deliverables: string[]; benefit: string }> = {
+  A: {
+    seoTitle: "IT AMC Services in Dubai | Annual Maintenance",
+    title: "IT AMC Services in Dubai",
+    description: "IT AMC services in Dubai covering networking, servers, business email, structured cabling and user support across the UAE. Request a tailored scope.",
+    intro: "An IT Annual Maintenance Contract (IT AMC) gives Dubai and UAE businesses structured preventive maintenance and ongoing technical support under one agreed scope. Duotek supports corporate offices, healthcare facilities, warehouses and logistics sites, retail locations, commercial buildings and hospitality environments—covering user devices alongside enterprise networking, servers, business email and structured cabling.",
+    needs: [
+      "Corporate offices, healthcare facilities, warehouses, retail or hospitality sites needing reliable IT upkeep",
+      "Recurring workstation, printer, Wi-Fi, business email or server issues disrupting staff",
+      "Ad-hoc break-fix support with unclear ownership across IT and cabling vendors",
+      "Need for scheduled preventive checks, documented service records and a clear support scope",
+    ],
+    deliverables: [
+      "Remote helpdesk and troubleshooting during agreed support hours, with response arrangements confirmed in the written AMC",
+      "Onsite engineer visits in Dubai and across the UAE when physical troubleshooting, hardware checks or network work is required",
+      "Scheduled preventive maintenance visits covering network health, server status, backups, racks and workstations as agreed in scope",
+      "Written maintenance and service reports documenting resolved issues, equipment health and practical recommendations",
+      "Defined coverage across desktops, networking, servers, Microsoft 365 / Google Workspace and structured cabling (hardware spares and third-party licenses confirmed per agreement)",
+    ],
+    benefit: "Designed for corporate offices, healthcare facilities, warehouses and logistics teams, retail stores, commercial buildings and hospitality operators seeking accountable IT maintenance under one written scope.",
+  },
   B: { title: "Structured cabling in Dubai", description: "Cat6 and Cat6A data and voice cabling design and installation for offices, fit-outs and commercial buildings.", intro: "Structured cabling is the physical pathway for reliable business connectivity. Duotek plans and installs copper data and voice links with clear termination, labeling and project-specific verification.", needs: ["New office fit-out or building handover", "Unlabeled outlets and patch panels", "Moves, adds or changes to network points", "Existing cabling that needs inspection or rectification"], deliverables: ["Cat6/Cat6A data and voice runs", "RJ45 outlets, faceplates and keystone terminations", "Patch panel installation and cable dressing", "Labels and project-specific connectivity verification"], benefit: "Consistent labeling and organized termination make the physical network easier to understand, maintain and extend." },
   C: { title: "Network rack installation and management", description: "Network rack planning, installation, cable dressing and equipment organization for commercial IT environments.", intro: "A well-planned rack supports safe access and clearer maintenance. Duotek installs and organizes wall-mounted or floor-standing cabinets around equipment, cable routes, power distribution and available space.", needs: ["A new server or communications room", "Crowded racks and difficult maintenance access", "Unlabeled or untidy patching", "Equipment changes or a rack relocation"], deliverables: ["Rack layout and cabinet installation", "Mounting of switches, routers and patch panels", "Cable management and port labeling", "PDU placement and rack documentation"], benefit: "A documented, serviceable rack helps teams identify connections and work around installed equipment more confidently." },
   D: { title: "IP telephony for business teams", description: "IP phone systems, SIP configuration and business call routing for offices and distributed teams.", intro: "IP telephony carries business calls over a managed network. Duotek configures compatible desk phones, extensions, SIP connectivity and call handling to fit the way a team receives and routes calls.", needs: ["A phone system for a new office", "Changing extension or call-routing requirements", "Remote staff needing business calling", "A legacy PBX that needs review"], deliverables: ["IP phone deployment and extension setup", "SIP trunk and dial-plan configuration", "Call routing, hunt groups and IVR", "Voicemail and remote extension setup"], benefit: "A clearly configured phone system makes call flows easier for staff to use and administrators to maintain." },
