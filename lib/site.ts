@@ -4,13 +4,13 @@ const whatsappMessage = "Hello Duotek Group, I would like to enquire about your 
 export const site = {
   url: "https://duotek.ae",
   publicName: "Duotek Group",
-  legalName: "DUOTEK Information Technologies LLC",
+  legalName: "Duotek International LLC",
   founded: "2015",
   phone: "+971 50 504 9838",
   phoneTel: "+971505049838",
   salesEmail: "sales@duotek.ae",
   generalEmail: "info@duotek.ae",
-  address: "Business Village, Block B, Suite 903, Deira, Dubai, UAE",
+  address: "MAI Tower, Office 1301, Suite 13, Al Nahda 1, Dubai, UAE",
   softwareUrl: "https://software.duotek.ae/",
   social: {
     whatsappNumber,
