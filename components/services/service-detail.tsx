@@ -8,6 +8,12 @@ import { site } from "@/lib/site";
 import { services } from "@/content/service-pages";
 import type { ServicePage } from "@/content/service-pages";
 
+function formatServicePhrase(title: string) {
+  return title
+    .replace(/^[A-Z][a-z]+/, (word) => (word === "Dubai" ? word : word.toLowerCase()))
+    .replace(/\bServices\b/g, "services");
+}
+
 export function ServiceDetail({ service }: { service: ServicePage }) {
   const related = services.filter((item) => item.code !== service.code && (item.practice === service.practice || item.code === "K" || item.code === "B")).slice(0, 3);
   const faq = service.faqs;
@@ -21,7 +27,7 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
     <section className="service-detail-output section-pad"><div className="wrap output-grid"><div><span className="eyebrow">03 / Deliverables</span><h2>Useful records, <em>not loose ends.</em></h2><p>Duotek’s published delivery process includes testing and handover documentation. The exact records are shaped around the installed system and the agreed project scope.</p><ul className="check-list">{service.deliverables.map((item) => <li key={item}><span><Check size={15} /></span>{item}</li>)}</ul></div><div className="output-image"><Image src={service.secondaryImage} alt={service.secondaryAlt} width={1000} height={750} loading="lazy" sizes="(max-width: 800px) 100vw, 46vw" /></div></div></section>
     <section className="related-section section-pad"><div className="wrap"><SectionIntro label="04 / Related services" title={<>Connected work, <em>when needed.</em></>} /><div className="related-links">{related.map((item) => <Link href={item.path} key={item.code}><span>{item.practice} / {item.code}</span><strong>{item.title}</strong><ArrowUpRight size={17} /></Link>)}</div>{service.code === "E" && <div className="service-reading"><span className="eyebrow">3CX / Further reading</span><Link href="/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/">Benefits of 3CX IP PBX for businesses in Dubai <ArrowUpRight size={14} /></Link><Link href="/insights/choosing-a-3cx-implementation-partner-in-dubai/">Choosing a 3CX implementation partner in Dubai <ArrowUpRight size={14} /></Link></div>}</div></section>
     <section className="faq-section section-pad"><div className="wrap faq-layout"><SectionIntro label="05 / Service questions" title={<>A few useful <em>answers.</em></>} /><div className="faq-list">{faq.map((item) => <details className="faq-item" key={item.question}><summary>{item.question}<span aria-hidden="true">+</span></summary><div className="faq-answer"><p>{item.answer}</p></div></details>)}</div></div></section>
-    <section className="simple-cta section-pad"><div className="wrap simple-cta-inner"><div><span className="eyebrow">{service.practice} / Project scope</span><h2>Let’s talk about {service.title.toLowerCase()}.</h2></div><ConsultationButton service={service.title} serviceCategory={service.practice} /></div></section>
+    <section className="simple-cta section-pad"><div className="wrap simple-cta-inner"><div><span className="eyebrow">{service.practice} / Project scope</span><h2>Let’s talk about {formatServicePhrase(service.title)}.</h2></div><ConsultationButton service={service.title} serviceCategory={service.practice} /></div></section>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
   </main>;
