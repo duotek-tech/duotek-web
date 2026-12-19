@@ -36,11 +36,17 @@ export function EnquiryForm({ initialService = "", initialServiceCategory = "", 
     setState("sending");
     setError("");
     const form = event.currentTarget;
+    const formData = new FormData(form);
+    const serviceInterest = String(formData.get("service") ?? service).trim();
     try {
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData, headers: { Accept: "application/json" } });
       const result = await response.json() as { success?: boolean; message?: string };
       if (!response.ok || !result.success) throw new Error(result.message || "Please try again or contact our team directly.");
-      trackEvent("generate_lead", { form_type: kind === "survey" ? "site_survey_request" : "consultation", service_name: service, service_category: selectedServiceCategory });
+      trackEvent("generate_lead", {
+        form_location: window.location.pathname,
+        form_name: "project_enquiry",
+        ...(serviceInterest ? { service_interest: serviceInterest } : {}),
+      });
       setState("success");
       form.reset();
       setService("");

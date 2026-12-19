@@ -43,10 +43,20 @@ export function trackPageView(pathname: string) {
 }
 
 export function loadAnalytics() {
-  if (!canTrack() || window.__duotekAnalyticsInitialized) return;
+  if (!canTrack()) return;
+  if (window.__duotekAnalyticsInitialized) {
+    window.gtag?.("consent", "update", { analytics_storage: "granted" });
+    trackPageView(window.location.pathname);
+    return;
+  }
   window.__duotekAnalyticsInitialized = true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function (...args: unknown[]) { window.dataLayer?.push(args); };
+  if (!window.gtag) {
+    window.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
   window.gtag("js", new Date());
   window.gtag("config", site.analyticsId, { send_page_view: false });
   const script = document.createElement("script");
