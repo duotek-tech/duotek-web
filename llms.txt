@@ -1,4 +1,4 @@
-# DUOTEK Information Technologies LLC (Duotek Group)
+# Duotek International LLC (Duotek Group)
 
 > Dubai technology company delivering IT support, ELV infrastructure, business communications, security, automation, and custom software across the UAE.
 
@@ -48,10 +48,10 @@ Duotek works with requirements across corporate offices, commercial fit-outs, lo
 
 ## Company Details
 
-- Legal name: DUOTEK Information Technologies LLC
+- Legal name: Duotek International LLC
 - Trade name: Duotek Group
 - Established: 2015
-- Office: Business Village, Block B, Suite 903, Deira, Dubai, United Arab Emirates
+- Office: MAI Tower, Office 1301, Suite 13, Al Nahda 1, Dubai, UAE
 - Phone: +971 50 504 9838
 - Sales email: sales@duotek.ae
 - Careers & General email: info@duotek.ae
