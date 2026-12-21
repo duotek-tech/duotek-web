@@ -17,7 +17,7 @@ function formatServicePhrase(title: string) {
 export function ServiceDetail({ service }: { service: ServicePage }) {
   const related = services.filter((item) => item.code !== service.code && (item.practice === service.practice || item.code === "K" || item.code === "B")).slice(0, 3);
   const faq = service.faqs;
-  const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: service.title, serviceType: service.category, description: service.description, provider: { "@type": "LocalBusiness", name: site.legalName, url: site.url }, areaServed: ["Dubai", "United Arab Emirates"], url: `${site.url}${service.path}` };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: service.title, serviceType: service.category, description: service.description, provider: { "@type": "LocalBusiness", "@id": `${site.url}/#organization`, name: site.publicName, legalName: site.legalName, url: `${site.url}/` }, areaServed: [{ "@type": "City", name: "Dubai" }, { "@type": "Country", name: "United Arab Emirates" }], url: `${site.url}${service.path}` };
   const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
 
   return <main>
