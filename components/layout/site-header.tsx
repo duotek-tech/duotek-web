@@ -57,7 +57,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner wrap">
         <Link className="brand" href="/" aria-label="Duotek Group home" onClick={() => setOpen(false)}>
-          <Image src="/images/duotek-logo-transparent.webp" width={218} height={64} alt="Duotek Group" priority />
+          <Image src="/images/duotek-logo-light.webp" width={300} height={102} alt="Duotek Group" priority />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation" onClick={(event) => {
           if ((event.target as HTMLElement).closest("a") && servicesMenuRef.current) servicesMenuRef.current.open = false;
