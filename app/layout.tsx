@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -23,24 +22,56 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#10191e", width: "device-width", initialScale: 1 };
 
-const organization = {
+const organizationGraph = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "LocalBusiness"],
-  name: site.publicName,
-  legalName: site.legalName,
-  alternateName: "DUOTEK Information Technologies LLC",
-  url: site.url,
-  logo: `${site.url}/images/duotek-logo-transparent.webp`,
-  image: `${site.url}/images/hero-workspace-v2.webp`,
-  foundingDate: site.founded,
-  telephone: site.phoneTel,
-  email: site.salesEmail,
-  address: { "@type": "PostalAddress", streetAddress: "MAI Tower, Office 1301, Suite 13, Al Nahda 1", addressLocality: "Dubai", addressRegion: "Dubai", addressCountry: "AE" },
-  areaServed: ["Dubai", "United Arab Emirates"],
-  sameAs: [site.social.instagramUrl, site.social.facebookUrl],
-  description: "IT, ELV and software engineering services for businesses and connected properties in Dubai and across the UAE.",
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness"],
+      "@id": `${site.url}/#organization`,
+      name: site.publicName,
+      legalName: site.legalName,
+      alternateName: ["DUOTEK Information Technologies LLC", "Duotek"],
+      url: `${site.url}/`,
+      logo: { "@type": "ImageObject", url: `${site.url}/images/duotek-logo-transparent.webp` },
+      image: `${site.url}/images/hero-workspace-v2.webp`,
+      foundingDate: site.founded,
+      telephone: site.phoneTel,
+      email: site.salesEmail,
+      address: { "@type": "PostalAddress", streetAddress: "MAI Tower, Office 1301, Suite 13, Al Nahda 1", addressLocality: "Dubai", addressRegion: "Dubai", addressCountry: "AE" },
+      areaServed: [
+        { "@type": "City", name: "Dubai" },
+        { "@type": "Country", name: "United Arab Emirates" },
+      ],
+      contactPoint: [
+        { "@type": "ContactPoint", contactType: "sales", email: site.salesEmail, telephone: site.phoneTel, areaServed: "AE", availableLanguage: ["en"] },
+        { "@type": "ContactPoint", contactType: "customer support", email: site.generalEmail, telephone: site.phoneTel, areaServed: "AE", availableLanguage: ["en"] },
+      ],
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:30", closes: "17:30" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "08:30", closes: "13:00" },
+      ],
+      subOrganization: {
+        "@type": "Organization",
+        "@id": "https://software.duotek.ae/#organization",
+        name: "Duotek Software",
+        legalName: site.legalName,
+        url: site.softwareUrl,
+        description: "Digital product and software engineering division of Duotek Group in Dubai, UAE.",
+      },
+      sameAs: [site.social.instagramUrl, site.social.facebookUrl],
+      description: "IT, ELV and custom software company serving businesses and connected properties in Dubai and across the UAE.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.publicName,
+      publisher: { "@id": `${site.url}/#organization` },
+      inLanguage: "en-AE",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-AE"><head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /></head><body><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><div id="main-content">{children}</div><SiteFooter /><FloatingWhatsApp /><Script id="duotek-organization" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} /><SiteAnalytics /><MotionSystem /><CookieConsent /><ConsultationDialog /></body></html>;
+  return <html lang="en-AE"><head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /></head><body><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><div id="main-content">{children}</div><SiteFooter /><FloatingWhatsApp /><script id="duotek-organization" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationGraph) }} /><SiteAnalytics /><MotionSystem /><CookieConsent /><ConsultationDialog /></body></html>;
 }

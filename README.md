@@ -1,6 +1,6 @@
 # Duotek Group website
 
-Next.js App Router website for Duotek Group, built for static export to Hostinger Apache. The public brand is Duotek Group; the legal company is DUOTEK Information Technologies LLC.
+Next.js App Router website for Duotek Group, built for static export to Hostinger Apache. The public brand is Duotek Group; the legal company is Duotek International LLC.
 
 ## Local development
 

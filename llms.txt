@@ -1,55 +1,60 @@
 # Duotek International LLC (Duotek Group)
 
-> Dubai technology company delivering IT support, ELV infrastructure, business communications, security, automation, and custom software across the UAE.
+> Dubai technology company delivering IT support, ELV infrastructure, business communications, security, automation and custom software across the UAE.
 
-## About
+## About & Group Structure
 
-Duotek Group was established in Dubai in 2015. The company helps businesses and property owners plan, install, support, and improve workplace technology and connected systems. Its core practice covers IT and ELV infrastructure, supported by a dedicated custom software and digital engineering capability.
+Duotek Group (legal entity: Duotek International LLC) was established in Dubai in 2015. The company plans, installs, supports and maintains IT and ELV infrastructure, and develops custom software, for organizations across the UAE.
+
+- [Duotek Group (Main Site)](https://duotek.ae/): Core IT support, structured cabling, enterprise networking, ELV systems, security, communications, and group solutions.
+- [Duotek Software Division Overview](https://duotek.ae/software/): Custom web applications, mobile apps, business portals, APIs and workflow automation.
+- [Duotek Software (Dedicated Division)](https://software.duotek.ae/): Dedicated digital product and application engineering division of Duotek Group for bespoke websites, iOS/Android mobile apps, e-commerce platforms, and custom business software.
 
 ## Primary Pages
 
-- [Home](https://duotek.ae/): Overview of Duotek's IT, ELV, automation, security, communications, and software capabilities.
-- [Services Overview](https://duotek.ae/services/): Overview hub connecting Duotek's IT Services, ELV Systems, and Custom Software practices.
-- [IT Services](https://duotek.ae/it-services/): Managed IT AMC support, business networking, server setup, and Microsoft 365 / Google Workspace email.
-- [ELV Systems](https://duotek.ae/elv-services/): Cat6/Cat6A structured cabling, server racks, IP telephony, 3CX PBX, CCTV surveillance, biometric access control, and smart automation.
-- [Software](https://duotek.ae/software/): Bespoke web applications, iOS/Android mobile apps, client portals, APIs, and business automation in Dubai.
-- [About](https://duotek.ae/about/): Company background, delivery approach, industries served, and selected client relationships.
-- [Careers](https://duotek.ae/careers/): Technology careers, open positions (Outdoor Sales Executive, Sales & Marketing Executive, IT Sales Executive), and CV submissions to sales@duotek.ae / info@duotek.ae.
-- [Contact](https://duotek.ae/contact/): Dubai office details and project enquiry form.
+- [Home](https://duotek.ae/): Overview of Duotek Group's IT, ELV, automation, security, communications, and connected systems capabilities.
+- [Services Overview](https://duotek.ae/services/): Overview hub connecting Duotek's eleven IT Services and ELV Systems pages.
+- [IT Services Overview](https://duotek.ae/it-services/): Managed IT AMC support, enterprise networking, server installation, and business email setup.
+- [ELV Systems Overview](https://duotek.ae/elv-services/): Cat6/Cat6A structured cabling, server racks, IP telephony, 3CX PBX, CCTV surveillance, access control, and smart automation.
+- [Software Division Overview](https://duotek.ae/software/): Custom web applications, mobile apps, business portals, APIs and workflow automation.
+- [Industries](https://duotek.ae/industries/): Example IT and ELV applications across corporate offices, healthcare, warehouses/logistics, retail, commercial buildings, and hospitality.
+- [Insights](https://duotek.ae/insights/): Practical technical guides for UAE infrastructure and telephony buyers.
+- [About](https://duotek.ae/about/): Company background, working principles, mission, vision, and selected client relationships.
+- [Careers](https://duotek.ae/careers/): Open positions and recruitment contact (`info@duotek.ae`).
+- [Contact](https://duotek.ae/contact/): Dubai office location, working hours, and enquiry form.
+- [Privacy Notice](https://duotek.ae/privacy/): Website form and optional analytics handling.
 - [Terms & Conditions](https://duotek.ae/terms/): Official legal and commercial terms of engagement.
 
-## IT and ELV Services
+## Dedicated IT Service Pages
 
-- IT AMC and ongoing user support.
-- Cat6/Cat6A structured cabling and fiber infrastructure.
-- Network rack installation, cleanup, labeling, and power organization.
-- Business networking, managed switches, Wi-Fi, firewalls, and VPNs.
-- Physical and virtual server installation and configuration.
-- IP telephony, business phone systems, and 3CX IP PBX.
-- CCTV surveillance and remote viewing.
-- Biometric, card, and facial-recognition access control.
-- Smart home and commercial automation.
-- Business email configuration and migration planning.
+- [IT AMC Support for Dubai Businesses](https://duotek.ae/it-services/it-amc/): Annual Maintenance Contracts, preventive checks, user/device troubleshooting, and service reporting.
+- [Enterprise Networking & Wi-Fi in Dubai](https://duotek.ae/it-services/networking/): LAN, WAN, managed switches, Wi-Fi planning, VLANs, firewalls, and VPNs.
+- [Business Server Installation in Dubai](https://duotek.ae/it-services/server-installation/): Rackmount/virtual server setup, OS baseline configuration, directory services, storage, and backup planning.
+- [Business Email Setup & Migration in Dubai](https://duotek.ae/it-services/business-email/): Microsoft 365 and Google Workspace mailboxes, domain MX records, SPF, DKIM, and DMARC.
 
-## Custom Software Services
+## Dedicated ELV System Pages
 
-- Custom web applications and client portals.
-- Business dashboards and workflow tools.
-- iOS and Android mobile applications.
-- Cloud backends and secure APIs.
-- ERP and CRM integrations.
-- Workflow automation and compatible IoT or ELV system integration.
+- [Structured Cabling in Dubai (Cat6 & Cat6A)](https://duotek.ae/elv-services/structured-cabling/): Data and voice copper cabling, RJ45 terminations, patch panels, labeling, and connectivity verification.
+- [Network Rack Installation & Management](https://duotek.ae/elv-services/network-racks/): Wall and floor cabinets, switch/patch mounting, cable dressing, PDU layout, and rack documentation.
+- [Business IP Telephony Systems](https://duotek.ae/elv-services/ip-telephony/): IP desk phones, SIP trunk setup, call routing, IVR, and remote extensions.
+- [3CX IP PBX Solutions in Dubai & UAE](https://duotek.ae/elv-services/3cx/): 3CX deployment, extensions, call queues, softphones, and call-flow configuration.
+- [Commercial CCTV Surveillance Systems](https://duotek.ae/elv-services/cctv/): IP camera placement, PoE switching, NVR storage sizing, playback, and authorized remote access.
+- [Commercial Access Control Systems](https://duotek.ae/elv-services/access-control/): Card, PIN, and supported biometric door readers, controllers, and access permissions.
+- [Smart Building & Home Automation](https://duotek.ae/elv-services/smart-automation/): Practical lighting, climate, motorized blind, and control scene integrations.
 
-Software engagements begin with requirements discovery and are scoped around the users, workflows, data, integrations, security needs, and deployment plan of each project.
+## Technical Insights
 
-## Industries and Project Types
-
-Duotek works with requirements across corporate offices, commercial fit-outs, logistics, healthcare facilities, retail, hospitality, education, sports facilities, warehouses, SMEs, and residential properties. Services are subject to project assessment, site conditions, and an agreed scope.
+- [Cat6 or Cat6A Structured Cabling Guide](https://duotek.ae/insights/cat6-vs-cat6a-structured-cabling/): Choosing structured cabling categories for Dubai office fit-outs and commercial networks.
+- [Defining an IT Annual Maintenance Contract](https://duotek.ae/insights/it-amc-scope-for-dubai-businesses/): What systems, preventive maintenance, reactive SLAs, and reporting to agree in an IT AMC.
+- [Planning a Maintainable Network Rack](https://duotek.ae/insights/planning-a-maintainable-network-rack/): Equipment clearances, cable management, port labeling, and handover records.
+- [Benefits of 3CX IP PBX for Businesses in Dubai](https://duotek.ae/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/): Software PBX extension management, network readiness, and UAE regulatory context.
+- [Choosing a 3CX Implementation Partner in Dubai](https://duotek.ae/insights/choosing-a-3cx-implementation-partner-in-dubai/): Evaluating call-flow scoping, LAN readiness, carrier coordination, and ongoing support.
 
 ## Company Details
 
 - Legal name: Duotek International LLC
 - Trade name: Duotek Group
+- Software division: Duotek Software (https://software.duotek.ae/)
 - Established: 2015
 - Office: MAI Tower, Office 1301, Suite 13, Al Nahda 1, Dubai, UAE
 - Phone: +971 50 504 9838
@@ -60,4 +65,4 @@ Duotek works with requirements across corporate offices, commercial fit-outs, lo
 
 ## Accuracy Note
 
-Vendor certification, authorized-partner status, regulatory approvals, warranties, response times, and service-level commitments apply only when explicitly documented in a current proposal or contract.
+Vendor certification, authorized-partner status, regulatory approvals, warranties, response times, and service-level commitments apply only when explicitly documented in a current proposal or contract. All URLs listed here are standard static web pages; presence in this file does not represent a ranking or visibility claim.

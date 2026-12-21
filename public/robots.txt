@@ -1,4 +1,4 @@
-# Robots.txt for Duotek Group (DUOTEK Information Technologies LLC)
+# Robots.txt for Duotek Group (Duotek International LLC)
 # Official Website: https://duotek.ae/
 
 User-agent: *
