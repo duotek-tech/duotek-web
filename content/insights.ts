@@ -23,6 +23,10 @@ export const insights: Insight[] = [
       { heading: "What changes with Cat6A?", paragraphs: ["Cat6A typically has more stringent performance requirements and can be physically larger or less flexible than Cat6. That affects conduit fill, bend radius, termination and cable-management space, especially in dense pathways.", "A specification should consider the entire channel: cable, outlets, patch panels, patch cords, installation quality and test requirements. Category labels alone do not confirm that a finished link meets its intended performance."] },
       { heading: "Questions to ask during a fit-out", paragraphs: ["Confirm the applications, link lengths, expected equipment and available pathway space. Ask how outlets will be labeled, how the installed links will be verified, and what records will be handed over.", "For a Dubai office or commercial project, Duotek can review the site scope and discuss Cat6/Cat6A structured cabling, termination, labeling and project-specific testing requirements."] },
     ],
+    relatedLinks: [
+      { title: "Structured cabling in Dubai", href: "/elv-services/structured-cabling/" },
+      { title: "Network rack installation and management", href: "/elv-services/network-racks/" },
+    ],
   },
   {
     slug: "it-amc-scope-for-dubai-businesses",
@@ -71,6 +75,10 @@ export const insights: Insight[] = [
       { heading: "Begin with equipment and access", paragraphs: ["Before selecting a cabinet, account for the switches, patch panels, routers, servers and power equipment that need to fit. Allow space for planned growth and the clearances needed to service the installed equipment.", "The rack location should support safe access, suitable ventilation and practical cable routes. Room conditions and building constraints should be checked at the site."] },
       { heading: "Make cable paths understandable", paragraphs: ["Separate and dress patching so that ports can be followed without disturbing unrelated connections. Labeling should be consistent between outlets, patch panels and the handover records.", "Plan vertical and horizontal cable management alongside rack units. Dense bundles, sharp bends and blocked service access make future changes harder."] },
       { heading: "Document the handover", paragraphs: ["A rack elevation, port schedule and equipment list give the customer a usable reference after installation. Include any relevant power distribution and network topology details within the agreed scope.", "Duotek provides network rack installation and management for commercial environments in Dubai and across the UAE."] },
+    ],
+    relatedLinks: [
+      { title: "Network rack installation and management", href: "/elv-services/network-racks/" },
+      { title: "Structured cabling in Dubai", href: "/elv-services/structured-cabling/" },
     ],
   },
   {
