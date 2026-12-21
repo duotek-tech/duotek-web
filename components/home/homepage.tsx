@@ -36,7 +36,7 @@ export function Homepage() {
             <span className="hero-photo-caption">01 <i /> CONNECTED WORKPLACES / UAE</span>
             <div className="hero-visual-mark" aria-hidden="true"><span>DUO</span><span>TEK</span><i /></div>
           </div>
-          <div className="hero-edge-note" aria-hidden="true">25° 16′ N <span /> 55° 18′ E</div>
+          <div className="hero-edge-note" aria-hidden="true">25° 17′ N <span /> 55° 22′ E</div>
         </div>
         <a className="hero-scroll" href="#challenge"><span>Scroll to explore</span><ArrowDown size={14} /></a>
         <svg className="hero-trace" viewBox="0 0 520 120" fill="none" aria-hidden="true"><path d="M0 91h141l38-38h99l36 36h90l42-42h74" stroke="currentColor" strokeWidth="1"/><circle cx="141" cy="91" r="3" fill="currentColor"/><circle cx="278" cy="53" r="3" fill="currentColor"/><circle cx="446" cy="47" r="3" fill="currentColor"/></svg>
