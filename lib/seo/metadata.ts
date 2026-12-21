@@ -10,6 +10,10 @@ type PageMetadataInput = {
   type?: "website" | "article";
 };
 
+export function serviceMetaTitle(serviceTitle: string): string {
+  return /\b(Dubai|UAE)\b/i.test(serviceTitle) ? serviceTitle : `${serviceTitle} in Dubai`;
+}
+
 export function pageMetadata({ title, description, canonical, image = "/images/og-duotek-share.jpg", imageAlt = "Duotek Group — IT, ELV and software engineering in Dubai", type = "website" }: PageMetadataInput): Metadata {
   const url = `${site.url}${canonical}`;
   const socialTitle = title.includes(site.publicName) ? title : `${title} | ${site.publicName}`;
