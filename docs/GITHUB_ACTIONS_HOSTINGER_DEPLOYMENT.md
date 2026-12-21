@@ -2,7 +2,7 @@
 
 ## Repository and migration state
 
-- Canonical GitHub repository: `https://github.com/duotek-tech/duotek-web.git`. The former personal repository `https://github.com/nadeerep07/duotek-web.git` is retained temporarily as a read-only/manual backup remote (`personal-backup`), with automatic Hostinger deployment disabled there to prevent dual publishing.
+- Canonical GitHub repository: `https://github.com/duotek-tech/duotek-web.git`. **`HOSTINGER_AUTODEPLOY_ENABLED=true`** is active on `duotek-tech/duotek-web` and Hostinger automatic deployment is restored for `duotek.ae`. The former personal repository `https://github.com/nadeerep07/duotek-web.git` is retained temporarily as a backup remote (`personal-backup`) with **`HOSTINGER_AUTODEPLOY_ENABLED=false`** to prevent dual publishing.
 - Legacy backups preserved cleanly:
   - `backup/legacy-oct-2026` / `duotek-legacy-main-oct-2026`: preserves `duotek-tech/duotek-web`'s October 19, 2026 legacy HTML `main` commit (`c590786bb8a89349af25938892970da723d64255`).
   - `duotek-legacy-main-before-nextjs-2026-12-15`: preserves `nadeerep07/duotek-web`'s pre-Next.js `main` commit (`d11b5722b5bf81fce4d7b13c59a0058ceeb14e3d`).
@@ -28,7 +28,7 @@ The workflow writes the triggering source SHA, workflow run ID and run URL into 
 
 1. In the canonical GitHub repository (`duotek-tech/duotek-web`), go to **Settings → Environments** and create **`hostinger-production`**. Restrict its deployment branches to `main`; add required reviewers if the team's release process needs an approval step.
 2. In **`duotek-tech/duotek-web`** → **Settings → Actions → General → Workflow permissions**, select **Read and write permissions** (so `GITHUB_TOKEN` can push the built static export to `production`). Do not add Hostinger passwords, SSH keys, or API tokens as secrets.
-3. Keep `HOSTINGER_AUTODEPLOY_ENABLED` unset (or `false`) on `duotek-tech/duotek-web` until the first staging/production dry run is verified; set repository variable `HOSTINGER_AUTODEPLOY_ENABLED` to `true` only when ready for automatic `main`-push deployments. Manual dispatch requires `approve_production: true`.
+3. Keep **`HOSTINGER_AUTODEPLOY_ENABLED=true`** on `duotek-tech/duotek-web` for automatic `main`-push deployments (previously validated cleanly via manual `workflow_dispatch` run `49883801209` with `approve_production: true` publishing `1a21ea69`).
 4. Disable simultaneous deployment on the personal backup repo (`nadeerep07/duotek-web`): delete or set `HOSTINGER_AUTODEPLOY_ENABLED=false` (and optionally disable Actions workflows on `nadeerep07/duotek-web`).
 5. Ensure `production` branch protection (if enabled) permits `github-actions[bot]` commits without force-push.
 
@@ -48,7 +48,7 @@ Before a separately approved migration:
 3. Pause Hostinger auto-deployment before changing `main` to the Next.js source tree. This prevents a source commit from being deployed as if it were a static website.
 4. Preserve the backup tag and Hostinger file backup; do not delete the legacy Git history.
 
-These are future instructions only. No tag, branch, Hostinger setting or deployment was changed while preparing this file.
+Migration and backup steps 1–4 above are **complete**: `backup/legacy-oct-2026`, `duotek-legacy-main-oct-2026`, and `duotek-legacy-main-before-nextjs-2026-12-15` are pushed to `duotek-tech/duotek-web`, `production` is initialized (`1a21ea69`), and `HOSTINGER_AUTODEPLOY_ENABLED=true` is enabled alongside Hostinger auto-deploy.
 
 ## Hostinger hPanel settings
 
@@ -80,4 +80,4 @@ For the initial migration only, the pre-migration live SHA/tag and Hostinger fil
 
 ## Scope and deployment status
 
-This file and workflow configure only `duotek.ae`'s static export branch. They do not publish a deployment to Hostinger, alter Hostinger settings, push a Git branch, modify the current live site, or deploy to `software.duotek.ae`.
+This file and workflow configure only `duotek.ae`'s `production` static export branch in `duotek-tech/duotek-web` (`HOSTINGER_AUTODEPLOY_ENABLED=true`; personal repo `HOSTINGER_AUTODEPLOY_ENABLED=false`). Pushing approved changes to `main` builds and publishes `production` for Hostinger automatic deployment without altering `software.duotek.ae`.

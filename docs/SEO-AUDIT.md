@@ -8,11 +8,11 @@
 
 ## 1. Historical Search Console Baseline vs. Current Post-Migration Architecture
 
-**Historical Baseline Recorded December 14, 2026:**
-- Total clicks: `74` | Total impressions: `1,629` | Average CTR: `4.5%` | Average position: `22.3`
-- Search queries: `113` | Indexed pages: `7` | Non-indexed pages: `18`
-- Branded clicks: At least `45` (majority non-branded gap)
-- Historical `/software/` page: `522` impressions, `0` clicks *(cannot infer exact date range/property scope without direct GSC access; requires manual verification in Google Search Console).*
+**Historical Baseline Recorded December 14, 2026 (Manually Collected Google Search Console Export):**
+- **Performance:** `74` total clicks | `1,629` total impressions | `4.5%` average CTR | `22.3` average position | `113` search queries
+- **Branded vs. Non-Branded:** At least `45` branded clicks (majority non-branded commercial gap)
+- **Index Coverage:** `7` indexed pages | `18` non-indexed pages (`7` Excluded: page with redirect, `5` Excluded: not found 404, `5` Excluded: crawled — currently not indexed, `1` Excluded: discovered — currently not indexed)
+- **Historical `/software/` Page & Query Risk:** `522` impressions, `0` clicks (`"online custom software development"`: `344` impressions, `0` clicks, average position `5.39`). Treat keyword overlap against `software.duotek.ae` as a risk to monitor rather than a confirmed diagnosis without live post-migration GSC breakdowns; exact reporting window/filters require manual Search Console access.
 
 Since December 15, 2026, live production (`2cc2c44c`) upgraded the site from 10+ HTML files to **28 statically exported canonical pages** (`11` individual IT/ELV service pages, `5` insight articles, hub & corporate pages), all verified returning HTTP `200 OK` on `https://duotek.ae/`.
 

@@ -181,9 +181,24 @@ try {
     }
     record("Responsive widths 320–1920px have no horizontal overflow", viewportResults.every((item) => !item.overflow), JSON.stringify(viewportResults));
     await mobilePage.setViewportSize({ width: 390, height: 844 });
+    const closedInert = await mobilePage.locator("#mobile-navigation").evaluate((node) => ({
+      inert: node.hasAttribute("inert") && node.inert,
+      ariaHidden: node.getAttribute("aria-hidden"),
+    }));
+    record("Closed mobile drawer has inert and aria-hidden=true", closedInert.inert && closedInert.ariaHidden === "true", JSON.stringify(closedInert));
+
     const menuButton = mobilePage.getByRole("button", { name: "Open navigation" });
     await menuButton.click();
-    const mobileNavOpen = await mobilePage.locator("#mobile-navigation").evaluate((node) => node.classList.contains("is-open"));
+    const mobileNavOpen = await mobilePage.locator("#mobile-navigation").evaluate((node) => node.classList.contains("is-open") && !node.hasAttribute("inert") && node.getAttribute("aria-hidden") === "false");
+    await mobilePage.keyboard.press("Escape");
+    const restoredAfterEsc = await mobilePage.evaluate(() => ({
+      open: document.getElementById("mobile-navigation")?.classList.contains("is-open"),
+      inert: document.getElementById("mobile-navigation")?.hasAttribute("inert"),
+      focusedMenuToggle: document.activeElement?.classList.contains("menu-toggle"),
+    }));
+    record("Mobile drawer Escape closes menu, restores inert and returns focus", !restoredAfterEsc.open && !!restoredAfterEsc.inert && !!restoredAfterEsc.focusedMenuToggle, JSON.stringify(restoredAfterEsc));
+
+    await menuButton.click();
     await mobilePage.locator("#mobile-navigation").getByRole("link", { name: /Industries/i }).click();
     await mobilePage.waitForURL("**/industries/");
     const mobileNavClosed = !(await mobilePage.locator("#mobile-navigation").evaluate((node) => node.classList.contains("is-open")));

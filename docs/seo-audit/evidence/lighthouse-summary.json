@@ -1,11 +1,11 @@
 {
-  "testedAt": "2026-12-15T09:21:26.017Z",
+  "testedAt": "2026-12-16T20:19:50.022Z",
   "url": "static export via localhost preview",
   "results": {
     "desktop": {
       "scores": {
         "performance": 99,
-        "accessibility": 97,
+        "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
@@ -14,35 +14,35 @@
         "cumulative-layout-shift": "0.013",
         "interaction-to-next-paint": "not reported",
         "total-blocking-time": "0 ms",
-        "first-contentful-paint": "0.8 s"
+        "first-contentful-paint": "0.7 s"
       },
       "failedAudits": [
         {
           "id": "first-contentful-paint",
           "title": "First Contentful Paint",
-          "score": 0.96,
-          "displayValue": "0.8 s",
+          "score": 0.98,
+          "displayValue": "0.7 s",
           "nodes": []
         },
         {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.97,
+          "score": 0.98,
           "displayValue": "0.8 s",
           "nodes": []
         },
         {
           "id": "speed-index",
           "title": "Speed Index",
-          "score": 0.97,
-          "displayValue": "1.0 s",
+          "score": 0.99,
+          "displayValue": "0.8 s",
           "nodes": []
         },
         {
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
           "score": 0,
-          "displayValue": "Est savings of 1,269 KiB",
+          "displayValue": "Est savings of 1,276 KiB",
           "nodes": [
             {},
             {},
@@ -55,14 +55,14 @@
           "id": "document-latency-insight",
           "title": "Document request latency",
           "score": 0.5,
-          "displayValue": "Est savings of 71 KiB",
+          "displayValue": "Est savings of 78 KiB",
           "nodes": []
         },
         {
           "id": "image-delivery-insight",
           "title": "Improve image delivery",
           "score": 0.5,
-          "displayValue": "Est savings of 362 KiB",
+          "displayValue": "Est savings of 360 KiB",
           "nodes": [
             {
               "selector": "div.wrap > div.challenge-heading > div.challenge-image > img",
@@ -118,7 +118,7 @@
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
           "score": 0,
-          "displayValue": "Est savings of 440 ms",
+          "displayValue": "Est savings of 360 ms",
           "nodes": [
             {},
             {}
@@ -128,7 +128,7 @@
           "id": "unused-css-rules",
           "title": "Reduce unused CSS",
           "score": 0,
-          "displayValue": "Est savings of 44 KiB",
+          "displayValue": "Est savings of 46 KiB",
           "nodes": [
             {}
           ]
@@ -144,46 +144,19 @@
             {},
             {}
           ]
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0,
-          "nodes": [
-            {
-              "selector": "footer.site-footer > div.footer-main > div.footer-brand > p.footer-address",
-              "snippet": "<p class=\"footer-address\">",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #727576, background color: #0b1216, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "selector": "footer.site-footer > div.footer-bottom > div > button.privacy-settings-button",
-              "snippet": "<button class=\"privacy-settings-button\" type=\"button\">",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.93 (foreground color: #6f7374, background color: #0b1216, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "selector": "body > aside.consent-banner > div > p",
-              "snippet": "<p>",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "selector": "aside.consent-banner > div > p > a",
-              "snippet": "<a href=\"/privacy/\">",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ]
         }
       ]
     },
     "mobile": {
       "scores": {
         "performance": 83,
-        "accessibility": 97,
+        "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "largest-contentful-paint": "3.9 s",
-        "cumulative-layout-shift": "0",
+        "largest-contentful-paint": "4.0 s",
+        "cumulative-layout-shift": "0.002",
         "interaction-to-next-paint": "not reported",
         "total-blocking-time": "10 ms",
         "first-contentful-paint": "2.6 s"
@@ -192,29 +165,29 @@
         {
           "id": "first-contentful-paint",
           "title": "First Contentful Paint",
-          "score": 0.63,
+          "score": 0.65,
           "displayValue": "2.6 s",
           "nodes": []
         },
         {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.52,
-          "displayValue": "3.9 s",
+          "score": 0.5,
+          "displayValue": "4.0 s",
           "nodes": []
         },
         {
           "id": "speed-index",
           "title": "Speed Index",
-          "score": 0.91,
-          "displayValue": "3.2 s",
+          "score": 0.94,
+          "displayValue": "3.0 s",
           "nodes": []
         },
         {
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
           "score": 0,
-          "displayValue": "Est savings of 1,214 KiB",
+          "displayValue": "Est savings of 1,218 KiB",
           "nodes": [
             {},
             {},
@@ -227,7 +200,7 @@
           "id": "document-latency-insight",
           "title": "Document request latency",
           "score": 0.5,
-          "displayValue": "Est savings of 71 KiB",
+          "displayValue": "Est savings of 78 KiB",
           "nodes": []
         },
         {
@@ -286,7 +259,7 @@
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
           "score": 0,
-          "displayValue": "Est savings of 1,370 ms",
+          "displayValue": "Est savings of 1,330 ms",
           "nodes": [
             {},
             {}
@@ -295,22 +268,22 @@
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "score": 0.65,
-          "displayValue": "6.0 s",
+          "score": 0.66,
+          "displayValue": "5.9 s",
           "nodes": []
         },
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
           "score": 0.99,
-          "displayValue": "70 ms",
+          "displayValue": "80 ms",
           "nodes": []
         },
         {
           "id": "unused-css-rules",
           "title": "Reduce unused CSS",
           "score": 0,
-          "displayValue": "Est savings of 38 KiB",
+          "displayValue": "Est savings of 39 KiB",
           "nodes": [
             {}
           ]
@@ -325,33 +298,6 @@
             {},
             {},
             {}
-          ]
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0,
-          "nodes": [
-            {
-              "selector": "footer.site-footer > div.footer-main > div.footer-brand > p.footer-address",
-              "snippet": "<p class=\"footer-address\">",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #727576, background color: #0b1216, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "selector": "footer.site-footer > div.footer-bottom > div > button.privacy-settings-button",
-              "snippet": "<button class=\"privacy-settings-button\" type=\"button\">",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.93 (foreground color: #6f7374, background color: #0b1216, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "selector": "body > aside.consent-banner > div > p",
-              "snippet": "<p>",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "selector": "aside.consent-banner > div > p > a",
-              "snippet": "<a href=\"/privacy/\">",
-              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #6e7779, background color: #faf8f5, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
           ]
         }
       ]

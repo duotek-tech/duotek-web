@@ -54,9 +54,15 @@ for (const route of requiredRoutes) {
   if (canonicals.length !== 1) errors.push(`${route} contains ${canonicals.length} canonical links`);
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1] || "";
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "";
+  const ogTitle = html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] || "";
+  const twitterTitle = html.match(/<meta name="twitter:title" content="([^"]*)"/)?.[1] || "";
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || "";
   if (!title) errors.push(`${route} has no title`);
-  if (!description || description.length < 40 || description.length > 320) errors.push(`${route} has a missing or implausible meta description (${description.length} chars)`);
+  if (title.length > 72) errors.push(`${route} title exceeds 72 chars (${title.length}): ${title}`);
+  for (const label of [title, ogTitle, twitterTitle]) {
+    if (/(?:in Dubai|in the UAE).{0,24}\b(?:in Dubai|in the UAE)\b/i.test(label)) errors.push(`${route} contains duplicate location phrase in metadata: ${label}`);
+  }
+  if (!description || description.length < 40 || description.length > 170) errors.push(`${route} has a missing or suboptimal meta description length (${description.length} chars)`);
   if (routeTitles.has(title)) errors.push(`${route} duplicates a page title`);
   if (routeDescriptions.has(description)) errors.push(`${route} duplicates a meta description`);
   routeTitles.add(title);
@@ -73,26 +79,57 @@ for (const route of requiredRoutes) {
     if (ogPath.startsWith("/images/") && !(await exists(path.join(root, ogPath.slice(1)))) ) errors.push(`${route} references missing Open Graph image ${ogPath}`);
   }
   if (route === "/" && !html.includes('name="google-site-verification"')) errors.push("Homepage lacks the Google Search Console verification meta tag");
+  if (!html.includes('"@id":"https://duotek.ae/#organization"') || !html.includes('"subOrganization"') || !html.includes('https://software.duotek.ae/#organization') || !html.includes('"@type":"WebSite"') || !html.includes('"openingHoursSpecification"')) {
+    errors.push(`${route} is missing unified Organization/subOrganization/WebSite/openingHours structured data`);
+  }
+  if (!html.includes('id="mobile-navigation"') || !/<div[^>]+id="mobile-navigation"[^>]+inert=""/.test(html)) {
+    errors.push(`${route} #mobile-navigation is missing initial inert attribute`);
+  }
+  for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = anchor[1];
+    const inner = anchor[2];
+    const hasAriaLabel = /\baria-label="[^"]+"/i.test(attrs) || /\baria-labelledby="[^"]+"/i.test(attrs);
+    const visibleText = inner.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    const hasAltText = /\balt="[^"]+"/i.test(inner);
+    if (!hasAriaLabel && !visibleText && !hasAltText) errors.push(`${route} contains an empty-name link (${attrs.slice(0, 80)})`);
+  }
   if (html.includes('name="robots" content="noindex')) errors.push(`${route} is accidentally noindex`);
   if (/localhost|127\.0\.0\.1/i.test(canonical)) errors.push(`${route} has a development canonical`);
+  if (route === "/software/" && !html.includes('href="https://software.duotek.ae/"')) errors.push("/software/ is missing link to https://software.duotek.ae/");
+  if (route === "/industries/" && !html.includes('href="/it-services/networking/">Networking<')) errors.push("/industries/ Retail Networking link does not point to /it-services/networking/");
   if (serviceRoutes.includes(route)) {
     for (const schema of ['"@type":"Service"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"']) {
       if (!html.includes(schema)) errors.push(`${route} is missing ${schema} structured data`);
     }
   }
-  if (route.startsWith("/insights/") && ["benefits-of-3cx-ip-pbx-for-dubai-businesses", "choosing-a-3cx-implementation-partner-in-dubai"].some((slug) => route.includes(slug))) {
-    if (!html.includes('"@type":"Article"') || !html.includes('"datePublished":"2026-12-15"') || !html.includes('"dateModified":"2026-12-15"')) errors.push(`${route} is missing Article schema or valid publication dates`);
+  if (route.startsWith("/insights/") && route !== "/insights/") {
+    if (!html.includes('"@type":"Article"')) errors.push(`${route} is missing Article structured data`);
     if (!html.includes('"@type":"BreadcrumbList"')) errors.push(`${route} is missing BreadcrumbList structured data`);
-    for (const target of ["/elv-services/3cx/", "/elv-services/ip-telephony/", "/it-services/networking/"]) if (!html.includes(`href="${target}"`)) errors.push(`${route} is missing related service link ${target}`);
-    if (!html.includes("Authoritative references") || !html.includes("Frequently asked questions")) errors.push(`${route} is missing citations or FAQs`);
+    if (!html.includes("Related services and reading")) errors.push(`${route} is missing related internal service links`);
+    if (!route.includes("3cx") && html.includes("Planning a business telephony project?")) errors.push(`${route} still displays unrelated telephony CTA`);
+    if (["benefits-of-3cx-ip-pbx-for-dubai-businesses", "choosing-a-3cx-implementation-partner-in-dubai"].some((slug) => route.includes(slug))) {
+      for (const target of ["/elv-services/3cx/", "/elv-services/ip-telephony/", "/it-services/networking/"]) if (!html.includes(`href="${target}"`)) errors.push(`${route} is missing related service link ${target}`);
+      if (!html.includes("Authoritative references") || !html.includes("Frequently asked questions")) errors.push(`${route} is missing citations or FAQs`);
+    }
   }
   for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
     if (!/\balt="[^"]*"/i.test(image[1])) errors.push(`${route} contains an image missing its alt attribute`);
     if (!/\bwidth="\d+"/i.test(image[1]) || !/\bheight="\d+"/i.test(image[1])) errors.push(`${route} contains an image without intrinsic dimensions`);
   }
   for (const data of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
-    try { JSON.parse(data[1]); }
-    catch { errors.push(`${route} contains invalid JSON-LD`); }
+    if (data[1].includes("undefined")) errors.push(`${route} contains "undefined" inside JSON-LD structured data`);
+    try {
+      const parsed = JSON.parse(data[1]);
+      if (parsed["@type"] === "Article") {
+        if (!parsed.datePublished || !parsed.dateModified) errors.push(`${route} Article schema missing datePublished/dateModified`);
+        const imgUrl = typeof parsed.image === "string" ? parsed.image : parsed.image?.url;
+        if (!imgUrl || !imgUrl.startsWith("https://duotek.ae/images/")) errors.push(`${route} Article schema missing valid image URL: ${imgUrl}`);
+      }
+      if (parsed["@type"] === "BreadcrumbList") {
+        const homeItem = parsed.itemListElement?.[0]?.item;
+        if (homeItem !== "https://duotek.ae/") errors.push(`${route} BreadcrumbList Home item is "${homeItem}", expected "https://duotek.ae/"`);
+      }
+    } catch { errors.push(`${route} contains invalid JSON-LD`); }
   }
 
   for (const match of html.matchAll(/\s(?:src|href)="(\/(?:images|icons|_next)\/[^"?#]+)"/g)) {
@@ -155,6 +192,11 @@ if (await exists(path.join(root, "sitemap.xml"))) {
 
 const robots = await readFile(path.join(root, "robots.txt"), "utf8").catch(() => "");
 if (!robots.includes("Allow: /") || !robots.includes("https://duotek.ae/sitemap.xml")) errors.push("robots.txt does not allow crawling or point to the sitemap");
+
+const llms = await readFile(path.join(root, "llms.txt"), "utf8").catch(() => "");
+for (const route of requiredRoutes.filter((r) => r.startsWith("/it-services/") || r.startsWith("/elv-services/") || r.startsWith("/insights/"))) {
+  if (!llms.includes(`https://duotek.ae${route}`)) errors.push(`llms.txt is missing canonical URL https://duotek.ae${route}`);
+}
 
 if (await exists(root)) {
   const htmlFiles = (await walk(root)).filter((file) => file.endsWith(".html"));

@@ -7,6 +7,6 @@ The intended branches on `duotek-tech/duotek-web` are:
 - `main`: complete Next.js source and repository documentation.
 - `production`: only the generated static export from `out/` (build provenance is written to GitHub Actions `$GITHUB_STEP_SUMMARY`, never published to a web-root `RELEASE.txt`).
 
-The GitHub Actions workflow is gated: `main` auto-deployment runs only when repository variable `HOSTINGER_AUTODEPLOY_ENABLED=true`; manual dispatch requires `approve_production: true`. No production branch should be published to Hostinger until CI permissions, environment approvals, and backup references are confirmed.
+The GitHub Actions workflow is active: `main` auto-deployment runs when repository variable `HOSTINGER_AUTODEPLOY_ENABLED=true` (currently `true` on `duotek-tech/duotek-web`, and `false` on `nadeerep07/duotek-web` to prevent dual builds); manual dispatch requires `approve_production: true`.
 
-When deployment is separately authorized, Hostinger's Git integration for `duotek.ae` must target `https://github.com/duotek-tech/duotek-web.git`, branch `production`, and `duotek.ae`'s isolated domain document root (`domains/duotek.ae/public_html`). The exported `.htaccess` must be included. Never connect or deploy this workflow to `software.duotek.ae`.
+Hostinger's Git integration for `duotek.ae` targets `https://github.com/duotek-tech/duotek-web.git`, branch `production`, and `duotek.ae`'s isolated domain document root (`domains/duotek.ae/public_html`), with automatic deployment restored. The exported `.htaccess` is included automatically. Never connect or deploy this workflow to `software.duotek.ae`.

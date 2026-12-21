@@ -1,22 +1,22 @@
 # Duotek Main Website — Phase B: Production Stability & Security Remediation
 
-**Date:** December 16, 2026  
+**Date:** December 16–17, 2026  
 **Target Website:** `https://duotek.ae/`  
-**Repository:** `/Users/nadeerep/my_projects/duotek-web` (`main`, staged over `2cc2c44c` — **uncommitted & undeployed pending approval**)  
+**Repository:** `https://github.com/duotek-tech/duotek-web.git` (source `e9ab701c`, `origin/production` `1a21ea69`, Actions run `49883801209`)  
 **Scope:** Phase B Production Stability & Security Remediation (`ARCH-01`, `SEO-04`, `SEC-01`, `SEC-02`, `SEC-04`, and manual Hostinger DNS/SSL documentation for `ARCH-02`).
 
 ---
 
 ## 1. Issue-by-Issue Remediation Status
 
-| Issue ID | Severity | Title | Phase B Status | Live Production Status |
+| Issue ID | Severity | Title | GitHub (`production` `1a21ea69`) | Live Production (`https://duotek.ae/`) |
 |---|---|---|---|---|
-| `ARCH-01` | Critical | Custom 404 `.htaccess` recursion (`/404.html` HTTP 500 & generic fallback) | **Implemented Locally & Tested** | Pending approved deployment |
-| `SEO-04` | High | Error page `404.html` inherits `/` canonical & homepage title | **Implemented Locally & Verified** | Pending approved deployment |
-| `SEC-01` | Critical | Missing HTTP Security Headers (`HSTS`, `CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) | **Implemented Locally & CSP Tested** | Pending approved deployment |
-| `SEC-02` | High | Public disclosure of repo/commit/workflow URL at `/RELEASE.txt` | **Implemented Locally (`.github/workflows/deploy.yml` + `.htaccess`)** | Pending approved deployment |
-| `SEC-04` | Low | Dotfile & config hardening without blocking crawl/verification paths | **Implemented Locally (`.htaccess`)** | Pending approved deployment |
-| `ARCH-02` | High | Missing `www.duotek.ae` DNS record (`NXDOMAIN`) | **Manual Hostinger Guide Prepared (DNS Untouched)** | Pending owner Hostinger DNS/SSL action |
+| `ARCH-01` | Critical | Custom 404 `.htaccess` recursion (`/404.html` HTTP 500 & generic fallback) | **Built & Validated (`1a21ea69`)** | **Verified Live** (unknown/retired routes return HTTP `404` + branded HTML; `/404.html` returns `200`, no `500`) |
+| `SEO-04` | High | Error page `404.html` inherits `/` canonical & homepage title | **Built & Validated (`1a21ea69`)** | **Verified Live** (`Page Not Found \| Duotek Group`, `noindex`, `X-Robots-Tag`, `0` canonical tags) |
+| `SEC-01` | Critical | Missing HTTP Security Headers (`HSTS`, `CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) | **Built & Validated (`1a21ea69`)** | **Verified Live** (all 6 headers + `Content-Security-Policy-Report-Only` present; `0` violations) |
+| `SEC-02` | High | Public disclosure of repo/commit/workflow URL at `/RELEASE.txt` | **Removed from `1a21ea69` + `404` rule added** | **Verified Live** (`GET /RELEASE.txt` returns HTTP `404` with `noindex`) |
+| `SEC-04` | Low | Dotfile & config hardening without blocking crawl/verification paths | **Built & Validated (`1a21ea69`)** | **Verified Live** (`/.htaccess`, `/.env`, `/.git/config`, `/.git/HEAD` return `403`; `robots.txt`/`sitemap.xml`/`llms.txt` `200`) |
+| `ARCH-02` | High | Missing `www.duotek.ae` DNS record (`NXDOMAIN`) | **Partially Resolved (DNS CNAME Verified)** | **DNS complete (`www CNAME duotek.ae`), SSL SAN pending** Hostinger SSL reissue (`Verify return code: 62`) |
 
 ---
 
@@ -155,8 +155,44 @@ dig +short TXT duotek.ae
 ---
 
 ## 8. Remaining Outstanding Issues (Post-Phase B Scope)
-- **`ARCH-02`:** Pending manual Hostinger `www` DNS record + SSL SAN configuration by site owner.
-- **Phase C (`SEO-01`, `SEO-02`, `SEO-03`, `GEO-01`, `A11Y-01`, `A11Y-02`, `SEO-05`, `SEO-07`):** Duplicate `"in Dubai in Dubai"` service titles, `Article` JSON-LD `undefined` images on 3 guides, `/software/` keyword cannibalization, WCAG contrast & empty-alt link fixes, `"Networking"` industry link fix, Home breadcrumb trailing slash.
+- **`ARCH-02` (DNS Complete / SSL Pending):** `www.duotek.ae. 300 IN CNAME duotek.ae.` resolves cleanly across `ns1.dns-parking.com`, `1.1.1.1`, and `8.8.8.8`, and origin rules emit `301` to `https://duotek.ae/` preserving path & queries; however, the Let's Encrypt certificate on `www.duotek.ae:443` still lists only `DNS:duotek.ae` (`Verify return code: 62`). Pending Hostinger SSL reissue for `www.duotek.ae`.
+- **Minor Informational Note (`Content-Security-Policy-Report-Only`):** Chrome logs an informational message ignoring `upgrade-insecure-requests` inside `Content-Security-Policy-Report-Only` (already enforced cleanly via `Content-Security-Policy`). Can be trimmed cleanly in a future `.htaccess` pass if desired.
+- **Phase C (`SEO-01`, `SEO-02`, `SEO-03`, `GEO-01`, `A11Y-01`, `A11Y-02`, `SEO-05`, `SEO-07`):** Completed and verified locally; documented in [REMEDIATION-PHASE-C.md](file:///Users/nadeerep/my_projects/duotek-web/docs/REMEDIATION-PHASE-C.md).
 - **Phase D (`PERF-01`, `PERF-02`, `PERF-03`, `PERF-04`):** Self-hosted `next/font/local` to eliminate render-blocking Google Fonts `@import`, responsive mobile image variants, CSS/GSAP payload reduction, live PageSpeed/CrUX verification.
 - **Phase E (`ANA-01`, `ANA-02`, `ANA-03`, `ANA-04`, `SEC-03`):** Google Consent Mode v2 evaluation, `.duotek.ae` cross-subdomain consent sync, secondary click/error tracking, Web3Forms `botcheck` honeypot & key deduplication.
 - **Phase F (`ARCH-03`, `ARCH-04`, `ARCH-05`, `SEO-06`, `GEO-02`):** Route-aware motion system, cleanup of orphaned empty directories & dead `content/services.ts` paths, `<WhatsAppMark />` on `/contact/`, `IntersectionObserver` refactor, expanding the 3 older Insight guides.
+
+---
+
+## 9. Live Verification Evidence (Verified Dec 17, 2026 — Deployed `1a21ea69`)
+
+After refreshing Hostinger's repository connection and completing the Dec 17 01:15 manual deploy from `duotek-tech/duotek-web` (`production` `1a21ea69`, built in run `49883801209` from `e9ab701c`), independent checks confirm live `https://duotek.ae/` matches `origin/production` (`1a21ea69`):
+
+### 9.1 Independent Release & Parity Confirmation
+- **Live Timestamp & Edge Status:** `last-modified: Wed, 16 Dec 2026 19:45:23 GMT` (`x-hcdn-cache-status: DYNAMIC`, `Server: hcdn`).
+- **Byte-for-Byte Match (`index.html` & `404.html`):** Live `GET https://duotek.ae/` is byte-identical (`116,674 B`, `True`) to `origin/production:index.html` (`1a21ea69`), and live error output (`45,567 B`, `True`) is byte-identical to `origin/production:404.html`.
+- **`/RELEASE.txt` Decommissioned:** `GET https://duotek.ae/RELEASE.txt` now returns **`HTTP 404`** with `X-Robots-Tag: noindex, nofollow`.
+
+### 9.2 Verified Live HTTP, SEO & Security Results (`100%` Pass)
+- **Canonical Routes (`28/28`):** All `28` sitemap URLs return `HTTP 200` with exact canonical `<link rel="canonical">` tags (`Failures: []`).
+- **Historical URLs (`18/18`):** `DUOTEK_STAGING_URL=https://duotek.ae node scripts/verify-historical-urls.mjs` passed all `18` checks.
+- **Custom 404 & Error Page Metadata (`ARCH-01`, `SEO-04`):**
+  - Unknown paths (`/nonexistent-phase-b-verify/`, `/nonexistent-nested/test-page/`, `/404/`, `/author/it-duotek/`) return genuine **`HTTP 404`** serving Duotek's branded Next.js `404.html` (`45,567 B`, `Page Not Found | Duotek Group`, `noindex` + `X-Robots-Tag: noindex, nofollow`, `canonical: []`).
+  - Direct `GET /404.html` returns `HTTP 200` (eliminating `HTTP 500`) with `X-Robots-Tag: noindex, nofollow`, `<meta name="robots" content="noindex, nofollow"/>`, and `canonical: []`.
+- **All 6 Required Security Headers Active (`SEC-01`):**
+  - `strict-transport-security: max-age=31536000`
+  - `content-security-policy: base-uri 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com https://wa.me; upgrade-insecure-requests`
+  - `content-security-policy-report-only: default-src 'self'; ...`
+  - `x-content-type-options: nosniff`
+  - `x-frame-options: SAMEORIGIN`
+  - `referrer-policy: strict-origin-when-cross-origin`
+  - `permissions-policy: camera=(), microphone=(), geolocation=()`
+- **Sensitive Files & Crawler Endpoints (`SEC-04`):** `/.htaccess`, `/.env`, `/.git/config`, and `/.git/HEAD` all return `HTTP 403`. `/robots.txt`, `/sitemap.xml`, and `/llms.txt` return `HTTP 200`, and Google verification meta (`cRvyJA8YIC-1PwGe5ktnxgXgvlj1OjWPJjN3kkDeWRs`) is present.
+
+### 9.3 Live Chromium UI, Form, Consent & Isolation Checks
+- Desktop (`1440×900`) and Mobile (`390×844`) render cleanly with `overflowDesktop: false` and `overflowMobile: false`.
+- Desktop Mega Menu, Mobile drawer (`is-open`), GSAP scroll reveal (`opacity: 1`), and mocked `Web3Forms` submission (`form-success`) succeeded.
+- Live browser visit to `/nonexistent-browser-verify/` confirmed `HTTP 404`, heading `"This connection couldn’t be found."`, and `canonicalCount: 0`.
+- Privacy consent banner rendered on initial load (`null`), stayed at `0` pre-consent GA4 network hits, and updated `duotek-analytics-consent` to `"accepted"` (`navigator.webdriver === true` suppressed automated Playwright telemetry as designed).
+- `cspEnforced: []` (`0` enforced violations), `cspReportOnly: []` (`0` report-only resource blocks), `pageErrors: []` *(2 non-blocking Chromium notices that `upgrade-insecure-requests` is ignored in report-only CSP)*.
+- `https://software.duotek.ae/` remains completely unchanged (`HTTP 200 OK`, `last-modified: Wed, 16 Dec 2026 17:35:07 GMT`, `112,720 B`).

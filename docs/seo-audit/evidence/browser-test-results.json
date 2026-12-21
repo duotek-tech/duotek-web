@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:4173",
-  "testedAt": "2026-12-15T09:22:23.141Z",
+  "testedAt": "2026-12-16T20:19:34.928Z",
   "results": [
     {
       "name": "Desktop 1440×900 homepage renders without horizontal overflow",
@@ -73,7 +73,7 @@
       "detail": ""
     },
     {
-      "name": "All 28 sitemap URLs return static HTTP 200",
+      "name": "All sitemap URLs return static HTTP 200",
       "status": "PASS",
       "detail": "urls=28; non-200=none"
     },
@@ -86,6 +86,16 @@
       "name": "Responsive widths 320–1920px have no horizontal overflow",
       "status": "PASS",
       "detail": "[{\"width\":320,\"overflow\":false},{\"width\":360,\"overflow\":false},{\"width\":390,\"overflow\":false},{\"width\":414,\"overflow\":false},{\"width\":768,\"overflow\":false},{\"width\":1024,\"overflow\":false},{\"width\":1440,\"overflow\":false},{\"width\":1920,\"overflow\":false}]"
+    },
+    {
+      "name": "Closed mobile drawer has inert and aria-hidden=true",
+      "status": "PASS",
+      "detail": "{\"inert\":true,\"ariaHidden\":\"true\"}"
+    },
+    {
+      "name": "Mobile drawer Escape closes menu, restores inert and returns focus",
+      "status": "PASS",
+      "detail": "{\"open\":false,\"inert\":true,\"focusedMenuToggle\":true}"
     },
     {
       "name": "Mobile drawer opens, navigates and closes",
