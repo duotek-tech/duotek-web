@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return insights.map(({ slug }) => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const article = insights.find((item) => item.slug === slug);
-  return article ? pageMetadata({ title: article.seoTitle || article.title, description: article.seoDescription || article.description, canonical: `/insights/${slug}/`, image: article.image, imageAlt: article.imageAlt, type: "article" }) : {};
+  return article ? pageMetadata({ title: article.seoTitle || article.title, absoluteTitle: article.seoTitleAbsolute, description: article.seoDescription || article.description, canonical: `/insights/${slug}/`, image: article.image, imageAlt: article.imageAlt, type: "article" }) : {};
 }
 
 export default async function InsightArticle({ params }: { params: Promise<{ slug: string }> }) {

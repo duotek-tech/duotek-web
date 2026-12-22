@@ -1,7 +1,7 @@
 type InsightParagraph = string | { before: string; linkText: string; href: string; after: string };
 type InsightSection = { heading: string; paragraphs: InsightParagraph[] };
 type Insight = {
-  slug: string; category: string; seoTitle?: string; seoDescription?: string; title: string; description: string; readTime: string;
+  slug: string; category: string; seoTitle?: string; seoTitleAbsolute?: boolean; seoDescription?: string; title: string; description: string; readTime: string;
   sections: InsightSection[];
   image?: string; imageAlt?: string; publishedAt?: string; modifiedAt?: string;
   ctaTitle?: string; ctaDescription?: string; ctaHref?: string; ctaLabel?: string;
@@ -40,8 +40,9 @@ export const insights: Insight[] = [
   {
     slug: "it-amc-scope-for-dubai-businesses",
     category: "Managed IT",
-    seoTitle: "IT Annual Maintenance Contract Scope in Dubai",
-    seoDescription: "What to define in an IT annual maintenance contract in Dubai: covered systems, preventive checks, reactive support, reporting and exclusions.",
+    seoTitle: "IT AMC in Dubai: What an IT Annual Maintenance Contract Should Cover",
+    seoTitleAbsolute: true,
+    seoDescription: "Planning an IT annual maintenance contract in Dubai? See what a good IT AMC covers, including response times, preventive visits and exclusions, and how to compare quotes.",
     title: "What to define in an IT Annual Maintenance Contract",
     description: "Understand the systems, support tasks, preventive checks and reporting to clarify before an IT AMC begins.",
     readTime: "4 min read",
