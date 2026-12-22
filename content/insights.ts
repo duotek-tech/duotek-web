@@ -1,7 +1,7 @@
 type InsightParagraph = string | { before: string; linkText: string; href: string; after: string };
 type InsightSection = { heading: string; paragraphs: InsightParagraph[] };
 type Insight = {
-  slug: string; category: string; seoTitle?: string; seoDescription?: string; title: string; description: string; readTime: string;
+  slug: string; category: string; seoTitle?: string; seoTitleAbsolute?: boolean; seoDescription?: string; title: string; description: string; readTime: string;
   sections: InsightSection[];
   image?: string; imageAlt?: string; publishedAt?: string; modifiedAt?: string;
   ctaTitle?: string; ctaDescription?: string; ctaHref?: string; ctaLabel?: string;
@@ -40,15 +40,16 @@ export const insights: Insight[] = [
   {
     slug: "it-amc-scope-for-dubai-businesses",
     category: "Managed IT",
-    seoTitle: "IT Annual Maintenance Contract Scope in Dubai",
-    seoDescription: "What to define in an IT annual maintenance contract in Dubai: covered systems, preventive checks, reactive support, reporting and exclusions.",
+    seoTitle: "IT AMC in Dubai: What an IT Annual Maintenance Contract Should Cover",
+    seoTitleAbsolute: true,
+    seoDescription: "Planning an IT annual maintenance contract in Dubai? See what a good IT AMC covers, including response times, preventive visits and exclusions, and how to compare quotes.",
     title: "What to define in an IT Annual Maintenance Contract",
     description: "Understand the systems, support tasks, preventive checks and reporting to clarify before an IT AMC begins.",
     readTime: "4 min read",
     image: "/images/service-amc-v2.webp",
     imageAlt: "Network and server racks in a business server room",
     publishedAt: "2026-12-15",
-    modifiedAt: "2026-12-19",
+    modifiedAt: "2026-12-22",
     ctaTitle: "Need an IT AMC for your Dubai business?",
     ctaDescription: "Review covered systems, preventive maintenance and support options, or request a site-scoped IT AMC proposal from Duotek Group.",
     ctaHref: "/contact/?service=IT%20AMC%20%E2%80%93%20Annual%20Maintenance%20Contract",
@@ -69,7 +70,9 @@ export const insights: Insight[] = [
         ],
       },
       { heading: "Agree preventive and reactive work", paragraphs: ["Preventive maintenance can include scheduled health checks and reviews of covered systems. Reactive support covers troubleshooting when an issue is reported. The response channel, service hours, covered work and exclusions should be stated in the agreement.", "Avoid assuming that every AMC includes unlimited visits, replacement hardware, cybersecurity incident response or third-party license costs. Confirm what is included and how additional work is approved."] },
+      { heading: "Agree IT AMC response times", paragraphs: ["A response time is how quickly the provider acknowledges an issue and starts work on it. It is not the same as a resolution time, which is how long the fix takes. Ask for both to be defined in the agreement, because a fast reply does not guarantee a fast repair.", "Set targets by business impact rather than using one figure for everything. A server failure or an office-wide internet outage needs a faster response than a single printer fault. Agree examples for each priority level, who decides the priority, and whether the target applies to remote support, an onsite visit or both.", "Check when the clock runs. Confirm whether targets apply only during support hours, and how evenings, weekends, public holidays and Ramadan working hours are handled. If you have sites in more than one emirate, ask whether onsite targets differ by location. Building access rules can also delay an engineer, so agree who arranges permits and passes.", "Finally, ask how response times are reported, how urgent issues are escalated, and what happens if a target is missed. For Duotek agreements, support hours and response arrangements are confirmed in the written contract."] },
       { heading: "Plan useful service records", paragraphs: ["A maintenance record can document reported issues, work completed and recommendations. Regular records help a customer understand recurring problems and plan equipment or configuration changes.", "Duotek Group scopes IT AMC support around the customer's users and infrastructure. A site discussion helps establish what should be included."] },
+      { heading: "How to compare IT AMC quotes", paragraphs: ["IT AMC quotes are only comparable when they cover the same scope. Send every provider the same list of users, workstations, servers, network devices, sites and required support hours. If providers work from different assumptions, the lowest total may simply include less.", "Then compare each quote line by line. Check the number of preventive visits, any limit on onsite callouts, remote support hours, response targets and the systems covered. Look for what is left out: spare parts, software licenses, cabling changes, after-hours work and new user setup may be charged separately. Ask for the rates that apply to this extra work.", "Put the prices on the same basis too. Confirm whether VAT is included, how payments are scheduled, and what happens to the price if you add users or devices during the year. Read the renewal, notice and cancellation terms before signing.", "Finally, ask who will do the work, whether any of it is subcontracted, and what a sample service report looks like. Confirm that your business keeps its administrator passwords, licenses and network documentation, and that the provider will support a handover if the contract ends.", "Duotek scopes IT AMC pricing around users, devices, locations, preventive visits and the support required."] },
     ],
     relatedLinks: [
       { title: "IT AMC services in Dubai", href: "/it-services/it-amc/" },
