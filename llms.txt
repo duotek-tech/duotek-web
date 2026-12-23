@@ -37,7 +37,7 @@ Duotek Group (legal entity: Duotek International LLC) was established in Dubai i
 - [Structured Cabling in Dubai (Cat6 & Cat6A)](https://duotek.ae/elv-services/structured-cabling/): Data and voice copper cabling, RJ45 terminations, patch panels, labeling, and connectivity verification.
 - [Network Rack Installation & Management](https://duotek.ae/elv-services/network-racks/): Wall and floor cabinets, switch/patch mounting, cable dressing, PDU layout, and rack documentation.
 - [Business IP Telephony Systems](https://duotek.ae/elv-services/ip-telephony/): IP desk phones, SIP trunk setup, call routing, IVR, and remote extensions.
-- [3CX IP PBX Solutions in Dubai, UAE](https://duotek.ae/elv-services/3cx/): 3CX deployment, extensions, call queues, softphones, and call-flow configuration.
+- [3CX IP PBX Solutions in Dubai and across the UAE](https://duotek.ae/elv-services/3cx/): 3CX deployment, extensions, call queues, softphones, and call-flow configuration.
 - [Commercial CCTV Surveillance Systems](https://duotek.ae/elv-services/cctv/): IP camera placement, PoE switching, NVR storage sizing, playback, and authorized remote access.
 - [Commercial Access Control Systems](https://duotek.ae/elv-services/access-control/): Card, PIN, and supported biometric door readers, controllers, and access permissions.
 - [Smart Building & Home Automation](https://duotek.ae/elv-services/smart-automation/): Practical lighting, climate, motorized blind, and control scene integrations.
