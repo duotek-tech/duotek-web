@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { CareerApplicationForm } from "@/components/forms/enquiry-form";
 
-export const metadata = pageMetadata({ title: "Technology Careers in Dubai", description: "Explore current sales and business development opportunities at Duotek Group in Dubai, or send a general application to the recruitment team.", canonical: "/careers/" });
+export const metadata = pageMetadata({ title: "Careers at Duotek: Jobs in Dubai", description: "See open sales and marketing roles at Duotek Group, with the responsibilities and experience for each. Apply by email or send us a general application.", canonical: "/careers/" });
 
 const openings = [
   { title: "Outdoor Sales Executive", type: "IT & Fitout Sales", location: "Dubai & UAE", status: "Actively hiring", description: "Develop customer relationships and new business opportunities for Duotek's IT and fit-out solutions across the UAE.", responsibilities: ["Meet potential clients and generate business", "Promote IT infrastructure, CCTV, access control, networking and AMC services", "Build client relationships and report sales progress"], requirements: ["Outdoor sales experience in IT, fit-out or facilities is relevant", "Good communication and negotiation skills", "UAE market knowledge is an advantage; driving license preferred"] },

@@ -7,11 +7,12 @@ import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { ConsultationDialog } from "@/components/forms/consultation-dialog";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
+import { titleSuffix } from "@/lib/seo/metadata";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "IT, ELV & Software Company in Dubai | Duotek Group", template: "%s | Duotek Group" },
+  title: { default: "IT, ELV & Software Company in Dubai | Duotek Group", template: `%s | ${titleSuffix}` },
   description: "IT infrastructure, ELV systems and custom software for businesses in Dubai and across the UAE. Plan IT AMC, networking, structured cabling, CCTV and connected building projects with Duotek Group.",
   applicationName: site.publicName,
   verification: { google: site.searchConsoleVerification },

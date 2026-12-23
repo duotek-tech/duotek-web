@@ -7,7 +7,7 @@ import { SectionIntro } from "@/components/ui/section-intro";
 import { industries, site } from "@/lib/site";
 import { IndustryServiceLink } from "@/components/ui/industry-link";
 
-export const metadata = pageMetadata({ title: "IT & ELV Infrastructure for UAE Industries", description: "Explore how Duotek Group plans IT and ELV infrastructure for offices, healthcare facilities, logistics, retail, commercial buildings and hospitality.", canonical: "/industries/" });
+export const metadata = pageMetadata({ title: "IT and ELV Systems by Industry in the UAE", description: "See which network, security and phone systems to consider for offices, healthcare, warehouses, retail, hospitality and commercial buildings before you plan.", canonical: "/industries/" });
 
 export default function IndustriesPage() { return <main>
   <PageHero label="Industry applications / UAE" title="Built around how each environment works." description="Technology requirements change with the people, spaces and operations a system supports. Duotek Group works with businesses and connected properties across Dubai and the UAE." image="/images/industry-commercial-building.webp" imageAlt="Commercial building interior with infrastructure planning context" breadcrumbs={[{ label: "Industries" }]} />

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = pageMetadata({ title: "Custom Software Development Company in Dubai", description: "Custom software development for Dubai and UAE businesses: web apps, portals, mobile apps and APIs that connect with your ERP and CRM. Discuss your project.", canonical: "/software/", image: "/images/service-software-v2.webp", imageAlt: "Software engineering workspace used to illustrate Duotek Group's digital services" });
+export const metadata = pageMetadata({ title: "Custom Software Development for UAE Businesses", description: "Web apps, client portals, mobile apps and automation that can connect with your ERP or CRM. See what we build, then tell us which workflow you want to improve.", canonical: "/software/", image: "/images/service-software-v2.webp", imageAlt: "Software engineering workspace used to illustrate Duotek Group's digital services" });
 
 export default function SoftwarePage() { const practice = digitalSolutionsPractice[0]; return <main>
   <PageHero label="Digital engineering / Dubai & UAE" title="Custom software for UAE business workflows." description="Duotek Group's software practice covers web applications, mobile apps, business portals, APIs and workflow automation. Projects are scoped around users, operations and required integrations." image="/images/service-software-v2.webp" imageAlt="Business software engineering in a contemporary Dubai workspace" breadcrumbs={[{ label: "Software" }]} cta="Discuss software" />

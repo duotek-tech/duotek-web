@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ServiceOverview } from "@/components/services/service-overview";
 
-export const metadata = pageMetadata({ title: "IT Support & Managed Services in Dubai", description: "IT AMC, enterprise networking, server installation and business email configuration for organizations in Dubai and across the UAE.", canonical: "/it-services/" });
+export const metadata = pageMetadata({ title: "Business IT Services and Support in Dubai", description: "Everyday IT support, office networks, servers and Microsoft 365 or Google Workspace email for Dubai businesses. See what each service covers.", canonical: "/it-services/" });
 export default function ItServicesPage() { return <ServiceOverview kind="it" />; }

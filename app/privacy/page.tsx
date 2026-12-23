@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({ title: "Privacy Notice", description: "How Duotek Group handles information submitted through this website and optional Google Analytics measurement.", canonical: "/privacy/" });
+export const metadata = pageMetadata({ title: "Privacy Notice", description: "What duotek.ae collects when you send an enquiry or job application, how optional Google Analytics works, and who to contact with a privacy request.", canonical: "/privacy/" });
 
 const sections = [
   ["Information you submit", "When you contact Duotek Group or apply for a role, you may provide your name, company, email address, telephone number, project information and application details. The website uses Web3Forms to transmit the enquiry to the company. Do not include passwords, access credentials or sensitive personal information in a website form."],

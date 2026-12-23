@@ -5,7 +5,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { insights } from "@/content/insights";
 
-export const metadata = pageMetadata({ title: "UAE IT & ELV Infrastructure Insights", description: "Practical guides to structured cabling, IT AMC support and maintainable business network infrastructure from Duotek Group.", canonical: "/insights/" });
+export const metadata = pageMetadata({ title: "IT, Cabling and 3CX Guides for UAE Businesses", description: "Practical guides to read before you ask for quotes: what an IT AMC should cover, Cat6 or Cat6A, planning a network rack, and choosing a 3CX partner.", canonical: "/insights/" });
 
 export default function InsightsPage() { return <main>
   <PageHero label="Insights / Engineering notes" title="Practical guides for infrastructure decisions." description="Clear, useful information for UAE businesses planning IT support, structured cabling and network infrastructure." image="/images/service-cabling.webp" imageAlt="Organized cabling as an infrastructure planning subject" breadcrumbs={[{ label: "Insights" }]} cta="Discuss a project" />

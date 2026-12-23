@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
+import { carePlanBySlug } from "@/content/care-plans";
 import { navigationServices } from "@/content/navigation-services";
 import { trackEvent } from "@/lib/analytics";
 
@@ -13,6 +14,7 @@ export function EnquiryForm({ initialService = "", initialServiceCategory = "", 
   const [error, setError] = useState("");
   const formStarted = useRef(false);
   const submitting = useRef(false);
+  const messageField = useRef<HTMLTextAreaElement>(null);
   const selectedServiceCategory = navigationServices.find((item) => item.title === service)?.practice || initialServiceCategory || (service.toLowerCase().includes("software") ? "Software Engineering" : "General Enquiry");
   const selectOptions = [...navigationServices.map((item) => item.title), "General consultation / site survey", "Custom software engineering", "Other project enquiry"];
 
@@ -28,6 +30,19 @@ export function EnquiryForm({ initialService = "", initialServiceCategory = "", 
     const frame = window.requestAnimationFrame(() => setService(requested));
     return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  // Care plan buttons link to /contact/?plan=<slug>: preselect the service and name the plan in the message.
+  useEffect(() => {
+    if (kind !== "survey") return;
+    const plan = carePlanBySlug(new URLSearchParams(window.location.search).get("plan") ?? "");
+    const planService = navigationServices.find((item) => item.path === plan?.servicePath);
+    if (!plan || !planService) return;
+    const frame = window.requestAnimationFrame(() => {
+      setService(planService.title);
+      if (messageField.current && !messageField.current.value) messageField.current.value = `I would like to ask about the ${plan.name} plan (${plan.group}, from AED ${plan.price} / month).\n`;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [kind]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,7 +81,7 @@ export function EnquiryForm({ initialService = "", initialServiceCategory = "", 
     <div className="form-field"><label htmlFor={`name-${kind}`}>Name / Company</label><input id={`name-${kind}`} name="name" autoComplete="name" placeholder="Your name and company" required /></div>
     <div className="form-row"><div className="form-field"><label htmlFor={`email-${kind}`}>Work email</label><input id={`email-${kind}`} name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div><div className="form-field"><label htmlFor={`phone-${kind}`}>Phone</label><input id={`phone-${kind}`} name="phone" type="tel" autoComplete="tel" placeholder="+971" /></div></div>
     <div className="form-field"><label htmlFor={`service-${kind}`}>What can we help with?</label><select id={`service-${kind}`} name="service" value={service} onChange={(event) => setService(event.target.value)}><option value="">Select a service or project type</option>{service && !selectOptions.includes(service) && <option value={service}>{service}</option>}<option>General consultation / site survey</option>{navigationServices.map((item) => <option key={item.path} value={item.title}>{item.title}</option>)}<option>Custom software engineering</option><option>Other project enquiry</option></select></div>
-    <div className="form-field"><label htmlFor={`message-${kind}`}>A little about the project</label><textarea id={`message-${kind}`} name="message" rows={compact ? 3 : 4} placeholder="Location, timeline and the systems you have in mind" required /></div>
+    <div className="form-field"><label htmlFor={`message-${kind}`}>A little about the project</label><textarea ref={messageField} id={`message-${kind}`} name="message" rows={compact ? 3 : 4} placeholder="Location, timeline and the systems you have in mind" required /></div>
     {state === "error" && <p className="form-error" role="alert">{error}</p>}
     <div className="form-submit-row"><p>By submitting, you agree to our <a href="/privacy/">privacy notice</a>.</p><button className="button button-ink" type="submit" disabled={state === "sending"}>{state === "sending" ? <><LoaderCircle className="spin" size={16} /> Sending…</> : <>Send enquiry <ArrowUpRight size={16} /></>}</button></div>
   </form>;
