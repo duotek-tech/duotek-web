@@ -10,7 +10,7 @@ export const companyProfile = {
   phoneTel: '+971505049838',
   email: 'sales@duotek.ae',
   website: 'duotek.ae',
-  location: 'Dubai & United Arab Emirates',
+  location: 'Dubai, United Arab Emirates',
   founded: '2015',
   about: 'Established in Dubai in 2015, Duotek Group delivers end-to-end IT and ELV infrastructure, managed technical support, security, communications, automation, and custom software for businesses and connected properties across the UAE.',
   mission: 'To deliver dependable IT infrastructure, security, communication, automation, and software solutions that help UAE organizations operate more effectively.',
