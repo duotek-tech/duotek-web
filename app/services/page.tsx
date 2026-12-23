@@ -7,7 +7,7 @@ import { SectionIntro } from "@/components/ui/section-intro";
 import { ServiceCatalog } from "@/components/services/service-catalog";
 import { ConsultationButton } from "@/components/ui/cta-link";
 
-export const metadata = pageMetadata({ title: "IT & ELV Services in Dubai", description: "Explore eleven IT and ELV services from Duotek Group, including IT AMC, networking, structured cabling, racks, telephony, CCTV and smart automation.", canonical: "/services/" });
+export const metadata = pageMetadata({ title: "IT and ELV Services for Businesses in Dubai", description: "Compare 11 IT and ELV services for offices and commercial sites, from IT support and networking to cabling, CCTV and access control, and see what each covers.", canonical: "/services/" });
 
 export default function ServicesPage() {
   return <main>

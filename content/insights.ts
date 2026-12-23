@@ -15,7 +15,8 @@ export const insights: Insight[] = [
   {
     slug: "cat6-vs-cat6a-structured-cabling",
     category: "Structured cabling",
-    seoTitle: "Cat6 vs Cat6A Structured Cabling for Offices",
+    seoTitle: "Cat6 or Cat6A Structured Cabling for Your Office?",
+    seoDescription: "Cat6A supports 10 Gigabit up to 100 m; Cat6 only over shorter runs. Compare distance, cable size and pathway space, and see what to ask before a fit-out.",
     title: "Cat6 or Cat6A: choosing structured cabling for a business fit-out",
     description: "A practical comparison of Cat6 and Cat6A cabling for office networks, commercial fit-outs and future capacity planning.",
     readTime: "5 min read",
@@ -40,9 +41,9 @@ export const insights: Insight[] = [
   {
     slug: "it-amc-scope-for-dubai-businesses",
     category: "Managed IT",
-    seoTitle: "IT AMC in Dubai: What an IT Annual Maintenance Contract Should Cover",
+    seoTitle: "IT Annual Maintenance Contract in Dubai: What to Include",
     seoTitleAbsolute: true,
-    seoDescription: "Planning an IT annual maintenance contract in Dubai? See what a good IT AMC covers, including response times, preventive visits and exclusions, and how to compare quotes.",
+    seoDescription: "What to agree before you sign an IT AMC: covered systems, response times, preventive visits and exclusions, plus how to compare quotes on the same basis.",
     title: "What to define in an IT Annual Maintenance Contract",
     description: "Understand the systems, support tasks, preventive checks and reporting to clarify before an IT AMC begins.",
     readTime: "4 min read",
@@ -84,7 +85,8 @@ export const insights: Insight[] = [
   {
     slug: "planning-a-maintainable-network-rack",
     category: "Network infrastructure",
-    seoTitle: "Planning a Maintainable Network Rack",
+    seoTitle: "How to Plan a Network Rack That's Easy to Maintain",
+    seoDescription: "Before you buy a cabinet, check equipment space, service access, ventilation and cable routes. See which labels and handover records to ask for as well.",
     title: "Planning a network rack that remains maintainable",
     description: "Rack layout, service access, cable dressing, labeling and power considerations for commercial network rooms.",
     readTime: "4 min read",
@@ -109,7 +111,8 @@ export const insights: Insight[] = [
   {
     slug: "benefits-of-3cx-ip-pbx-for-dubai-businesses",
     category: "Business telephony",
-    seoDescription: "Discover how a 3CX IP PBX manages business extensions, call routing and softphones across Dubai offices, plus network and carrier considerations.",
+    seoTitle: "3CX for Dubai Businesses: Benefits and Cost Factors",
+    seoDescription: "See how a 3CX phone system works for office and remote teams, what affects the cost, and which UAE calling rules to check with your provider before you commit.",
     title: "Benefits of 3CX IP PBX for Businesses in Dubai",
     description: "A 3CX IP PBX gives a business a software-based way to manage extensions and route calls across compatible phones and apps; the carrier and network shape its connection to public telephony.",
     readTime: "7 min read",
@@ -153,7 +156,8 @@ export const insights: Insight[] = [
   {
     slug: "choosing-a-3cx-implementation-partner-in-dubai",
     category: "Telephony planning",
-    seoDescription: "How to evaluate a 3CX implementation partner in Dubai—from business call flows and LAN readiness to carrier setup, testing and ongoing support.",
+    seoTitle: "How to Choose a 3CX Implementation Partner in Dubai",
+    seoDescription: "What to ask a 3CX provider in the UAE before you sign: network checks, call flows, testing, cutover, handover and support. Use it to compare proposals.",
     title: "Choosing a 3CX Implementation Partner in Dubai",
     description: "A suitable 3CX implementation provider starts with business call flows and network readiness, then plans carrier dependencies, configuration, testing, training and ongoing support.",
     readTime: "6 min read",

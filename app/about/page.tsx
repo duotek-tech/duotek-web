@@ -7,7 +7,7 @@ import { SectionIntro } from "@/components/ui/section-intro";
 import { whyChooseDuotek, companyProfile } from "@/content/services";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({ title: "Company Profile | Dubai IT & ELV Engineering", description: "Learn about Duotek Group, established in Dubai in 2015 to deliver IT, ELV, security, communications, automation and software solutions across the UAE.", canonical: "/about/" });
+export const metadata = pageMetadata({ title: "About Duotek Group: Dubai IT & ELV Company Since 2015", absoluteTitle: true, description: "Meet the Dubai team behind Duotek Group. See what we do across IT, ELV and software, how we plan work around each site, and the principles we work by.", canonical: "/about/" });
 
 export default function AboutPage() { return <main>
   <PageHero label="About Duotek Group / Dubai since 2015" title="Engineering dependable technology for the way businesses work." description={companyProfile.about} image="/images/hero-workspace-v2.webp" imageAlt="Technology and workplace infrastructure in Dubai" breadcrumbs={[{ label: "About" }]} cta="Talk to our team" />

@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { site } from "@/lib/site";
 import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 
-export const metadata = pageMetadata({ title: "Contact | Dubai IT & ELV Projects", description: "Contact Duotek Group to discuss IT AMC, networking, structured cabling, ELV systems, software or a site assessment in Dubai and the UAE.", canonical: "/contact/" });
+export const metadata = pageMetadata({ title: "Contact Duotek in Dubai: Site Surveys and IT Support", absoluteTitle: true, description: "Call, WhatsApp or email our Dubai team about a project, site survey or support need. Find our Al Nahda office address, working hours and enquiry form.", canonical: "/contact/" });
 
 export default function ContactPage() { return <main>
   <PageHero label="Contact / Dubai & UAE" title="Start with the site and the systems." description="Share your project or support requirements with the Duotek Group team. A clear brief helps us understand the location, systems and next steps." image="/images/service-infrastructure-hero.webp" imageAlt="Commercial infrastructure environment in Dubai" breadcrumbs={[{ label: "Contact" }]} cta="Send an enquiry" ctaHref="#contact-form" />

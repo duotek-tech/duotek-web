@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({ title: "Terms & Conditions", description: "Website terms for using duotek.ae and information about Duotek Group's IT, ELV and software services.", canonical: "/terms/" });
+export const metadata = pageMetadata({ title: "Website Terms & Conditions", description: "Terms for using duotek.ae, plus general information on how Duotek International LLC handles quotations, orders, payments, cancellations and warranties.", canonical: "/terms/" });
 
 const terms = [
   ["Introduction", "These Terms & Conditions govern access to and use of duotek.ae. By using this website, you agree to these terms. If you do not agree, discontinue using the website."],
