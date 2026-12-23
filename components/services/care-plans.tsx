@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
+import { DirhamAmount } from "@/components/ui/dirham-amount";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { carePlanGroups, carePlanSmallPrint } from "@/content/care-plans";
 
@@ -11,7 +12,7 @@ export function CarePlans({ serviceCode }: { serviceCode: string }) {
     <div className="care-plan-grid">{group.plans.map((plan) => <article className={`care-plan${plan.recommended ? " care-plan-featured" : ""}`} key={plan.slug}>
       {plan.recommended && <span className="care-plan-label">Recommended for most offices</span>}
       <h3>{plan.name}</h3>
-      <p className="care-plan-price">From <strong>AED {plan.price}</strong> / month</p>
+      <p className="care-plan-price">From <DirhamAmount amount={plan.price} /> / month</p>
       <p className="care-plan-audience">{plan.audience}</p>
       <ul className="check-list">{plan.inclusions.map((item) => <li key={item}><span><Check size={15} aria-hidden="true" /></span>{item}</li>)}</ul>
       <div className="care-plan-footer">
