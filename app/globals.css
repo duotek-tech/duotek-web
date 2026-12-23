@@ -224,6 +224,8 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--font-display);letter-spacing:
 .care-plan h3{margin:0;font-weight:600;font-size:clamp(21px,1.8vw,27px);line-height:1.15}
 .care-plan-price{margin:16px 0 0;color:#4b555a;font-size:14px}
 .care-plan-price strong{color:var(--ink);font:600 clamp(30px,2.6vw,40px)/1.1 var(--font-display);letter-spacing:-.045em}
+.dirham-amount{position:relative;white-space:nowrap}
+.dirham-amount svg{display:inline-block;width:auto;height:.72em;margin-right:.16em;vertical-align:baseline}
 .care-plan-audience{margin:14px 0 0;color:#4b555a;font-size:14px}
 .care-plan-footer{margin-top:auto;padding-top:26px}
 .care-plan-footer p{margin:0 0 18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px}
