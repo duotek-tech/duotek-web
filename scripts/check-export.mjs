@@ -27,6 +27,10 @@ const exportedRoutes = (await walk(root)).filter((file) => file.endsWith("/index
 const routeTitles = new Set();
 const routeDescriptions = new Set();
 const serviceRoutes = requiredRoutes.filter((route) => (route.startsWith("/it-services/") && route !== "/it-services/") || (route.startsWith("/elv-services/") && route !== "/elv-services/"));
+const serviceTopics = {
+  "/it-services/it-amc/": "IT AMC", "/it-services/networking/": "networking", "/it-services/server-installation/": "server installation", "/it-services/business-email/": "business email",
+  "/elv-services/structured-cabling/": "structured cabling", "/elv-services/network-racks/": "network racks", "/elv-services/ip-telephony/": "IP telephony", "/elv-services/3cx/": "3CX", "/elv-services/cctv/": "CCTV", "/elv-services/access-control/": "access control", "/elv-services/smart-automation/": "smart automation",
+};
 const retiredPaths = ["/author/it-duotek/", "/author/it-duotek/feed/", "/benefits-of-3cx-ip-pbx-for-your-dubai-business/feed/", "/2/", "/blog-fintech-v1/", "/page/2/", "/elementor-1363/", "/why-choose-duotek-information-technologies-for-your-3cx-needs/feed/"];
 const redirectSourcePaths = ["/about", "/contact", "/services", "/index.html", "/services.html", "/software", "/terms", "/careers", "/benefits-of-3cx-ip-pbx-for-your-dubai-business/", "/why-choose-duotek-information-technologies-for-your-3cx-needs/"];
 const historicalRedirects = [
@@ -47,7 +51,9 @@ for (const route of requiredRoutes) {
   if (headings.length !== 1) errors.push(`${route} contains ${headings.length} H1 elements`);
   if (!/class="floating-whatsapp(?: is-occluded)?"/.test(html)) errors.push(`${route} is missing the global WhatsApp button`);
   if (!html.includes('aria-label="Chat with us on WhatsApp"') || !html.includes('target="_blank" rel="noopener noreferrer"')) errors.push(`${route} has an inaccessible or insecure floating WhatsApp link`);
-  if (!html.includes("https://wa.me/971505049838?text=Hello%20Duotek%20Group%2C%20I%20would%20like%20to%20enquire%20about%20your%20IT%20and%20ELV%20services.")) errors.push(`${route} has the wrong floating WhatsApp destination or default message`);
+  const floatingHref = html.match(/<a\b[^>]*class="floating-whatsapp[^>]*>/)?.[0].match(/\bhref="([^"]+)"/)?.[1];
+  const whatsappMessage = serviceTopics[route] ? `Hello Duotek Group, I would like to ask about ${serviceTopics[route]}.` : "Hello Duotek Group, I would like to enquire about your IT and ELV services.";
+  if (floatingHref !== `https://wa.me/971505049838?text=${encodeURIComponent(whatsappMessage)}`) errors.push(`${route} has the wrong floating WhatsApp destination or message: ${floatingHref}`);
   if (!html.includes('class="footer-socials"') || !html.includes('https://www.instagram.com/duotekit/') || !html.includes("facebook.com/share/1C9YsbggDi/")) errors.push(`${route} is missing the verified Instagram/Facebook footer links`);
   if (!html.includes('aria-label="Chat with Duotek Group on WhatsApp"')) errors.push(`${route} is missing the accessible WhatsApp footer link`);
   if (!html.includes("sameAs") || !html.includes('https://www.instagram.com/duotekit/') || !html.includes("facebook.com/share/1C9YsbggDi/")) errors.push(`${route} Organization data is missing the verified social profiles`);
@@ -98,6 +104,8 @@ for (const route of requiredRoutes) {
   if (route === "/software/" && !html.includes('href="https://software.duotek.ae/"')) errors.push("/software/ is missing link to https://software.duotek.ae/");
   if (route === "/industries/" && !html.includes('href="/it-services/networking/">Networking<')) errors.push("/industries/ Retail Networking link does not point to /it-services/networking/");
   if (serviceRoutes.includes(route)) {
+    if (!serviceTopics[route]) errors.push(`${route} has no WhatsApp topic in this check`);
+    if (!/<section[^>]+id="enquiry"[\s\S]*?<form\b/.test(html)) errors.push(`${route} is missing its enquiry form`);
     for (const schema of ['"@type":"Service"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"']) {
       if (!html.includes(schema)) errors.push(`${route} is missing ${schema} structured data`);
     }

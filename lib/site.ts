@@ -25,6 +25,11 @@ export const site = {
   careersKey: "7eef1108-e8cb-403d-8e43-e613b5bf992e",
 } as const;
 
+/** WhatsApp chat link whose first message names the service the visitor was reading about. */
+export function whatsappUrlFor(topic: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello Duotek Group, I would like to ask about ${topic}.`)}`;
+}
+
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services/" },

@@ -6,17 +6,11 @@ import { insights } from "@/content/insights";
 import { site, companyDescription, processSteps } from "@/lib/site";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { IndustryExplorer } from "@/components/home/industry-explorer";
+import { ClientLogos } from "@/components/ui/client-logos";
 import { FaqList } from "@/components/ui/faq-list";
 import { ConsultationButton } from "@/components/ui/cta-link";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { TrackedAnchor } from "@/components/ui/tracked-anchor";
-
-const clients = [
-  { name: "Aegon Shipping LLC", src: "/images/clients/client-aegon-shipping.png", width: 280, height: 115 },
-  { name: "Regale Innovation Polyclinic", src: "/images/clients/client-regale-polyclinic.png", width: 210, height: 120 },
-  { name: "Don Padel Sports Academy", src: "/images/clients/client-don-padel-transparent.png", width: 170, height: 170 },
-  { name: "Prompt Interiors", src: "/images/clients/client-prompt-interiors.png", width: 270, height: 120 },
-];
 
 export function Homepage() {
   return <>
@@ -85,7 +79,7 @@ export function Homepage() {
       </section>
 
       <section className="clients-section section-pad">
-        <div className="wrap clients-layout"><div><span className="eyebrow">07 / Client relationships</span><h2>Trusted business <em>relationships.</em></h2><p>Duotek works with organizations across different sectors. The names shown are existing client relationships from the company’s published materials.</p></div><div className="client-logo-row" role="group" aria-label="Selected Duotek Group clients" data-stagger>{clients.map((client) => <div className="client-logo" key={client.name}><Image src={client.src} alt={client.name} width={client.width} height={client.height} loading="lazy" /></div>)}</div></div>
+        <div className="wrap clients-layout"><div><span className="eyebrow">07 / Client relationships</span><h2>Trusted business <em>relationships.</em></h2><p>Duotek works with organizations across different sectors. The names shown are existing client relationships from the company’s published materials.</p></div><ClientLogos /></div>
       </section>
 
       <section className="software-section section-pad" id="software">

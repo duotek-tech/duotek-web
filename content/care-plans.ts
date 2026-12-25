@@ -50,7 +50,7 @@ export const carePlanGroups: Record<string, CarePlanGroup> = {
 };
 
 export const carePlanSmallPrint =
-  "Indicative monthly prices. Final pricing is confirmed after a site review. VAT applies where applicable. Licences, subscriptions, hardware, call charges and new installations are quoted separately. Response targets are acknowledgement times during support hours, not guaranteed resolution times.";
+  "Indicative monthly prices. Final pricing is confirmed after a site review. VAT applies where applicable. Licenses, subscriptions, hardware, call charges and new installations are quoted separately. Response targets are acknowledgement times during support hours, not guaranteed resolution times.";
 
 export function carePlanBySlug(slug: string) {
   for (const group of Object.values(carePlanGroups)) {
@@ -58,4 +58,10 @@ export function carePlanBySlug(slug: string) {
     if (plan) return { ...plan, group: group.title, servicePath: group.servicePath };
   }
   return undefined;
+}
+
+/** One sentence part listing every plan price in a group, so page text always matches the plan cards. */
+export function carePlanPriceSummary(serviceCode: string) {
+  const plans = carePlanGroups[serviceCode].plans.map((plan) => `${plan.name} from AED ${plan.price} a month (${plan.inclusions[0].replace(/^Up to/, "up to")})`);
+  return `${plans.slice(0, -1).join(", ")} and ${plans.at(-1)}`;
 }

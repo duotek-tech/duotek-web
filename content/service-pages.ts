@@ -1,3 +1,5 @@
+import { carePlanPriceSummary } from "./care-plans";
+import { navigationServices } from "./navigation-services";
 import { allServicesCatalog } from "./services";
 
 const servicePaths: Record<string, string> = {
@@ -45,19 +47,22 @@ const serviceSecondaryVisuals: Record<string, { secondaryImage: string; secondar
 const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> = {
   A: [
     { question: "What does a Duotek IT AMC cover?", answer: "Coverage is agreed in writing around your site and can include desktops, laptops, printers, user accounts, enterprise networking and Wi-Fi, servers, Microsoft 365 or Google Workspace business email, and structured cabling or network rack checks. Replacement hardware and third-party software licenses are excluded unless specified in the agreement." },
-    { question: "How is IT AMC pricing decided in Dubai?", answer: "Pricing is scoped per site around the number of users, workstations, servers, network devices, locations, preventive maintenance schedule and required support arrangement." },
+    { question: "How much does an IT AMC cost in Dubai?", answer: `Duotek's indicative prices are ${carePlanPriceSummary("A")}. VAT applies where applicable. The final price is confirmed after a site review and depends on your users, computers, servers, network devices, locations and number of visits.` },
+    { question: "What is not included in an IT AMC?", answer: "Licenses, subscriptions, hardware, call charges and new installations are quoted separately. The agreement lists what is covered and what is not, so you can check it before you sign." },
     { question: "Can an IT AMC include CCTV, access control or other ELV systems?", answer: "Yes, where agreed in the contract scope. Because Duotek also delivers CCTV surveillance, access control, IP telephony, 3CX and structured cabling, maintenance for compatible ELV systems can be coordinated alongside your IT AMC." },
     { question: "What is the typical IT AMC contract length?", answer: "An IT AMC is structured as an annual maintenance agreement, with term, renewal and scope adjustments confirmed in the written contract around your business needs." },
     { question: "How do onsite visits, remote support and response times work?", answer: "Support combines remote troubleshooting and onsite engineer visits when physical work is required, alongside scheduled preventive checks. Support hours, response arrangements and visit frequency are confirmed in the written agreement." },
   ],
   B: [
     { question: "How do I choose between Cat6 and Cat6A?", answer: "Consider the applications, link lengths, connected equipment, pathway space and future capacity. The complete channel should be specified and verified as a system." },
-    { question: "Are outlets and patch panels labeled and tested?", answer: "Termination, labeling and project-specific connectivity verification can be included in the agreed installation scope." },
+    { question: "Are outlets and patch panels labeled and tested?", answer: "Yes. We label outlets and patch panel ports, and test the installed cable links with a Fluke tester before handover." },
     { question: "What affects the cost of structured cabling in Dubai?", answer: "The main factors are the number of network points, the cable category, cable lengths, ceiling and floor access, cable pathways, building working-hour rules, and the testing and records required. A floor plan or site survey is needed for an accurate quotation." },
     { question: "How many network points does an office need?", answer: "Count desks, phones, printers, meeting rooms, Wi-Fi access points, CCTV cameras and access control devices, then allow spare capacity for growth. The final number is confirmed against the floor plan." },
     { question: "When should cabling be planned during an office fit-out?", answer: "Before ceilings, walls and floors are closed. Early planning helps coordinate cable routes with electrical, air-conditioning and furniture layouts, and reduces rework." },
     { question: "Can you repair or reorganize existing network cabling?", answer: "Yes. Existing cabling can be inspected, tested, relabeled and corrected. The survey helps decide which cables can stay and which should be replaced." },
-    { question: "What is provided when the cabling work is complete?", answer: "Depending on the agreed scope, handover can include labeled outlets and patch panels, connectivity checks, cable test reports and project records." },
+    { question: "What is provided when the cabling work is complete?", answer: "You receive labeled outlets and patch panels, Fluke test results for the installed cable links, and the project records agreed in your quotation." },
+    { question: "Can the same cabling support CCTV, Wi-Fi and access control?", answer: "Yes. IP cameras, Wi-Fi access points and many door readers use the same type of network cabling, and Power over Ethernet can power them through the cable. Count these points in the design so the patch panels and switches have enough room." },
+    { question: "Is there a warranty on structured cabling work?", answer: "Active components we supply, such as network switches, come with a warranty. Cables, outlets and patch panels are passive components. Ask us for the exact terms before you approve the quotation." },
   ],
   C: [
     { question: "What size network rack does a site need?", answer: "Rack size depends on equipment units, patching, power distribution, cable management, ventilation and room clearances. A site review helps establish capacity." },
@@ -66,14 +71,24 @@ const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> =
   D: [
     { question: "Can IP telephony support staff working remotely?", answer: "Compatible systems can be configured with remote extensions or softphone clients when the network, security and service requirements support them." },
     { question: "Can call routing be changed for different business hours?", answer: "Call flows, extensions, hunt groups, voicemail and operating schedules can be configured within the selected system scope." },
+    { question: "Are IP phones legal in the UAE?", answer: "Yes. Offices can use IP phones, but internet calling services must come from a telecom provider licensed by TDRA, the UAE telecom regulator, or be approved by TDRA. Confirm your setup with your telecom provider before you order." },
+    { question: "Can we keep our current phone number?", answer: "Often, yes. Ask your telecom provider if your number can move to an IP phone line. If you are changing between Etisalat and du, TDRA's fixed number portability service lets a business keep its landline number." },
+    { question: "What happens to our phones if the internet goes down?", answer: "With an on-site system, calls between office phones can continue. Outside calls depend on how your phone lines are delivered. A backup internet link or call forwarding to mobiles can be planned before installation." },
+    { question: "Do IP phones need new cabling?", answer: "Not always. IP phones use the same network cabling as computers, and many models let a computer share the same network point. We check the existing points and switches first, including whether the switches can power the phones." },
+    { question: "How much does IP phone installation cost in Dubai?", answer: "Duotek's IP phone installation is AED 2,500 for 6 IP phones, with the phones included. We handle phone setup and extensions, SIP and 3CX configuration, call routing and testing. VAT applies where applicable. For other offices, the price depends on the number of users, the phones you choose, the phone system and its licenses, the lines from your telecom provider, and any network changes." },
+    { question: "What is the difference between a PABX, IP telephony and 3CX?", answer: "A PABX is the system that connects calls inside a company and to outside lines. IP telephony means the calls travel over the computer network. 3CX is one brand of software-based phone system that works this way." },
   ],
   E: [
     { question: "Can 3CX be hosted on-site or in the cloud?", answer: "Deployment options depend on the organization's hosting, licensing, connectivity and support requirements. These are reviewed before implementation." },
     { question: "Can 3CX include queues and a digital receptionist?", answer: "Compatible 3CX configurations can include IVR, ring groups, queues, business-hour routing and desktop or mobile softphones." },
   ],
   F: [
+    { question: "How much does CCTV installation cost in Dubai?", answer: "It depends on the number and type of cameras, the cable routes, how many days of recording you want to keep, and whether existing cabling can be reused. Send us a floor plan or a few photos to start a quotation." },
     { question: "How are CCTV camera positions selected?", answer: "Planning considers entrances, areas of interest, viewing angles, lighting, cabling routes and the operational purpose of each camera." },
     { question: "Can the system include recording and remote viewing?", answer: "The agreed setup can include recorder configuration, storage sizing, playback and authorized remote access, subject to the selected equipment and site requirements." },
+    { question: "How many days of recording can we keep?", answer: "It depends on the number of cameras, the picture quality, whether they record all day or only on movement, and the size of the storage. Tell us how many days you need and we will size the recorder to match." },
+    { question: "Can you use the cameras and cables we already have?", answer: "Often, yes. We check the cameras, cabling and recorder first, then tell you what can stay and what should be replaced." },
+    { question: "Do you maintain CCTV systems?", answer: "Yes. We offer preventive maintenance visits and troubleshooting for CCTV systems, and CCTV can be added to an IT AMC where this is agreed in the scope." },
   ],
   G: [
     { question: "What access credentials can a system use?", answer: "Depending on the selected readers and controllers, credentials can include cards, PINs or supported biometric methods. Door hardware and permissions are scoped per site." },
@@ -97,6 +112,21 @@ const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> =
   ],
 };
 
+/** Details that help us answer an enquiry in one go, shown beside the form on each service page. */
+const enquiryDetails: Record<string, string[]> = {
+  A: ["Number of users and computers", "Any servers, firewall or Microsoft 365", "Your office location"],
+  B: ["Number of network points, or a floor plan", "New fit-out or an existing office", "Your location and target date"],
+  C: ["The equipment that goes in the rack", "New rack, or one to clean up", "Your location and room size"],
+  D: ["Number of phone users", "Your current phone system and provider", "Office only, or remote staff too"],
+  E: ["Number of extensions", "New 3CX system, or one you already use", "Any menus or call queues you need"],
+  F: ["The areas to cover, indoor or outdoor", "Your type of business", "New system, or cameras you already have"],
+  G: ["Number of doors", "Card, PIN, fingerprint or face", "Your location and type of building"],
+  H: ["Home or office", "What you want to control", "New fit-out, or a finished space"],
+  I: ["What the server is for", "Number of users", "New server, or a replacement"],
+  J: ["Number of mailboxes", "Your current email provider", "Your company domain name"],
+  K: ["Number of users and office size", "The problem you want to fix", "One site or several"],
+};
+
 const detail: Record<string, { seoTitle: string; seoDescription: string; heroLabel: string; title: string; description: string; intro: string; needs: string[]; deliverables: string[]; benefit: string }> = {
   A: {
     seoTitle: "IT AMC Services in Dubai: Remote & Onsite Support",
@@ -115,12 +145,12 @@ const detail: Record<string, { seoTitle: string; seoDescription: string; heroLab
       "Remote helpdesk and troubleshooting during agreed support hours, with response arrangements confirmed in the written AMC",
       "Onsite engineer visits in Dubai and across the UAE when physical troubleshooting, hardware checks or network work is required",
       "Scheduled preventive maintenance visits covering network health, server status, backups, racks and workstations as agreed in scope",
-      "Written maintenance and service reports documenting resolved issues, equipment health and practical recommendations",
+      "Monthly written reports with Standard and Premium Care, covering resolved issues, equipment health and practical recommendations",
       "Defined coverage across desktops, networking, servers, Microsoft 365 / Google Workspace and structured cabling (hardware spares and third-party licenses confirmed per agreement)",
     ],
     benefit: "Designed for corporate offices, healthcare facilities, warehouses and logistics teams, retail stores, commercial buildings and hospitality operators seeking accountable IT maintenance under one written scope.",
   },
-  B: { seoTitle: "Structured Cabling Company in Dubai: Cat6 & Cat6A", seoDescription: "Planning an office fit-out or fixing messy cabling? See what our Cat6 and Cat6A installation includes, what affects the cost, and when to plan the work.", heroLabel: "ELV Services · Cabling", title: "Structured cabling in Dubai", description: "Get network points that are labeled, organized and easier to extend later. We install Cat6 and Cat6A for new fit-outs, and can inspect and correct cabling you already have.", intro: "Duotek is a structured cabling company in Dubai, planning and installing Cat6 and Cat6A data and voice cabling for offices, fit-outs and commercial buildings. We handle the full installation, from network points and patch panels to labeling and project-specific testing, and we can inspect and correct existing network cabling.", needs: ["New office fit-out or building handover", "Unlabeled outlets and patch panels", "Moves, adds or changes to network points", "Existing cabling that needs inspection or rectification"], deliverables: ["Cat6/Cat6A data and voice runs", "RJ45 outlets, faceplates and keystone terminations", "Patch panel installation and cable dressing", "Labels and project-specific connectivity verification"], benefit: "Consistent labeling and organized termination make the physical network easier to understand, maintain and extend." },
+  B: { seoTitle: "Structured Cabling Company in Dubai: Cat6 & Cat6A", seoDescription: "Planning an office fit-out or fixing messy cabling? See what our Cat6 and Cat6A installation includes, what affects the cost, and when to plan the work.", heroLabel: "ELV Services · Cabling", title: "Structured cabling in Dubai", description: "Get network points that are labeled, organized and easier to extend later. We install Cat6 and Cat6A for new fit-outs, and can inspect and correct cabling you already have.", intro: "Duotek is a structured cabling company in Dubai, planning and installing Cat6 and Cat6A data and voice cabling for offices, fit-outs and commercial buildings. We handle the full installation, from network points and patch panels to labeling and project-specific testing, and we can inspect and correct existing network cabling.", needs: ["New office fit-out or building handover", "Unlabeled outlets and patch panels", "Moves, adds or changes to network points", "Existing cabling that needs inspection or rectification"], deliverables: ["Cat6/Cat6A data and voice runs", "RJ45 outlets, faceplates and keystone terminations", "Patch panel installation and cable dressing", "Labels and Fluke test results"], benefit: "Consistent labeling and organized termination make the physical network easier to understand, maintain and extend." },
   C: { seoTitle: "Network Rack Installation and Clean-Up in Dubai", seoDescription: "Need a new network rack, or an old one put in order? See how we handle layout, cable management, port labeling and power, then ask for a site review.", heroLabel: "ELV Services · Network racks", title: "Network rack installation and management", description: "Make later changes simpler with clear labels, tidy cables and room to reach the equipment. We install new racks and reorganize crowded ones for businesses in Dubai.", intro: "A well-planned rack supports safe access and clearer maintenance. Duotek installs and organizes wall-mounted or floor-standing cabinets around equipment, cable routes, power distribution and available space.", needs: ["A new server or communications room", "Crowded racks and difficult maintenance access", "Unlabeled or untidy patching", "Equipment changes or a rack relocation"], deliverables: ["Rack layout and cabinet installation", "Mounting of switches, routers and patch panels", "Cable management and port labeling", "PDU placement and rack documentation"], benefit: "A documented, serviceable rack helps teams identify connections and work around installed equipment more confidently." },
   D: { seoTitle: "IP Telephony and Phone Solutions in Dubai", seoDescription: "Setting up office phones or reviewing an old PBX? See what we configure, from desk phones and extensions to call routing, voicemail and remote staff.", heroLabel: "ELV Services · IP telephony", title: "IP telephony for business teams", description: "Make sure calls reach the right person, whether staff are in the office or working remotely. We set up desk phones, extensions, call routing and voicemail for teams in Dubai.", intro: "IP telephony carries business calls over a managed network. Duotek configures compatible desk phones, extensions, SIP connectivity and call handling to fit the way a team receives and routes calls.", needs: ["A phone system for a new office", "Changing extension or call-routing requirements", "Remote staff needing business calling", "A legacy PBX that needs review"], deliverables: ["IP phone deployment and extension setup", "SIP trunk and dial-plan configuration", "Call routing, hunt groups and IVR", "Voicemail and remote extension setup"], benefit: "A clearly configured phone system makes call flows easier for staff to use and administrators to maintain." },
   E: { seoTitle: "3CX Phone System Setup and Support in the UAE", seoDescription: "3CX support plans from AED 250/month, plus setup on-site or in the cloud with call queues, IVR and mobile apps. See plans and request a quote.", heroLabel: "ELV Services · 3CX", title: "3CX IP PBX solutions in the UAE", description: "Give office and remote staff one phone system, with call queues, a digital receptionist and mobile apps. We handle setup, and support plans start from AED 250 a month.", intro: "Duotek supports 3CX installations for organizations looking to manage office and remote calling through an IP PBX. Deployment options, licensing and integrations depend on the project requirements.", needs: ["A centralized business phone platform", "Extensions for on-site and remote teams", "Call queues or a digital receptionist", "A PBX upgrade or configuration review"], deliverables: ["3CX deployment and extension management", "SIP trunk and compatible phone provisioning", "IVR, ring groups and business-hour routing", "Desktop and mobile softphone configuration"], benefit: "A single, planned call flow gives teams and administrators a clearer view of how calls are handled." },
@@ -138,8 +168,10 @@ export const services = allServicesCatalog.map((service) => {
   const visual = serviceVisuals[service.code];
   const secondaryVisual = serviceSecondaryVisuals[service.code];
   const faqs = serviceFaqs[service.code];
-  if (!path || !additional || !visual || !secondaryVisual || !faqs) throw new Error(`Missing service page data for ${service.code}`);
-  return { ...service, ...additional, ...visual, ...secondaryVisual, faqs, path, slug: path.split("/").filter(Boolean).at(-1)! };
+  const enquiry = enquiryDetails[service.code];
+  const navigationEntry = navigationServices.find((item) => item.path === path);
+  if (!path || !additional || !visual || !secondaryVisual || !faqs || !enquiry || !navigationEntry) throw new Error(`Missing service page data for ${service.code}`);
+  return { ...service, ...additional, ...visual, ...secondaryVisual, faqs, enquiryDetails: enquiry, enquiryName: navigationEntry.title, topic: navigationEntry.topic, path, slug: path.split("/").filter(Boolean).at(-1)! };
 });
 
 export type ServicePage = (typeof services)[number];
