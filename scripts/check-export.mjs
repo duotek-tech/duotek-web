@@ -7,7 +7,7 @@ const requiredRoutes = [
   "/it-services/it-amc/", "/it-services/networking/", "/it-services/server-installation/", "/it-services/business-email/",
   "/elv-services/structured-cabling/", "/elv-services/network-racks/", "/elv-services/ip-telephony/", "/elv-services/3cx/", "/elv-services/cctv/", "/elv-services/access-control/", "/elv-services/smart-automation/",
   "/insights/cat6-vs-cat6a-structured-cabling/", "/insights/it-amc-scope-for-dubai-businesses/", "/insights/planning-a-maintainable-network-rack/",
-  "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", "/insights/choosing-a-3cx-implementation-partner-in-dubai/",
+  "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", "/insights/choosing-a-3cx-implementation-partner-in-dubai/", "/insights/finovision-accounting-firm-website/",
 ];
 const errors = [];
 const outputFile = (route) => path.join(root, route.replace(/^\//, ""), "index.html");

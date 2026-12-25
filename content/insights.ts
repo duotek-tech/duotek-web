@@ -11,6 +11,7 @@ type Insight = {
   faqs?: Array<{ question: string; answer: string }>;
   references?: Array<{ title: string; url: string }>;
   relatedLinks?: Array<{ title: string; href: string }>;
+  linkLabel?: string;
 };
 
 export const insights: Insight[] = [
@@ -210,6 +211,38 @@ export const insights: Insight[] = [
       { title: "Business IP telephony", href: "/elv-services/ip-telephony/" },
       { title: "Enterprise networking", href: "/it-services/networking/" },
       { title: "Benefits of 3CX IP PBX for Dubai businesses", href: "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/" },
+    ],
+  },
+  {
+    slug: "finovision-accounting-firm-website",
+    category: "Project story",
+    linkLabel: "Read the story",
+    seoTitle: "Website for a UAE Accounting Firm: Finovision",
+    seoDescription: "See how Duotek built the Finovision website: seven pages, eight clearly explained services, short enquiry forms and answers to common questions.",
+    title: "Building a clear website for a UAE accounting firm",
+    description: "How Duotek designed and built a seven-page website for Finovision, an accounting, audit and tax support firm in Sharjah.",
+    readTime: "2 min read",
+    image: "/images/project-finovision-website.webp",
+    imageAlt: "Home, services and contact pages of the Finovision website",
+    publishedAt: "2026-12-25",
+    modifiedAt: "2026-12-25",
+    ctaTitle: "Need a website for your business?",
+    ctaDescription: "Tell us what you offer and who your customers are, and we will send you a quotation.",
+    ctaHref: "/contact/?service=Custom%20software%20engineering",
+    ctaLabel: "Discuss your project",
+    ctaSecondaryHref: "https://software.duotek.ae/",
+    ctaSecondaryLabel: "Visit software.duotek.ae",
+    sections: [
+      { heading: "The client", paragraphs: ["Finovision Business Solutions LLC is an accounting, audit and tax support firm in Sharjah Media City. It works with businesses across the UAE, Oman and India.", { before: "Duotek designed and built its website. You can visit it at ", linkText: "finovision.net", href: "https://www.finovision.net/", after: "." }] },
+      { heading: "Three designs, then the full website", paragraphs: ["We made three homepage designs first. One was chosen, and the rest of the website was built to match it.", "The website has seven pages: home, about, services, VAT and corporate tax, contact, and two legal pages. It is built in HTML, CSS and JavaScript, without a page builder."] },
+      { heading: "Eight services, each with its own space", paragraphs: ["Finovision offers more than accounting. The services page covers eight services, from bookkeeping and audit to ERP, e-invoicing, point-of-sale systems and IT support. Each one has a short explanation and a button to get in touch.", "VAT and corporate tax also has its own page. It splits a complicated subject into nine short topics, so visitors can find the part they need."] },
+      { heading: "A homepage people can interact with", paragraphs: ["The homepage has an interactive panel beside the main message. Visitors choose a company type, move a revenue slider and pick a profit margin, and the panel changes as they click.", "It is an illustration that brings the page to life, not a tool for working out tax. The page tells visitors that too."] },
+      { heading: "Easy to contact", paragraphs: ["Every page has a WhatsApp link. The contact page has a short form, the phone number, the office hours and answers to four common questions. The tax page has its own form as well.", "The contact form only needs a name and an email address. Both forms confirm on the screen when a message has been received. If it cannot be sent, the visitor gets a ready email and a WhatsApp link instead."] },
+      { heading: "Planning your own website?", paragraphs: ["Start with the questions your customers ask most often. Give each main service its own space, explain it in plain words, and put a way to contact you next to it."] },
+    ],
+    relatedLinks: [
+      { title: "Custom software development", href: "/software/" },
+      { title: "Business email solutions", href: "/it-services/business-email/" },
     ],
   },
 ];

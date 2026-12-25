@@ -11,6 +11,7 @@ await mkdir(path.join(publicDir, "icons"), { recursive: true });
 const usedImages = new Set([
   "clients/client-aegon-shipping.png", "clients/client-don-padel-transparent.png", "clients/client-prompt-interiors.png", "clients/client-regale-polyclinic.png",
   "duotek-logo-light.webp", "duotek-logo-transparent.webp", "hero-workspace-v2.webp", "industry-commercial-building.webp", "industry-healthcare.webp", "industry-logistics.webp", "industry-office.webp", "og-duotek-share.jpg",
+  "project-finovision-website.webp",
   "service-amc-v2.webp", "service-amc.webp", "service-automation-v2.webp", "service-cabling.webp", "service-cloud.webp", "service-infrastructure-hero.webp", "service-security-v2.webp", "service-security.webp", "service-software-v2.webp", "service-software.webp", "service-telephony.webp", "telephony-options/telephony-03.webp",
 ]);
 async function pruneImages(folder = path.join(publicDir, "images"), prefix = "") {

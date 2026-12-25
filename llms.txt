@@ -49,6 +49,7 @@ Duotek Group (legal entity: Duotek International LLC) was established in Dubai i
 - [Planning a Maintainable Network Rack](https://duotek.ae/insights/planning-a-maintainable-network-rack/): Equipment clearances, cable management, port labeling, and handover records.
 - [Benefits of 3CX IP PBX for Businesses in Dubai](https://duotek.ae/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/): Software PBX extension management, network readiness, and UAE regulatory context.
 - [Choosing a 3CX Implementation Partner in Dubai](https://duotek.ae/insights/choosing-a-3cx-implementation-partner-in-dubai/): Evaluating call-flow scoping, LAN readiness, carrier coordination, and ongoing support.
+- [Finovision Website Project](https://duotek.ae/insights/finovision-accounting-firm-website/): How Duotek designed and built a seven-page website for an accounting, audit and tax support firm in Sharjah.
 
 ## Company Details
 
