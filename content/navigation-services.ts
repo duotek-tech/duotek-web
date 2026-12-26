@@ -12,3 +12,6 @@ export const navigationServices = [
   { practice: "ELV Systems", title: "Access Control Systems", path: "/elv-services/access-control/", topic: "access control" },
   { practice: "ELV Systems", title: "Home Automation & Smart Solutions", path: "/elv-services/smart-automation/", topic: "smart automation" },
 ];
+
+/** The software page is not one of the 11 service pages, but it uses the same enquiry form and WhatsApp message. */
+export const softwareTopic = "custom software";

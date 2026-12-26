@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigationServices } from "@/content/navigation-services";
+import { navigationServices, softwareTopic } from "@/content/navigation-services";
 import { site, whatsappUrlFor } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { WhatsAppMark } from "@/components/ui/brand-icons";
@@ -11,7 +11,8 @@ export function FloatingWhatsApp() {
   const pathname = usePathname();
   const button = useRef<HTMLAnchorElement>(null);
   const [occluded, setOccluded] = useState(false);
-  const service = navigationServices.find((item) => item.path === `${pathname.replace(/\/$/, "")}/`);
+  const path = `${pathname.replace(/\/$/, "")}/`;
+  const topic = path === "/software/" ? softwareTopic : navigationServices.find((item) => item.path === path)?.topic;
 
   useEffect(() => {
     const updateOcclusion = () => {
@@ -42,7 +43,7 @@ export function FloatingWhatsApp() {
     };
   }, [pathname]);
 
-  return <a ref={button} className={`floating-whatsapp${occluded ? " is-occluded" : ""}`} href={service ? whatsappUrlFor(service.topic) : site.social.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" onClick={() => trackEvent("whatsapp_click", { cta_location: "floating_whatsapp" })}>
+  return <a ref={button} className={`floating-whatsapp${occluded ? " is-occluded" : ""}`} href={topic ? whatsappUrlFor(topic) : site.social.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" onClick={() => trackEvent("whatsapp_click", { cta_location: "floating_whatsapp" })}>
     <WhatsAppMark />
     <span className="floating-whatsapp-tooltip" aria-hidden="true">Chat with us on WhatsApp</span>
   </a>;

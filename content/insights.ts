@@ -1,6 +1,7 @@
 import { carePlanPriceSummary } from "./care-plans";
+import type { CompareTableData } from "@/components/ui/compare-table";
 
-type InsightParagraph = string | { before: string; linkText: string; href: string; after: string };
+export type InsightParagraph = string | { before: string; linkText: string; href: string; after: string } | { list: string[]; ordered?: boolean } | { table: CompareTableData };
 type InsightSection = { heading: string; paragraphs: InsightParagraph[] };
 type Insight = {
   slug: string; category: string; seoTitle?: string; seoTitleAbsolute?: boolean; seoDescription?: string; title: string; description: string; readTime: string;
@@ -12,6 +13,8 @@ type Insight = {
   references?: Array<{ title: string; url: string }>;
   relatedLinks?: Array<{ title: string; href: string }>;
   linkLabel?: string;
+  /** The homepage grid has three columns, so keep the number of articles shown there a multiple of three. */
+  hideOnHomepage?: boolean;
 };
 
 export const insights: Insight[] = [
@@ -125,6 +128,7 @@ export const insights: Insight[] = [
   },
   {
     slug: "benefits-of-3cx-ip-pbx-for-dubai-businesses",
+    hideOnHomepage: true,
     category: "Business telephony",
     seoTitle: "3CX for Dubai Businesses: Benefits and Cost Factors",
     seoDescription: "See how a 3CX phone system works for office and remote teams, what affects the cost, and which UAE calling rules to check with your provider before you commit.",
@@ -243,6 +247,88 @@ export const insights: Insight[] = [
     relatedLinks: [
       { title: "Custom software development", href: "/software/" },
       { title: "Business email solutions", href: "/it-services/business-email/" },
+    ],
+  },
+  {
+    slug: "connect-mobile-app-to-erp-crm-dubai",
+    category: "Software integration",
+    seoTitle: "Connect a Mobile App to Your ERP and CRM in Dubai",
+    seoDescription: "Planning a mobile app that works with your ERP or CRM? See the connection options, what affects the cost and the questions to ask a developer in Dubai.",
+    title: "How to connect a mobile app to your ERP and CRM",
+    description: "The three ways to connect, what to check in your current system, what affects the cost, and what to ask a developer before you order.",
+    readTime: "5 min read",
+    image: "/images/service-software.webp",
+    imageAlt: "A team planning business software around laptops, a monitor and a phone",
+    publishedAt: "2026-12-26",
+    modifiedAt: "2026-12-26",
+    ctaTitle: "Want to connect an app to your ERP or CRM?",
+    ctaDescription: "Tell us which system you use and the one task you want to make easier.",
+    ctaHref: "/software/#enquiry",
+    ctaLabel: "Discuss your integration",
+    ctaSecondaryHref: "https://software.duotek.ae/#work",
+    ctaSecondaryLabel: "See our apps and websites",
+    sections: [
+      { heading: "The short answer", paragraphs: [
+        "Yes, a mobile app can usually be connected to your ERP or CRM, as long as that system offers a safe way to exchange data. Before anyone designs a screen, find out what your current system allows, which data the app needs, and which system holds the correct version of each record.",
+      ] },
+      { heading: "What the connection does", paragraphs: [
+        "Without a connection, staff often enter the same information twice: once in the app and again in the office system. A connected app passes it across for you. For example:",
+        { list: ["A salesperson checks stock and creates an order during a customer visit.", "A technician closes a job on site and the office sees the update.", "A customer requests a service in the app and it appears in the CRM.", "A manager approves a purchase request from a phone."] },
+        "Start with one or two tasks like these. A small first version is easier to test than an app that tries to copy the whole ERP.",
+      ] },
+      { heading: "Three ways to connect", paragraphs: [
+        "An API is a controlled way for one system to ask another for information. Most connections use one, either directly or through a service in the middle.",
+        { table: { name: "Three ways to connect a mobile app to an ERP or CRM", columns: ["Suits", "Watch for"], rows: [
+          { label: "Direct API", values: ["One modern system with a documented API", "The app can depend heavily on that one system"] },
+          { label: "A service in between", values: ["Several systems, or rules that need central control", "More to build at the start, and it needs hosting"] },
+          { label: "Scheduled transfer", values: ["Older systems with no suitable API", "Information is not live, so the app can show old data"] },
+        ] } },
+        "Do not connect a mobile app straight to the ERP database. It is harder to secure, and an ERP update can break it.",
+      ] },
+      { heading: "Check your current system first", paragraphs: [
+        "Collect these details before you speak to a developer:",
+        { ordered: true, list: ["The name and version of your ERP and CRM, and whether they run in the cloud or on your own server.", "Whether an API is available, and whether your license includes it.", "Who supports the system today, and whether they will help with access and testing.", "Whether there is a test copy, so nobody experiments on live records.", "Any custom fields or approval steps your company has added."] },
+        { before: "If the ERP runs on an office server, the network, firewall and backups are part of the project too. See what ", linkText: "server installation and configuration", href: "/it-services/server-installation/", after: " covers." },
+      ] },
+      { heading: "Decide which system is in charge", paragraphs: [
+        "Problems often start when two systems can both change the same record. For each type of information, choose one owner. Customer details might belong to the CRM, while prices and stock belong to the ERP. Then agree what happens when:",
+        { list: ["the phone has no signal", "two people change the same record", "the ERP is offline", "a transfer fails halfway"] },
+        "The app should show a clear message, keep the user's work where possible, and record the error so someone can fix it.",
+      ] },
+      { heading: "Security questions to settle", paragraphs: [
+        { list: ["What can each role see and change?", "What happens when an employee leaves or loses a phone?", "Which information is stored on the phone, and is it encrypted?", "Where is the data hosted?", "Is there a record of who changed what?"] },
+      ] },
+      { heading: "Plan for UAE e-invoicing too", paragraphs: [
+        "The UAE is making e-invoicing mandatory in stages. The Federal Tax Authority says businesses under these rules must use it by 1 January 2027 if their revenue is AED 50 million or more. Those below AED 50 million must appoint an Accredited Service Provider by 31 March 2027 and start by 1 July 2027. Your accountant can confirm whether the rules apply to you.",
+        "Ask your ERP supplier how its invoices will reach that provider before you add an app that creates orders or invoices. Changing the ERP once is easier than changing it twice.",
+      ] },
+      { heading: "What affects the cost", paragraphs: [
+        "The number of screens is only part of it. These usually matter more:",
+        { list: ["how many systems need to be connected", "the quality of their APIs and documentation", "whether data moves one way or both ways", "whether the app must work offline", "how many user roles and approval steps there are", "whether you need iPhone, Android or both", "testing, app store release and support after launch"] },
+        "A quotation given before anyone has looked at your ERP can only be a rough estimate. A short technical review first gives both sides a clearer scope.",
+      ] },
+      { heading: "Questions to ask a developer", paragraphs: [
+        { ordered: true, list: ["Have you checked that our ERP version supports this connection?", "What will you need from our ERP supplier?", "Who owns the source code, app store accounts and documentation?", "How will you test without affecting live data?", "How will we know when a transfer fails?", "Who updates the app when the ERP, iOS or Android changes?", "What is covered after launch, and what is charged separately?"] },
+        "Ask for the answers in writing, as part of the proposal.",
+      ] },
+      { heading: "A sensible order of work", paragraphs: [
+        { ordered: true, list: ["Review the current systems and the task you want to improve.", "Agree the scope, including data owners, user roles and errors.", "Test the connection with a small technical trial before designing every screen.", "Build and test the first version with a few real users.", "Launch and support it, then add the next task."] },
+        { before: "Duotek builds ", linkText: "custom software, mobile apps and websites", href: "https://software.duotek.ae/", after: " for businesses in Dubai and across the UAE. We also support networks and servers, which helps when your ERP runs in your own office." },
+      ] },
+    ],
+    faqs: [
+      { question: "Can an app connect to an older ERP?", answer: "Often, but the method depends on the version and the access available. A scheduled transfer or a service in between may be needed when there is no suitable API." },
+      { question: "Do we need to replace our ERP?", answer: "Not necessarily. If it still suits the business and allows safe access to its data, an app can work alongside it." },
+      { question: "Can the app work without an internet connection?", answer: "Yes, if it is designed for that. Decide early which tasks must work offline, because it affects how records are stored and updated." },
+    ],
+    references: [
+      { title: "Emirates News Agency: FTA sets 2027 e-Invoicing deadlines (29 September 2026)", url: "https://www.wam.ae/en/article/c2holpz-fta-sets-2027-e-invoicing-deadlines-based-business" },
+      { title: "UAE Ministry of Finance: changes to the eInvoicing decisions (10 May 2026)", url: "https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/" },
+    ],
+    relatedLinks: [
+      { title: "Custom software development", href: "/software/" },
+      { title: "Server installation and configuration", href: "/it-services/server-installation/" },
+      { title: "Project story: the Finovision website", href: "/insights/finovision-accounting-firm-website/" },
     ],
   },
 ];

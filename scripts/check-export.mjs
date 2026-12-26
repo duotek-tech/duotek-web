@@ -7,7 +7,7 @@ const requiredRoutes = [
   "/it-services/it-amc/", "/it-services/networking/", "/it-services/server-installation/", "/it-services/business-email/",
   "/elv-services/structured-cabling/", "/elv-services/network-racks/", "/elv-services/ip-telephony/", "/elv-services/3cx/", "/elv-services/cctv/", "/elv-services/access-control/", "/elv-services/smart-automation/",
   "/insights/cat6-vs-cat6a-structured-cabling/", "/insights/it-amc-scope-for-dubai-businesses/", "/insights/planning-a-maintainable-network-rack/",
-  "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", "/insights/choosing-a-3cx-implementation-partner-in-dubai/", "/insights/finovision-accounting-firm-website/",
+  "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", "/insights/choosing-a-3cx-implementation-partner-in-dubai/", "/insights/finovision-accounting-firm-website/", "/insights/connect-mobile-app-to-erp-crm-dubai/",
 ];
 const errors = [];
 const outputFile = (route) => path.join(root, route.replace(/^\//, ""), "index.html");
@@ -29,7 +29,7 @@ const routeDescriptions = new Set();
 const serviceRoutes = requiredRoutes.filter((route) => (route.startsWith("/it-services/") && route !== "/it-services/") || (route.startsWith("/elv-services/") && route !== "/elv-services/"));
 const serviceTopics = {
   "/it-services/it-amc/": "IT AMC", "/it-services/networking/": "networking", "/it-services/server-installation/": "server installation", "/it-services/business-email/": "business email",
-  "/elv-services/structured-cabling/": "structured cabling", "/elv-services/network-racks/": "network racks", "/elv-services/ip-telephony/": "IP telephony", "/elv-services/3cx/": "3CX", "/elv-services/cctv/": "CCTV", "/elv-services/access-control/": "access control", "/elv-services/smart-automation/": "smart automation",
+  "/elv-services/structured-cabling/": "structured cabling", "/elv-services/network-racks/": "network racks", "/elv-services/ip-telephony/": "IP telephony", "/elv-services/3cx/": "3CX", "/elv-services/cctv/": "CCTV", "/elv-services/access-control/": "access control", "/elv-services/smart-automation/": "smart automation", "/software/": "custom software",
 };
 const retiredPaths = ["/author/it-duotek/", "/author/it-duotek/feed/", "/benefits-of-3cx-ip-pbx-for-your-dubai-business/feed/", "/2/", "/blog-fintech-v1/", "/page/2/", "/elementor-1363/", "/why-choose-duotek-information-technologies-for-your-3cx-needs/feed/"];
 const redirectSourcePaths = ["/about", "/contact", "/services", "/index.html", "/services.html", "/software", "/terms", "/careers", "/benefits-of-3cx-ip-pbx-for-your-dubai-business/", "/why-choose-duotek-information-technologies-for-your-3cx-needs/"];
@@ -103,7 +103,7 @@ for (const route of requiredRoutes) {
   if (/localhost|127\.0\.0\.1/i.test(canonical)) errors.push(`${route} has a development canonical`);
   if (route === "/software/" && !html.includes('href="https://software.duotek.ae/"')) errors.push("/software/ is missing link to https://software.duotek.ae/");
   if (route === "/industries/" && !html.includes('href="/it-services/networking/">Networking<')) errors.push("/industries/ Retail Networking link does not point to /it-services/networking/");
-  if (serviceRoutes.includes(route)) {
+  if (serviceRoutes.includes(route) || route === "/software/") {
     if (!serviceTopics[route]) errors.push(`${route} has no WhatsApp topic in this check`);
     if (!/<section[^>]+id="enquiry"[\s\S]*?<form\b/.test(html)) errors.push(`${route} is missing its enquiry form`);
     for (const schema of ['"@type":"Service"', '"@type":"FAQPage"', '"@type":"BreadcrumbList"']) {

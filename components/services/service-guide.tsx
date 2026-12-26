@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { CompareTable } from "@/components/ui/compare-table";
 import { DirhamAmount } from "@/components/ui/dirham-amount";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { serviceGuides } from "@/content/service-guides";
@@ -16,10 +17,7 @@ function StepsBlock({ block }: { block: Extract<GuideBlock, { kind: "steps" }> }
 function TableBlock({ block }: { block: Extract<GuideBlock, { kind: "table" }> }) {
   return <section className="compare-section section-pad"><div className="wrap">
     <SectionIntro label={block.label} title={<>{block.title} <em>{block.accent}</em></>} copy={block.copy} />
-    <div className="compare-scroll" role="region" aria-label={block.name} tabIndex={0}><table className="compare-table">
-      <thead><tr><td />{block.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-      <tbody>{block.rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={block.columns[index]}>{value}</td>)}</tr>)}</tbody>
-    </table></div>
+    <CompareTable table={block} />
     {block.note && <p className="compare-note">{block.note}</p>}
     {block.link && <p className="compare-note"><Link href={block.link.href}>{block.link.text} <ArrowUpRight size={14} aria-hidden="true" /></Link></p>}
   </div></section>;

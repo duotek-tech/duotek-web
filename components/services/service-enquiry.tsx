@@ -2,9 +2,10 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { site, whatsappUrlFor } from "@/lib/site";
-import type { ServicePage } from "@/content/service-pages";
 
-export function ServiceEnquiry({ service }: { service: ServicePage }) {
+type EnquiryTopic = { practice: string; topic: string; enquiryName: string; enquiryDetails: string[] };
+
+export function ServiceEnquiry({ service }: { service: EnquiryTopic }) {
   return <section className="contact-section section-pad" id="enquiry"><div className="wrap contact-layout">
     <div className="contact-copy">
       <span className="eyebrow eyebrow-copper">{service.practice} / Enquiry</span>

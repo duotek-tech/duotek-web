@@ -1,13 +1,15 @@
+import type { CompareTableData } from "@/components/ui/compare-table";
+
 type Heading = { label: string; title: string; accent: string; copy?: string };
 type GuideItem = { title?: string; text: string };
 
 export type GuideBlock =
   | (Heading & { kind: "steps"; items: Array<{ title: string; text: string }> })
-  | (Heading & { kind: "table"; name: string; columns: string[]; rows: Array<{ label: string; values: string[] }>; note?: string; link?: { text: string; href: string } })
+  | (Heading & CompareTableData & { kind: "table"; note?: string; link?: { text: string; href: string } })
   | (Heading & { kind: "price"; name: string; amount: number; unit: string; listLabel: string; items: string[]; note: string })
   | (Heading & { kind: "list"; checks?: string[]; aside: { label: string; title?: string; items: GuideItem[] } });
 
-/** Extra sections for a service page: how the work runs, how the options compare, where it is used. Keyed by service code. */
+/** Extra sections for a service page: how the work runs, how the options compare, where it is used. Keyed by service code; "software" is the /software/ page. */
 export const serviceGuides: Record<string, GuideBlock[]> = {
   A: [
     {
@@ -133,6 +135,53 @@ export const serviceGuides: Record<string, GuideBlock[]> = {
         { title: "Test", text: "We check each camera view, the recording and the playback." },
         { title: "Handover", text: "We show you how to find recordings and give you the records." },
       ],
+    },
+  ],
+  software: [
+    {
+      kind: "list", label: "Software / Examples", title: "What we can", accent: "build for you.",
+      copy: "Custom software makes sense when ready-made tools no longer fit the way you work. Common signs:",
+      checks: [
+        "Staff type the same details into two systems",
+        "Important work lives in spreadsheets and WhatsApp messages",
+        "Customers call or email for things they could check online",
+        "Managers wait for someone to put a report together",
+      ],
+      aside: {
+        label: "Typical projects", title: "Software for customers and staff.",
+        items: [
+          { title: "Customer portals", text: "Customers log in to see their orders, documents and requests." },
+          { title: "Booking systems", text: "Customers pick a service and a time, and your team sees the booking." },
+          { title: "Staff apps", text: "Attendance, shifts, leave requests and payslips on a phone." },
+          { title: "Internal tools", text: "Approvals, job lists and reports in one place instead of many files." },
+          { title: "Integrations", text: "Your CRM, ERP and payment system share the same information." },
+        ],
+      },
+    },
+    {
+      kind: "steps", label: "Software / Process", title: "How a software project", accent: "works.",
+      items: [
+        { title: "Talk", text: "Tell us the problem, who will use the software and the systems you have." },
+        { title: "Scope and quote", text: "We agree the features and connections. You get a quotation and a delivery schedule." },
+        { title: "Design", text: "We design the screens, and you approve them before we build." },
+        { title: "Build", text: "We build the approved design and connect the systems in scope." },
+        { title: "Test", text: "We test on phones, tablets and computers, and correct what we find." },
+        { title: "Launch and support", text: "We put it live and plan the ongoing support with you." },
+      ],
+    },
+    {
+      kind: "table", label: "Software / Compare", title: "Ready-made or", accent: "custom software?", name: "Ready-made and custom software compared",
+      copy: "You do not always need custom software. If a ready-made tool does the job, it usually costs less to start.",
+      columns: ["Ready-made software", "Custom software"],
+      rows: [
+        { label: "Cost", values: ["Lower at the start, with a monthly or yearly fee, often for each user", "Higher at the start, then hosting and support"] },
+        { label: "Time to start", values: ["Often days or weeks", "Longer, because it is designed and built first"] },
+        { label: "How it fits", values: ["You change your work to fit the software", "The software follows the way you work"] },
+        { label: "Other systems", values: ["Connects only where the supplier offers it", "Planned around the systems you already use"] },
+        { label: "Changes", values: ["The supplier decides what is added", "You decide what to add next"] },
+        { label: "Often suits", values: ["Common jobs such as email, payroll and accounts", "Work that is special to your company, or several systems that must work together"] },
+      ],
+      link: { text: "Read how to connect a mobile app to your ERP and CRM", href: "/insights/connect-mobile-app-to-erp-crm-dubai/" },
     },
   ],
 };

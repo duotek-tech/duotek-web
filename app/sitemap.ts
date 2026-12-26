@@ -9,14 +9,14 @@ export const dynamic = "force-static";
 const servicePagesUpdated = "2026-12-25";
 /** Main pages, each with the date of its last real content change. Update the date when that page's text changes. */
 const staticPages = [
-  { path: "/", updated: "2026-12-25" },
+  { path: "/", updated: "2026-12-26" },
   { path: "/services/", updated: "2026-12-23" },
   { path: "/it-services/", updated: "2026-12-23" },
   { path: "/elv-services/", updated: "2026-12-23" },
   { path: "/industries/", updated: "2026-12-23" },
-  { path: "/software/", updated: "2026-12-25" },
+  { path: "/software/", updated: "2026-12-26" },
   { path: "/about/", updated: "2026-12-23" },
-  { path: "/insights/", updated: "2026-12-25" },
+  { path: "/insights/", updated: "2026-12-26" },
   { path: "/careers/", updated: "2026-12-23" },
   { path: "/contact/", updated: "2026-12-23" },
   { path: "/privacy/", updated: "2026-12-23" },
