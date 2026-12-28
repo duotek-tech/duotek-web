@@ -11,13 +11,16 @@ export const site = {
   salesEmail: "sales@duotek.ae",
   generalEmail: "info@duotek.ae",
   address: "MAI Tower, Office 1301, Suite 13, Al Nahda 1, Dubai, UAE",
+  /** Our Google Maps listing, "Duotek International LLC" */
+  mapsUrl: "https://www.google.com/maps?cid=6756720252528816224",
   softwareUrl: "https://software.duotek.ae/",
   social: {
     whatsappNumber,
     whatsappMessage,
     whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
     instagramUrl: "https://www.instagram.com/duotekit/",
-    facebookUrl: "https://www.facebook.com/share/1C9YsbggDi/?mibextid=wwXIfr",
+    facebookUrl: "https://www.facebook.com/people/Duotek-Information-Technologies-LLC/61566528514041/",
+    linkedinUrl: "https://www.linkedin.com/company/duotek-international/",
   },
   analyticsId: "G-VCD0B7H0G0",
   searchConsoleVerification: "cRvyJA8YIC-1PwGe5ktnxgXgvlj1OjWPJjN3kkDeWRs",

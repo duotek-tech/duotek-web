@@ -25,7 +25,7 @@ export function Homepage() {
             <div className="hero-proof"><span><b>Since 2015</b><small>Dubai-based team</small></span><span><b>IT · ELV · Software</b><small>Connected expertise</small></span><span><b>Built around your site</b><small>Scope-led delivery</small></span></div>
           </div>
           <div className="hero-visual" data-image-reveal>
-            <Image src="/images/hero-workspace-v2.webp" alt="Technology workspace with enterprise network racks overlooking Dubai" width={900} height={1200} priority sizes="(max-width: 800px) 100vw, 47vw" />
+            <Image src="/images/hero-workspace-v2.webp" alt="Technology workspace with enterprise network racks overlooking Dubai" width={900} height={1200} priority fetchPriority="high" sizes="(max-width: 800px) 100vw, 47vw" />
             <div className="hero-visual-shade" />
             <span className="hero-photo-caption">01 <i /> CONNECTED WORKPLACES / UAE</span>
             <div className="hero-visual-mark" aria-hidden="true"><span>DUO</span><span>TEK</span><i /></div>

@@ -18,7 +18,7 @@ const staticPages = [
   { path: "/about/", updated: "2026-12-23" },
   { path: "/insights/", updated: "2026-12-28" },
   { path: "/careers/", updated: "2026-12-23" },
-  { path: "/contact/", updated: "2026-12-23" },
+  { path: "/contact/", updated: "2026-12-28" },
   { path: "/privacy/", updated: "2026-12-23" },
   { path: "/terms/", updated: "2026-12-23" },
 ];

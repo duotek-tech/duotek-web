@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -9,6 +10,29 @@ import { ConsultationDialog } from "@/components/forms/consultation-dialog";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { titleSuffix } from "@/lib/seo/metadata";
 import { site } from "@/lib/site";
+
+/** Served from our own domain, so pages do not wait for another server. One variable file per family; see app/fonts/README.md. */
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans-latin.woff2", weight: "400" },
+    { path: "./fonts/dm-sans-latin.woff2", weight: "500" },
+    { path: "./fonts/dm-sans-latin.woff2", weight: "600" },
+    { path: "./fonts/dm-sans-latin.woff2", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+const manrope = localFont({
+  src: [
+    { path: "./fonts/manrope-latin.woff2", weight: "400" },
+    { path: "./fonts/manrope-latin.woff2", weight: "500" },
+    { path: "./fonts/manrope-latin.woff2", weight: "600" },
+    { path: "./fonts/manrope-latin.woff2", weight: "700" },
+    { path: "./fonts/manrope-latin.woff2", weight: "800" },
+  ],
+  display: "swap",
+  variable: "--font-manrope",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -59,7 +83,8 @@ const organizationGraph = {
         url: site.softwareUrl,
         description: "Digital product and software engineering division of Duotek Group in Dubai, UAE.",
       },
-      sameAs: [site.social.instagramUrl, site.social.facebookUrl],
+      sameAs: [site.social.linkedinUrl, site.social.instagramUrl, site.social.facebookUrl],
+      hasMap: site.mapsUrl,
       description: "IT, ELV and custom software company serving businesses and connected properties in Dubai and across the UAE.",
     },
     {
@@ -74,5 +99,5 @@ const organizationGraph = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-AE"><head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /></head><body><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><div id="main-content">{children}</div><SiteFooter /><FloatingWhatsApp /><script id="duotek-organization" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationGraph) }} /><SiteAnalytics /><MotionSystem /><CookieConsent /><ConsultationDialog /></body></html>;
+  return <html lang="en-AE" className={`${dmSans.variable} ${manrope.variable}`}><body><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><div id="main-content">{children}</div><SiteFooter /><FloatingWhatsApp /><script id="duotek-organization" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationGraph) }} /><SiteAnalytics /><MotionSystem /><CookieConsent /><ConsultationDialog /></body></html>;
 }

@@ -10,6 +10,8 @@ const requiredRoutes = [
   "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", "/insights/choosing-a-3cx-implementation-partner-in-dubai/", "/insights/finovision-accounting-firm-website/", "/insights/connect-mobile-app-to-erp-crm-dubai/", "/insights/office-move-it-checklist-dubai/",
 ];
 const errors = [];
+/** Checked by hand on 28 December 2026: each one opens the company's own page. */
+const socialProfiles = ["https://www.instagram.com/duotekit/", "https://www.facebook.com/people/Duotek-Information-Technologies-LLC/61566528514041/", "https://www.linkedin.com/company/duotek-international/"];
 const outputFile = (route) => path.join(root, route.replace(/^\//, ""), "index.html");
 async function exists(file) { try { await access(file); return true; } catch { return false; } }
 async function walk(folder) {
@@ -54,9 +56,9 @@ for (const route of requiredRoutes) {
   const floatingHref = html.match(/<a\b[^>]*class="floating-whatsapp[^>]*>/)?.[0].match(/\bhref="([^"]+)"/)?.[1];
   const whatsappMessage = serviceTopics[route] ? `Hello Duotek Group, I would like to ask about ${serviceTopics[route]}.` : "Hello Duotek Group, I would like to enquire about your IT and ELV services.";
   if (floatingHref !== `https://wa.me/971505049838?text=${encodeURIComponent(whatsappMessage)}`) errors.push(`${route} has the wrong floating WhatsApp destination or message: ${floatingHref}`);
-  if (!html.includes('class="footer-socials"') || !html.includes('https://www.instagram.com/duotekit/') || !html.includes("facebook.com/share/1C9YsbggDi/")) errors.push(`${route} is missing the verified Instagram/Facebook footer links`);
+  if (!html.includes('class="footer-socials"') || socialProfiles.some((url) => !html.includes(url))) errors.push(`${route} is missing the verified social footer links`);
   if (!html.includes('aria-label="Chat with Duotek Group on WhatsApp"')) errors.push(`${route} is missing the accessible WhatsApp footer link`);
-  if (!html.includes("sameAs") || !html.includes('https://www.instagram.com/duotekit/') || !html.includes("facebook.com/share/1C9YsbggDi/")) errors.push(`${route} Organization data is missing the verified social profiles`);
+  if (!html.includes("sameAs") || socialProfiles.some((url) => !html.includes(url))) errors.push(`${route} Organization data is missing the verified social profiles`);
   if (canonicals.length !== 1) errors.push(`${route} contains ${canonicals.length} canonical links`);
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1] || "";
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "";
@@ -200,6 +202,14 @@ if (await exists(path.join(root, "sitemap.xml"))) {
 
 const robots = await readFile(path.join(root, "robots.txt"), "utf8").catch(() => "");
 if (!robots.includes("Allow: /") || !robots.includes("https://duotek.ae/sitemap.xml")) errors.push("robots.txt does not allow crawling or point to the sitemap");
+
+/** The heading and text fonts only work when the classes on <html> also exist in the stylesheet. */
+const homeHtml = await readFile(outputFile("/"), "utf8").catch(() => "");
+const fontClasses = (homeHtml.match(/<html[^>]+class="([^"]*)"/)?.[1] ?? "").split(" ").filter(Boolean);
+const stylesheets = (await Promise.all([...homeHtml.matchAll(/href="(\/_next\/static\/css\/[^"]+\.css)"/g)].map(([, href]) => readFile(path.join(root, href), "utf8").catch(() => "")))).join("");
+if (fontClasses.length !== 2) errors.push("The page must load two fonts: text and headings");
+for (const name of fontClasses) if (!stylesheets.includes(`.${name}{--font-`)) errors.push(`Font class ${name} is missing from the stylesheet`);
+if (homeHtml.includes("fonts.googleapis.com") || stylesheets.includes("fonts.googleapis.com")) errors.push("Fonts must come from our own domain");
 
 const llms = await readFile(path.join(root, "llms.txt"), "utf8").catch(() => "");
 for (const route of requiredRoutes.filter((r) => r.startsWith("/it-services/") || r.startsWith("/elv-services/") || r.startsWith("/insights/"))) {

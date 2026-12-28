@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-:root{--ink:#10191e;--ink-2:#152128;--graphite:#364248;--copper:#e77947;--copper-light:#f49b70;--linen:#f3f0eb;--paper:#faf8f5;--white:#fff;--text:#182126;--muted:#697177;--line:rgba(16,25,30,.12);--line-light:rgba(255,255,255,.15);--font-display:"Manrope",Arial,sans-serif;--font-body:"DM Sans",Arial,sans-serif;--page-width:1320px;--gutter:clamp(22px,5.5vw,84px);--ease:cubic-bezier(.22,.65,.25,1)}
+:root{--ink:#10191e;--ink-2:#152128;--graphite:#364248;--copper:#e77947;--copper-light:#f49b70;--linen:#f3f0eb;--paper:#faf8f5;--white:#fff;--text:#182126;--muted:#697177;--line:rgba(16,25,30,.12);--line-light:rgba(255,255,255,.15);--font-display:var(--font-manrope),Arial,sans-serif;--font-body:var(--font-dm-sans),Arial,sans-serif;--page-width:1320px;--gutter:clamp(22px,5.5vw,84px);--ease:cubic-bezier(.22,.65,.25,1)}
 .about-principles{background:var(--paper)}.mission-vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,8vw,120px);margin-top:26px;border-top:1px solid var(--line)}.mission-vision-grid article{padding-top:24px}.mission-vision-grid h2{margin:0 0 12px;font:600 clamp(23px,3vw,38px)/1.12 var(--font-display);letter-spacing:-.04em}.mission-vision-grid p{max-width:560px;margin:0;color:var(--muted);font-size:15px}
 @media(max-width:700px){.mission-vision-grid{grid-template-columns:1fr;gap:18px}}
 
@@ -275,3 +274,4 @@ ol.article-list{list-style-type:decimal}
 .article-body .compare-table thead th{font-size:16px}
 @media(max-width:800px){.article-list{font-size:14px}}
 @media(min-width:1600px){.article-list{font-size:clamp(15px,.82vw,17px)}}
+.contact-detail-list .whatsapp-mark svg{width:18px;height:18px}

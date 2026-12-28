@@ -7,7 +7,7 @@ export function PageHero({ label, title, description, image = "/images/service-i
   return <section className="page-hero">
     <div className="page-hero-grid wrap">
       <div className="page-hero-copy"><span className="eyebrow eyebrow-copper">{label}</span><h1>{title}</h1><p>{description}</p><div className="hero-actions"><Link className="button button-copper" href={ctaHref}>{cta} <ArrowUpRight size={16} /></Link><Link className="button button-outline-light" href="/services/">Explore our services <ArrowDown size={15} /></Link></div><Breadcrumbs items={breadcrumbs} /></div>
-      <div className="page-hero-media" data-image-reveal><Image src={image} alt={imageAlt} width={1200} height={900} priority sizes="(max-width: 800px) 100vw, 48vw" /><span className="media-index">DUOTEK GROUP <i /> DUBAI · UAE</span></div>
+      <div className="page-hero-media" data-image-reveal><Image src={image} alt={imageAlt} width={1200} height={900} priority fetchPriority="high" sizes="(max-width: 800px) 100vw, 48vw" /><span className="media-index">DUOTEK GROUP <i /> DUBAI · UAE</span></div>
     </div>
   </section>;
 }
