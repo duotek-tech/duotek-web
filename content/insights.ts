@@ -1,4 +1,5 @@
 import { carePlanGroups, carePlanPriceSummary } from "./care-plans";
+import { ipPhoneOffer } from "./service-guides";
 import type { CompareTableData } from "@/components/ui/compare-table";
 
 export type InsightParagraph = string | { before: string; linkText: string; href: string; after: string } | { list: string[]; ordered?: boolean } | { table: CompareTableData };
@@ -16,6 +17,16 @@ type Insight = {
   /** The homepage grid has three columns, so keep the number of articles shown there a multiple of three. */
   hideOnHomepage?: boolean;
 };
+
+const aed = (amount: number) => `AED ${amount.toLocaleString("en-US")}`;
+/** du Business SIP 10, from du.ae on 28 December 2026: AED 580 a month and AED 1,000 activation, before VAT. */
+const duLineYear = 580 * 12 + 1000;
+const threeCxCare = carePlanGroups.E.plans[1];
+const threeCxCareYear = threeCxCare.price * 12;
+/** 3CX price list, read 28 December 2026: Basic edition, 8 calls at the same time, USD 300 a year. 1 USD = AED 3.6725. */
+const threeCxLicenseYear = Math.round((300 * 3.6725) / 100) * 100;
+/** Rounded, because the license is converted from dollars. */
+const threeCxFirstYear = Math.round((ipPhoneOffer.price + duLineYear + threeCxCareYear + threeCxLicenseYear) / 1000) * 1000;
 
 export const insights: Insight[] = [
   {
@@ -187,58 +198,76 @@ export const insights: Insight[] = [
     seoDescription: "See how a 3CX phone system works for office and remote teams, what affects the cost, and which UAE calling rules to check with your provider before you commit.",
     title: "Benefits of 3CX IP PBX for Businesses in Dubai",
     description: "A 3CX IP PBX gives a business a software-based way to manage extensions and route calls across compatible phones and apps; the carrier and network shape its connection to public telephony.",
-    readTime: "5 min read",
+    readTime: "6 min read",
     image: "/images/service-telephony.webp",
     imageAlt: "Business IP telephone equipment used in a planned office communications system",
     publishedAt: "2026-12-15",
     modifiedAt: "2026-12-28",
-    ctaTitle: "Planning a 3CX or IP telephony project?",
-    ctaDescription: "Discuss your users, call flows, network readiness and site requirements with the Duotek Group team.",
+    ctaTitle: "What would 3CX cost for your office?",
+    ctaDescription: "Send us the three numbers from the last section and your call plan to start a quotation.",
     ctaHref: "/contact/?service=3CX%20IP%20PBX%20Solutions",
     ctaLabel: "Discuss 3CX telephony",
     sections: [
-      { heading: "What is 3CX, in plain words?", paragraphs: [
-        "It's software that runs your office phones. The old way was a box on the wall with a wire to each desk. With 3CX, your phones are on the same network as your computers, and you manage them from a web page.",
-        "You'll hear 3 terms, so here they are. The PBX is the part that routes your calls. An extension is each person's short number, like 101. A SIP trunk is the line from your telecom provider that connects you to the outside world.",
+      { heading: "What you gain, and when it's worth it", paragraphs: [
+        "3CX is phone software for a whole company. It decides where each call goes: to a person, a team, a menu or voicemail. In daily work, that changes three things:",
+        { list: ["One number can ring on several phones, so a call doesn't wait for one person.", "Callers choose sales or support themselves from a menu.", "A new colleague gets an extension without a new phone line, and the number stays with the company when someone leaves."] },
+        "In our view it pays off when several people answer the same number or when calls have to reach different teams. It's more than you need if two or three people each answer their own mobile and your customers are happy with that.",
       ] },
-      { heading: "What you get from it", paragraphs: [
-        { list: ["Your main number rings the right team, not one tired person at reception.", "Your staff can answer on a desk phone, a computer or a mobile app.", "Callers hear a menu: press 1 for sales, press 2 for support.", "After 6 pm, calls go to voicemail or to whoever's on duty.", "When someone leaves, you keep the number and the customer."] },
-        "That last one matters. If your sales team gives out personal mobile numbers, those customers can leave when they do.",
+      { heading: "What 3CX doesn't include", paragraphs: [
+        "The software comes without a phone number and without an outside line. A working phone system has six parts, and they rarely come from one supplier:",
+        { table: { name: "The six parts of a 3CX phone system", columns: ["What it does", "Who supplies it"], rows: [
+          { label: "Software license", values: ["Menus, call routing, voicemail, computer and mobile apps", "3CX, usually through your installer"] },
+          { label: "A place to run", values: ["A small server in your office, or hosting", "Your installer or a hosting company"] },
+          { label: "Line and number", values: ["Connects you to the outside world", "Etisalat (called e& until October 2026) or du"] },
+          { label: "Desk phones", values: ["Optional. A headset at the computer also works", "Your installer"] },
+          { label: "Network", values: ["Cabling, a switch that can power the phones, steady internet", "Your IT company"] },
+          { label: "Support", values: ["Changes, backups and help when calls fail", "Your installer"] },
+        ] } },
+        "A price only means something when you know which of the six parts it covers.",
       ] },
-      { heading: "How a call reaches you", paragraphs: [
-        "Say you've got 12 people and 1 main number. A customer calls and presses 1. It rings 3 sales phones for 20 seconds. If nobody picks up, it rings your manager's app. Still nothing? They leave a voicemail and you get it by email. You decide each step, and you can change it later.",
+      { heading: "How a call moves through the office", paragraphs: [
+        "This is a call plan for an example office with 12 people and one main number:",
+        { ordered: true, list: ["A customer calls the main number and chooses sales or support.", "Sales rings on three phones at the same time for 20 seconds.", "If nobody answers, the sales manager's phone rings.", "If that fails too, the customer leaves a message and the team gets it by email.", "After working hours, callers hear the opening times and can leave a message."] },
+        "Each step can be changed later without new hardware. Write your own version before you ask for prices, because the number of phones, the 3CX edition and the setup work all follow from it.",
       ] },
-      { heading: "Office, home or both", paragraphs: [
-        "Your extension isn't tied to your desk. Take your laptop home, open the 3CX Web Client or the app, and you're still on 101. Check 2 things first: that each person has a good connection, and that nobody has opened your phone system's admin page to the whole internet. We'd never do that.",
+      { heading: "What it costs in the UAE", paragraphs: [
+        "There's no single price, but public prices are enough for a first budget. Here is year one for the same office, with six desk phones, up to four outside calls at the same time and a line from du:",
+        { table: { name: "Example budget for the first year", columns: ["First year", "Where the figure comes from"], rows: [
+          { label: "Desk phones and setup", values: [aed(ipPhoneOffer.price), `Our published price for ${ipPhoneOffer.phones} IP phones, phones included. It covers the 3CX configuration, call routing and testing. With more users, the price can change`] },
+          { label: "Line with 10 channels", values: [aed(duLineYear), "du Business SIP 10: AED 580 a month and AED 1,000 activation"] },
+          { label: "Support", values: [aed(threeCxCareYear), `Our Standard 3CX Care plan, from AED ${threeCxCare.price} a month. It covers changes to extensions, menus and opening hours, and backup checks. Changes to ring groups need the Premium plan`] },
+          { label: "3CX license", values: [`About ${aed(threeCxLicenseYear)}`, "3CX's price list: USD 300 a year for the Basic edition with 8 calls at the same time. The Pro edition costs USD 395"] },
+          { label: "Small server or hosting", values: ["Ask for a price", "3CX hosts the Pro edition itself for USD 295 a year, but not the Basic edition"] },
+          { label: "Network work", values: ["Only if needed", "Cabling, or a switch that can power the phones"] },
+        ] } },
+        `Together that's about ${aed(threeCxFirstYear)} before VAT, plus the server and any network work. We checked the prices from du and 3CX on 28 December 2026. du's line comes with a 12-month contract, and Etisalat has its own prices.`,
+        "The line is the biggest item here, so compare lines first. Ten channels allow ten outside calls at once, and this office needs four. That's the smallest SIP plan on du's website, so ask Etisalat for a smaller one. If 3CX runs in your office, your present lines may be able to stay and connect through a gateway.",
+        "The 3CX license is also priced by calls at the same time, and calls between colleagues count too. Each size has a maximum number of extensions as well. With ten people or fewer, look at 3CX's free version first. It's limited to 10 users and 4 calls at the same time. If 3CX hosts it for you, read the next section first. Not every edition has every feature, such as CRM links, so have your installer check each step of your call plan against the edition before you order.",
       ] },
-      { heading: "Is your network ready?", paragraphs: [
-        "Voice doesn't need much speed. A normal call uses about 0.1 Mbps each way, so 10 calls at once need around 1 Mbps. What it does need is a steady connection. If your Wi-Fi drops or your switch is 12 years old, you'll hear it.",
-        { list: ["Can your switches power the phones over the cable (PoE)?", "Is there a cable at each desk?", "What happens to your phones in a power cut?", "Who looks after the firewall?"] },
-        { before: "3CX publishes its own firewall rules, and they change with the setup. If you aren't sure, start with a check of your ", linkText: "office network", href: "/it-services/networking/", after: "." },
+      { heading: "Rules for calls over the internet", paragraphs: [
+        "In the UAE, calls over the internet are a regulated service. Settle these points in writing before you order:",
+        { list: ["The outside line has to come from a licensed provider such as Etisalat or du.", "That line is for normal phone calls. du states that internet calls over its SIP trunk are not permitted.", "Staff who answer from home, and calls between branches, need more care. The regulator, TDRA, says that a company using internet calling for its own internal calls needs a connection from a licensed provider that includes this feature. TDRA also lists the calling apps that are allowed, and 3CX was not on that list on 28 December 2026.", "The same question comes up when 3CX is hosted outside your office, because your calls then travel over the internet too."] },
+        "Ask Etisalat or du which of your connections this covers, and get the answer by email. No installer can give you this permission, and that includes us.",
       ] },
-      { heading: "What it costs", paragraphs: [
-        "You won't find 1 price that fits everybody. You're paying for up to 6 things: the 3CX license, hosting or a server, the phones, the line from your provider, the setup, and support.",
-        { before: "Here's what we can tell you. We install ", linkText: "6 IP phones for AED 2,500", href: "/elv-services/ip-telephony/", after: ", phones included. VAT applies where applicable. Licenses and lines are extra, so ask about those before you order." },
-        { before: `Already running 3CX? Our support plans start from AED ${carePlanGroups.E.plans[0].price} a month. You'll see all 3 on our `, linkText: "3CX page", href: "/elv-services/3cx/", after: "." },
+      { heading: "Test your network before you buy", paragraphs: [
+        "A phone call needs little speed. Cisco counts about 87 kbps in each direction for a standard call, so ten calls need roughly 1 Mbps up and 1 Mbps down. What ruins calls is a connection that isn't steady.",
+        "You can check that yourself. Start a Teams or Zoom call on a computer connected by cable, then ask a colleague to upload a large file. If the voice breaks up, other traffic is pushing calls aside on that connection. Fix that before phone calls share it, and ask Etisalat or du whether the new phone line would use the same connection or its own.",
+        "Then look at three things: a cable at every desk that gets a phone, a switch that can power phones over that cable (PoE), and battery power for the switch, the router and the phone system. Without the battery, a power cut also ends your calls.",
       ] },
-      { heading: "The UAE rules on internet calls", paragraphs: [
-        "In the UAE, the regulator is TDRA. Your outside line has to come from a licensed provider or an approved arrangement, so talk to e& or du about yours. Phones that call each other inside your own office network are a different matter.",
-        "Rules change, so check with your provider and read the TDRA pages below before you sign. We set up the phone system, and your provider supplies the line and the number.",
+      { heading: "What to send to suppliers", paragraphs: [
+        "Three numbers are enough for a useful first answer: how many people need an extension, the most outside calls you have at the same time, and how many people have to answer away from the office.",
+        { before: "Ready to compare companies? Our guide to ", linkText: "choosing a 3CX installer in Dubai", href: "/insights/choosing-a-3cx-implementation-partner-in-dubai/", after: " lists what to write down first and how to compare the quotes." },
       ] },
-    ],
-    faqs: [
-      { question: "Can we use 3CX in the office and at home?", answer: "Yes. You can use a desk phone at work and the app or web client at home, on the same extension. You'll need a good connection and a safe setup." },
-      { question: "Does 3CX come with a phone number?", answer: "No. It's only the software. Your number and your line come from a licensed provider, and you'll have a separate contract with them." },
-      { question: "Will it work on our current network?", answer: "Often, but don't assume it. We'd check your switches, cabling, firewall and internet first, and tell you what needs to change." },
-      { question: "What makes a 3CX system cost more?", answer: "More users, more calls at the same time, new phones, moving your numbers, and any network work you need first. Extra menus and queues take more setup time too." },
-      { question: "What should we check before we use internet calling in the UAE?", answer: "Ask your provider if your line is licensed for the way you'll use it, and check TDRA's current rules. It depends on your setup, so don't rely on what another company does." },
     ],
     references: [
-      { title: "3CX Web Client user manual", url: "https://www.3cx.com/user-manual/web-client/" },
-      { title: "3CX firewall and router configuration", url: "https://www.3cx.com/docs/manual/firewall-router-configuration/" },
-      { title: "3CX SIP trunk configuration", url: "https://www.3cx.com/docs/manual/sip-trunks/" },
-      { title: "TDRA internet guidelines and VoIP policy", url: "https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines" },
-      { title: "TDRA VoIP frequently asked questions", url: "https://tdra.gov.ae/en/FAQs?QuestionID=%7B31AB3BDE-26BC-4A19-9E5E-F55B592DBCD8%7D&TopicID=%7BF849358B-23C4-4F52-97F7-A9C909894543%7D" },
+      { title: "TDRA: questions about internet calling (VoIP)", url: "https://tdra.gov.ae/en/FAQs" },
+      { title: "TDRA: list of allowed internet calling apps", url: "https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines" },
+      { title: "du: Business SIP Trunk prices and questions", url: "https://www.du.ae/siptrunk" },
+      { title: "Cisco: bandwidth of a voice call", url: "https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html" },
+      { title: "3CX: price list", url: "https://www.3cx.com/ordering/pricing/" },
+      { title: "3CX: how the license is counted", url: "https://www.3cx.com/phone-system/licensing/" },
+      { title: "3CX: free version and other price questions", url: "https://www.3cx.com/ordering/pricing/faq/" },
+      { title: "3CX: connecting existing lines through a gateway", url: "https://www.3cx.com/docs/manual/configuring-voip-gateway/" },
     ],
     relatedLinks: [
       { title: "3CX IP PBX solutions", href: "/elv-services/3cx/" },
@@ -329,7 +358,7 @@ export const insights: Insight[] = [
     seoDescription: "See how Duotek built the Finovision website: seven pages, eight clearly explained services, short enquiry forms and answers to common questions.",
     title: "Building a clear website for a UAE accounting firm",
     description: "How Duotek designed and built a seven-page website for Finovision, an accounting, audit and tax support firm in Sharjah.",
-    readTime: "2 min read",
+    readTime: "4 min read",
     image: "/images/project-finovision-website.webp",
     imageAlt: "Home, services and contact pages of the Finovision website",
     publishedAt: "2026-12-25",
@@ -341,28 +370,38 @@ export const insights: Insight[] = [
     ctaSecondaryHref: "https://software.duotek.ae/",
     ctaSecondaryLabel: "Visit software.duotek.ae",
     sections: [
-      { heading: "The client", paragraphs: [
-        "Finovision Business Solutions LLC is an accounting, audit and tax support firm in Sharjah Media City. They work with businesses across the UAE, Oman and India.",
-        { before: "We designed and built their website. You can try it yourself at ", linkText: "finovision.net", href: "https://www.finovision.net/", after: "." },
+      { heading: "The task: eight services, one visitor", paragraphs: [
+        "Finovision Business Solutions LLC is an accounting, audit and tax support firm in Sharjah Media City. It offers eight services, from bookkeeping and audit to ERP, e-invoicing, point-of-sale systems and IT support.",
+        { before: "Someone who needs one of these shouldn't have to read about the other seven. You can see the result at ", linkText: "finovision.net", href: "https://www.finovision.net/", after: "." },
       ] },
-      { heading: "We made 3 designs first", paragraphs: [
-        "Before we built anything, we made 3 different homepages. 1 was chosen, and we built the rest of the website to match it.",
-        "You'll find 7 pages: home, about, services, VAT and corporate tax, contact, and 2 legal pages. We wrote it in HTML, CSS and JavaScript. There's no page builder behind it.",
+      { heading: "Three designs you could open in a browser", paragraphs: [
+        "On 24 October 2026 we had three finished homepages to click through. Four days later one of them was chosen, the other two were deleted, and the single page grew into a website of seven pages.",
+        "A page you can open and click tells you more than a description can, so we'd start the next project the same way.",
       ] },
-      { heading: "8 services, and you can find yours", paragraphs: [
-        "They do more than accounting. If you need bookkeeping, an audit, ERP, e-invoicing, a point-of-sale system or IT support, you'll see it on 1 page. Each of the 8 services has a short explanation and its own contact button.",
-        "VAT and corporate tax got a separate page. It's a big subject, so we split it into 9 short topics. You don't have to read all of them to find yours.",
+      { heading: "Where the text came from", paragraphs: [
+        "The pages weren't written from nothing. We worked from four documents: a company profile in Word, another one from 2020, a PDF about the firm's VAT services and the text of its previous website. They were enough to fill the five main pages on 28 October, the day the design was chosen. The privacy policy and the terms followed the same day.",
+        "Old documents bring old facts with them. The profile and the old website text both gave Sunday to Thursday as working days, and so did our first version. It was corrected to Monday to Friday on 2 November. The larger changes ended that day too, nine days after the three designs.",
       ] },
-      { heading: "A homepage you can play with", paragraphs: [
-        "Next to the main message there's a panel. Pick your company type, move the revenue slider, choose a profit margin, and it changes as you click.",
-        "It's an illustration. It isn't a tax tool, and the page tells you that too.",
+      { heading: "What we took out again", paragraphs: [
+        "These four changes are from the project's own history:",
+        { table: { name: "What was removed from the Finovision website", columns: ["Before", "After"], rows: [
+          { label: "Homepage text", values: ["The same points came up in several sections", "Each section says one thing"] },
+          { label: "Contact form", values: ["A send button and a WhatsApp button next to each other", "One send button. WhatsApp is in the footer of every page"] },
+          { label: "Legal pages", values: ["A side menu and a print button", "One plain column of text"] },
+          { label: "Loading screen", values: ["A full green screen with the logo and a progress bar", "A small logo when the site first opens"] },
+        ] } },
       ] },
-      { heading: "Easy to contact", paragraphs: [
-        "You're never more than 1 click from WhatsApp, because the link's on all 7 pages. If you'd rather write, the contact form only needs your name and email.",
-        "What if your message doesn't go through? You won't lose it. You'll see a ready email and a WhatsApp link instead. The same page has the phone number, the office hours and answers to 4 common questions.",
+      { heading: "What stayed", paragraphs: [
+        { list: ["One services page with a short explanation and a contact button for each of the eight services", "A separate page for VAT and corporate tax, split into nine short topics", "A contact form that needs only a name and an email address. Phone and message are optional", "An interactive panel on the homepage with a simplified corporate tax example. Visitors choose a company type and move a revenue slider. The note below it says \"Illustrative estimate only\""] },
+        "The site is written in HTML, CSS and JavaScript without a page builder. It has no plugins to update, but changes to the text are made in the code. For a site that changes every week, we'd suggest an editor instead.",
       ] },
-      { heading: "Planning your own website?", paragraphs: [
-        "Start with the 5 questions your customers ask you most. Give each main service its own space, use the words they'd use, and put a way to reach you right next to it. If you get stuck, send us your 5 questions and we'll start from there.",
+      { heading: "What we only saw on a small screen", paragraphs: [
+        "After the launch we tested the site again at phone and tablet sizes and found two faults that don't show on a wide screen. On phones and tablets, the menu opened in a small box that showed only \"Home\". On phones up to about 390 pixels wide, part of the homepage text and its main button were cut off. Both were fixed on 25 December 2026.",
+        "We had already done a round of work for small screens on 28 October. The menu fault came in later, with a new design for the header.",
+      ] },
+      { heading: "What you can use for your own website", paragraphs: [
+        { list: ["Ask to open the designs in a browser before you choose.", "Collect what you already have: company profile, service leaflets, old website. Check the working days, phone number and email address in them first.", "Give each service its own explanation and its own button, so people can start with what they need.", "Remove every form field you can live without.", "Read your homepage aloud. Where you hear the same point twice, delete one of them.", "Open the site on the smallest phone in the office and tap the menu. Do it again after every design change."] },
+        "The website is still new, so we can't tell you yet how many enquiries it brings.",
       ] },
     ],
     relatedLinks: [
@@ -465,86 +504,77 @@ export const insights: Insight[] = [
     publishedAt: "2026-12-28",
     modifiedAt: "2026-12-28",
     ctaTitle: "Planning an office move or fit-out?",
-    ctaDescription: "Send us your floor plan, the number of staff and your moving date.",
+    ctaDescription: "Send us your floor plan, the number of people and your moving date.",
     ctaHref: "/contact/",
     ctaLabel: "Discuss your new office",
     sections: [
-      { heading: "Start with the floor plan", paragraphs: [
-        "The ceiling is your deadline. Most of your cables run above it, and once it's closed, one forgotten camera means opening it again. So mark the IT on the same drawing as your desks.",
-        "We'll use one example all the way through: an office for 20 people with 2 meeting rooms. Your numbers won't be the same, but you can count them the same way.",
+      { heading: "The first wall or ceiling to close sets your date", paragraphs: [
+        "Cables for computers, phones, Wi-Fi, cameras and doors run above the ceiling, inside walls and under floors. Once one of these is closed, a forgotten cable means opening it again. So the IT plan has to be ready before that day.",
+        "This checklist follows one example from beginning to end: 20 people on 300 m², with two meeting rooms. Put your own numbers next to ours.",
       ] },
-      { heading: "What to do, and when", paragraphs: [
-        { table: { name: "Office move IT tasks by stage", columns: ["What you do", "Why then"], rows: [
-          { label: "Floor plan", values: ["Mark your desks, printers, cameras, doors and rack", "Moving a point on paper costs you nothing"] },
-          { label: "Early", values: ["Order your internet line. Ask building management about permits", "They set the dates, you don't"] },
-          { label: "Before the ceiling closes", values: ["Run and test your cables", "You can still reach the routes"] },
-          { label: "Before furniture", values: ["Fit the rack, Wi-Fi, cameras and door readers", "There's room for ladders"] },
-          { label: "Before moving day", values: ["Test everything on the list below", "You find the problems, not your staff"] },
+      { heading: "What to do, in the right order", paragraphs: [
+        { table: { name: "Office move IT tasks in order", columns: ["What has to happen", "Who does it"], rows: [
+          { label: "Before you sign the lease", values: ["Ask Etisalat (called e& until October 2026) and du if the building is connected, and how long a new line takes. Ask the landlord which cables and outlets are already inside, and which permits the work needs", "You"] },
+          { label: "Lease signed", values: ["Order the internet line and get the installation date in writing", "You"] },
+          { label: "Floor plan", values: ["Mark every network point, the rack, the cameras and the doors. Choose doors and locks together, before the doors are ordered", "Fit-out and IT company"] },
+          { label: "Walls and ceiling open", values: ["Pull the cables, label both ends and photograph the routes. Include a cable from the point where each provider's line comes in, often a cabinet near the entrance, to the rack. Use a spare point for each. Before anything closes, count the cables and check each one for a break", "Cabling team"] },
+          { label: "Ceiling closed", values: ["Fit the outlets and the rack. Then test every cable from end to end", "Cabling team"] },
+          { label: "Before the furniture", values: ["Install access points, cameras and door readers", "Each installer"] },
+          { label: "At least 10 working days before the move", values: ["If you change your phone provider, ask the new one to transfer your landline number", "You"] },
+          { label: "Last week", values: ["Backup, labels and photos in the old office, as listed below", "You and the IT company"] },
+          { label: "Before the moving weekend", values: ["The new internet line works in the rack", "Telecom provider and IT company"] },
+          { label: "Moving weekend", values: ["Move, connect everything and go through the test list below", "Movers and IT company"] },
+          { label: "First week", values: ["Check the Wi-Fi with everyone in the office, and collect the documents. Change your address on Google, your website and LinkedIn", "IT company and you"] },
         ] } },
+        "The ten working days come from TDRA, the UAE's telecom regulator. It's the longest time TDRA gives for moving a company's landline number to another provider, so ask earlier if you can. Agree on a day that isn't before the move. If phone and internet are one bundle, moving the number also ends the internet in the old office.",
+        "If you stay with your provider, ask how long it takes to move the line to the new address.",
       ] },
-      { heading: "1. Internet line", paragraphs: [
-        "Call your provider, e& (formerly Etisalat) or du, as soon as you've got the new address. You can't rush this one later. Ask them:",
-        { list: ["Is our building ready for the speed we need?", "When can you install it?", "Where does the line come into our office?", "Can we keep our landline numbers?"] },
-        "Does your work stop when the internet does? Then you'll want a second connection, ideally from the other provider if your building allows it.",
-      ] },
-      { heading: "2. Network cabling", paragraphs: [
-        "Most people count the desks and stop there. Here's the full count for our 20-person example:",
-        { table: { name: "Network points for a 20-person office", columns: ["Points", "How we counted"], rows: [
-          { label: "Desks", values: ["20", "1 for each person"] },
-          { label: "Printers", values: ["3", "1 each"] },
-          { label: "Meeting rooms", values: ["4", "2 rooms, 2 points each"] },
-          { label: "Wi-Fi", values: ["4", "4 access points"] },
-          { label: "Cameras", values: ["4", "4 cameras"] },
-          { label: "Doors", values: ["2", "Main entrance and server room"] },
-          { label: "Spare", values: ["8", "For the people you'll hire next"] },
-          { label: "Total", values: ["45", "Fits 2 patch panels with 24 ports each"] },
+      { heading: "Count the network points", paragraphs: [
+        "Desks are only part of the count. Our example needs at least 44 points. With two outlets at every desk and two cables to every access point, it's 67.",
+        { table: { name: "Network points for a 20-person office", columns: ["At least", "Recommended"], rows: [
+          { label: "Desks for 20 people", values: ["20", "40"] },
+          { label: "Printers", values: ["3", "3"] },
+          { label: "Two meeting rooms", values: ["4", "4"] },
+          { label: "Three Wi-Fi access points", values: ["3", "6"] },
+          { label: "Cameras", values: ["4", "4"] },
+          { label: "Doors with a reader", values: ["2", "2"] },
+          { label: "Spare", values: ["8", "8"] },
+          { label: "Total", values: ["44", "67"] },
+          { label: "Patch panels with 24 ports", values: ["2", "3"] },
         ] } },
-        "So 20 desks became 45 points. If you'd ordered 20, you'd be calling the cabling team back in your first week.",
-        "Watch the distance too. Cat6 and Cat6A both stop at 100 m, so if your floor is long, you may need a second rack or a fiber link.",
-        { before: "Whoever does the work, ask them to test and label every point. In our ", linkText: "structured cabling jobs", href: "/elv-services/structured-cabling/", after: ", we test each link with a Fluke tester and you get the results." },
+        "The second column follows two sources. TDRA's building manual asks for double outlets, each socket with its own cable. It's written for the network of the building, but it's a good measure for an office too. The TIA cabling standard has asked for two cables to every access point since 2023.",
+        "With one outlet per desk, the computer is plugged into the phone and both share one cable. If that phone fails, the computer is offline too. A second outlet avoids this, and it costs least while the walls are open.",
+        "Put at least two of the spare points above the ceiling, for an access point or a camera you may need later. If the office was used before, have the old cables tested first. You may only have to add what's missing.",
+        { before: "The full test needs both ends connected, so the results come when the rack is in place. In our ", linkText: "structured cabling projects", href: "/elv-services/structured-cabling/", after: ", every link is tested with a Fluke tester and you get the results." },
       ] },
-      { heading: "3. Network rack", paragraphs: [
-        "Don't put it in the store room. It'll end up behind the boxes, it'll get hot, and you won't reach it when something fails. Give it power, cooling and enough space to open both doors.",
-        { before: "We've written a separate guide to ", linkText: "planning your network rack", href: "/insights/planning-a-maintainable-network-rack/", after: "." },
+      { heading: "Rack, internet and Wi-Fi", paragraphs: [
+        { before: "The rack needs power, cooling and free space in front and behind, so a store room is the wrong place. Our guide to ", linkText: "planning a network rack", href: "/insights/planning-a-maintainable-network-rack/", after: " covers layout, access and power." },
+        "If your work stops without internet, ask for a second line from the other operator. Not every building has both, which is one more reason to ask before you sign.",
+        "For open offices, Cisco Meraki suggests one Wi-Fi access point for every 110 to 185 m². Our 300 m² would need two or three. We planned three, because the walls of the two meeting rooms weaken the signal. When people have moved in, walk through the office with a phone and check the signal again.",
       ] },
-      { heading: "4. Wi-Fi", paragraphs: [
-        "One router at reception won't cover 20 people behind concrete walls and glass meeting rooms. That's why our example has 4 access points. Mark yours on the plan, then walk around with your phone when the furniture's in and check the signal.",
-        { before: "Give your visitors their own Wi-Fi, so they can't reach your files or printers. We set that up as part of your ", linkText: "office network", href: "/it-services/networking/", after: "." },
+      { heading: "Phones, cameras and doors", paragraphs: [
+        { before: "Reception and sales need a desk phone more than people who mostly write emails. With us, ", linkText: "six IP phones", href: "/elv-services/ip-telephony/", after: ` cost ${aed(ipPhoneOffer.price)} installed, phones included. Ask us about cabling, phone lines and licenses before you order. VAT applies where applicable.` },
+        { before: "Write down what each camera has to show, for example faces at the entrance or the door of the server room. That decides the ", linkText: "type of camera", href: "/elv-services/cctv/", after: ". Ask building management and the camera installer which approvals you need and how long recordings have to be kept." },
+        { before: "Not every door needs a reader. Our example has two, at the main entrance and the server room. A frameless glass door often needs a different lock from a wooden one, for example a magnetic lock with brackets made for glass. So choose the ", linkText: "access control system", href: "/elv-services/access-control/", after: " before the doors are ordered. Agree with building management how each door opens in a fire alarm or a power cut." },
       ] },
-      { heading: "5. Phones", paragraphs: [
-        "Who really needs a desk phone? Reception does. Sales probably does. You may be fine with an app on your mobile. In our 20-person office, 6 desk phones could be enough.",
-        { before: "We install ", linkText: "6 IP phones for AED 2,500", href: "/elv-services/ip-telephony/", after: ", and that includes the phones. VAT applies where applicable." },
+      { heading: "Before you unplug the old office", paragraphs: [
+        { ordered: true, list: ["Make a full backup, and restore one file from it to see that it works.", "Photograph the rack and the cables behind it.", "Put the user's name on every computer, screen and docking station.", "Write down the settings for internet, printers and shared folders.", "Delete company data from everything you leave behind."] },
+        "A server needs its own plan: who moves it, how long it's off, and who checks it afterward. Friday evening is a good time to start if your office is closed at the weekend. Book the people for that weekend in advance.",
       ] },
-      { heading: "6. Cameras", paragraphs: [
-        "Stand at your entrance and ask yourself what you'd want to see on a recording. It's usually 4 things: the faces at the door, the reception desk, the store room and the server room. Then decide who's allowed to watch, and how many days you'll keep the recordings.",
-        { before: "Before you order your ", linkText: "CCTV system", href: "/elv-services/cctv/", after: ", ask building management which approvals you need." },
+      { heading: "Test before the first working day", paragraphs: [
+        { list: ["Internet by cable and by Wi-Fi, in every room", "Printing and scanning", "Email and shared files", "A call from outside and a call to a mobile", "Every camera, live and recorded", "Every door, with a real staff card", "A video call from each meeting room"] },
       ] },
-      { heading: "7. Door access", paragraphs: [
-        "You don't need a reader on every door. We've counted 2 in our example, the main entrance and the server room. If you keep salaries or contracts on paper, add the finance room.",
-        "Talk to your door supplier before they order the doors. A glass door doesn't take the same lock as a wooden one, and we'll need to get a cable to it. Ask them how each door opens in a fire or a power cut.",
-        { before: "Your staff can use a card, a PIN, a fingerprint or their face. You'll find the options on our ", linkText: "access control page", href: "/elv-services/access-control/", after: "." },
-      ] },
-      { heading: "8. Computers and server", paragraphs: [
-        "Before you unplug anything:",
-        { ordered: true, list: ["Back up everything, then restore 1 file to check that it works.", "Take photos of your rack and cables.", "Put a name on each computer.", "Write down your internet, printer and shared folder settings.", "Wipe the company data from anything you're leaving behind."] },
-        { before: "Your server needs its own plan. Who's moving it? When does it go off? How will you know it's fine afterward? We can help you with the ", linkText: "server setup", href: "/it-services/server-installation/", after: "." },
-      ] },
-      { heading: "Test this before your staff arrive", paragraphs: [
-        { list: ["Internet, on a cable and on Wi-Fi, in every room", "Printing and scanning from 2 or 3 computers", "Your email and shared files", "A call in and a call out", "Each camera, live and recorded", "Each door, with a real staff card", "A Teams or Zoom call from your meeting room"] },
-      ] },
-      { heading: "Get these before you sign off the work", paragraphs: [
-        { list: ["Test results for all your network points", "Labels on your outlets and your rack", "A drawing that shows where each point goes", "The logins for your equipment", "Your warranty details in writing", "A name and number for when something stops working"] },
-        "You can use 5 different suppliers if you like. Just give 1 person the full plan, or your cabling team will finish on Tuesday and hear about the cameras on Wednesday.",
-        { before: "If you'd rather make one call, we do the cabling, network, phones, CCTV, door access and IT support for offices in Dubai and across the UAE. After you've moved, our ", linkText: "IT AMC", href: "/it-services/it-amc/", after: " gives your team one number to call." },
+      { heading: "Documents to collect", paragraphs: [
+        { list: ["Test results for every cable", "A floor plan with the number of each point", "Logins for the equipment, given to a person you name", "Warranty papers for the devices", "One support contact, with working hours"] },
+        { before: "Give one person the whole list, whether that's your office manager, the fit-out company or us. We do the cabling, the network and the phones for offices in Dubai and across the UAE, and an ", linkText: "IT support plan", href: "/it-services/it-amc/", after: " covers the time after the move." },
       ] },
     ],
-    faqs: [
-      { question: "When should we start planning the IT for a new office?", answer: "When you're drawing the floor plan. Your internet line and your cabling usually decide the schedule, so start with those 2." },
-      { question: "Can we use the cabling that's already in the office?", answer: "Sometimes. Ask us or your own IT team to test it first, then count the points. If you need 45 and you've got 20, you'll still have work to do." },
-      { question: "Can we move without stopping work?", answer: "Often, yes. Test the new office first. Move your computers on Friday evening, check them on Saturday, and you've still got Sunday to fix what doesn't work before Monday." },
-      { question: "Do we need new Wi-Fi equipment?", answer: "Maybe not. Try what you've got first, but check the signal in every room. Your new walls won't be the same as your old ones." },
+    references: [
+      { title: "TDRA: moving a fixed line number between providers", url: "https://tdra.gov.ae/en/consumer-tool-hub/topics/porting-numbers" },
+      { title: "TDRA: building manual for telecom networks, pages 45 and 59", url: "https://tdra.gov.ae/-/media/TDRA-Media/Resources/Resources-2024/Building-Manual-English-V11.ashx" },
+      { title: "TIA: two cables for every access point (March 2023)", url: "https://tiaonline.org/standardannouncement/tia-issues-new-commercial-building-telecommunications-infrastructure-standard-addendum-1-balanced-single-twisted-pair-cabling-cabling-requirements-for-wireless-access-points-standard/" },
+      { title: "Cisco Meraki: planning access points", url: "https://documentation.meraki.com/Architectures_and_Best_Practices/Meraki_Wireless_for_Enterprise_Best_Practices-_RF_Design" },
     ],
-    references: [],
     relatedLinks: [
       { title: "Structured cabling in Dubai", href: "/elv-services/structured-cabling/" },
       { title: "Access control systems", href: "/elv-services/access-control/" },

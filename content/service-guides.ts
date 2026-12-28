@@ -9,6 +9,9 @@ export type GuideBlock =
   | (Heading & { kind: "price"; name: string; amount: number; unit: string; listLabel: string; items: string[]; note: string })
   | (Heading & { kind: "list"; checks?: string[]; aside: { label: string; title?: string; items: GuideItem[] } });
 
+/** The published IP phone offer. The articles use it too, so change the price only here. */
+export const ipPhoneOffer = { phones: 6, price: 2500 };
+
 /** Extra sections for a service page: how the work runs, how the options compare, where it is used. Keyed by service code; "software" is the /software/ page. */
 export const serviceGuides: Record<string, GuideBlock[]> = {
   A: [
@@ -83,7 +86,7 @@ export const serviceGuides: Record<string, GuideBlock[]> = {
     {
       kind: "price", label: "IP telephony / Price", title: "IP phone installation", accent: "price.",
       copy: "Business calling for UAE offices, priced for 6 IP phones.",
-      name: "IP phone installation", amount: 2500, unit: "6 IP phones", listLabel: "The 6 phones are included. We also handle:",
+      name: "IP phone installation", amount: ipPhoneOffer.price, unit: `${ipPhoneOffer.phones} IP phones`, listLabel: "The 6 phones are included. We also handle:",
       items: ["IP phone setup and extensions", "SIP and 3CX configuration", "Call routing and testing"],
       note: "VAT applies where applicable. Need more or fewer phones? Tell us how many and we will send you a quotation. Ask us about cabling, phone lines and licenses before you order.",
     },

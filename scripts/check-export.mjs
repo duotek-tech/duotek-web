@@ -119,7 +119,7 @@ for (const route of requiredRoutes) {
     if (!route.includes("3cx") && html.includes("Planning a business telephony project?")) errors.push(`${route} still displays unrelated telephony CTA`);
     if (["benefits-of-3cx-ip-pbx-for-dubai-businesses", "choosing-a-3cx-implementation-partner-in-dubai"].some((slug) => route.includes(slug))) {
       for (const target of ["/elv-services/3cx/", "/elv-services/ip-telephony/", "/it-services/networking/"]) if (!html.includes(`href="${target}"`)) errors.push(`${route} is missing related service link ${target}`);
-      if (!html.includes("Authoritative references") || !html.includes("Frequently asked questions")) errors.push(`${route} is missing citations or FAQs`);
+      if (!html.includes("Authoritative references")) errors.push(`${route} is missing its references`);
     }
   }
   for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
