@@ -202,7 +202,7 @@ export const insights: Insight[] = [
     image: "/images/service-telephony.webp",
     imageAlt: "Business IP telephone equipment used in a planned office communications system",
     publishedAt: "2026-12-15",
-    modifiedAt: "2026-12-28",
+    modifiedAt: "2026-12-29",
     ctaTitle: "What would 3CX cost for your office?",
     ctaDescription: "Send us the three numbers from the last section and your call plan to start a quotation.",
     ctaHref: "/contact/?service=3CX%20IP%20PBX%20Solutions",
@@ -256,7 +256,7 @@ export const insights: Insight[] = [
       ] },
       { heading: "What to send to suppliers", paragraphs: [
         "Three numbers are enough for a useful first answer: how many people need an extension, the most outside calls you have at the same time, and how many people have to answer away from the office.",
-        { before: "Ready to compare companies? Our guide to ", linkText: "choosing a 3CX installer in Dubai", href: "/insights/choosing-a-3cx-implementation-partner-in-dubai/", after: " lists what to write down first and how to compare the quotes." },
+        { before: "Ready to compare companies? Our guide to ", linkText: "choosing a 3CX installer in Dubai", href: "/insights/choosing-a-3cx-implementation-partner-in-dubai/", after: " has a one-page brief you can copy, and the answers you should expect." },
       ] },
     ],
     references: [
@@ -287,61 +287,66 @@ export const insights: Insight[] = [
     image: "/images/telephony-options/telephony-03.webp",
     imageAlt: "Office IP telephony hardware prepared for business system configuration",
     publishedAt: "2026-12-15",
-    modifiedAt: "2026-12-28",
-    ctaTitle: "Evaluating a 3CX implementation partner in Dubai?",
-    ctaDescription: "Review call flows, LAN readiness, carrier dependencies and support responsibilities with Duotek Group.",
+    modifiedAt: "2026-12-29",
+    ctaTitle: "Send us your brief",
+    ctaDescription: "Send us the same one-page brief you send to the others, and compare the answers.",
     ctaHref: "/contact/?service=3CX%20IP%20PBX%20Solutions",
     ctaLabel: "Discuss 3CX planning",
     sections: [
-      { heading: "Write down how you want calls to work", paragraphs: [
-        "Do this before you call anyone. It'll take you about 20 minutes, and you'll get better quotes because all 3 providers will be pricing the same thing.",
-        { list: ["How many people need an extension: 5, 15 or 50?", "What's your main number, and whose name is it in?", "Who answers first, who's second, and how many seconds should it ring before it moves on?", "What happens after 6 pm, on Saturday and on Sunday?", "Who works from home?", "Do you need calls recorded?"] },
-        "Then send the same list to 3 providers. If one of them sends you a price without asking a single question, you've learned something.",
-      ] },
-      { heading: "Ask what they'll check on your network", paragraphs: [
-        "When calls sound bad, look at the network first: the switch, the Wi-Fi or the firewall. So ask them 1 question before you ask for a price: will you look at our network? A good answer covers 5 things, which are your switches, your cabling, your firewall, your internet and what happens in a power cut.",
-        "3CX has an official firewall guide, and there's a link below. You don't have to read it, but your provider should know it.",
-      ] },
-      { heading: "Get the call plan on paper", paragraphs: [
-        "You should see a simple drawing before anyone installs anything. It might say: main number, then a menu, then 3 sales phones for 20 seconds, then voicemail. If you can't follow it, it isn't finished.",
-        "Ask who deals with e& or du as well. Your outside line has to come from a licensed UAE provider or an approved arrangement. Keeping your old 04 number? Find out who does the paperwork and how many days it takes, because you can't switch over until that's done.",
-      ] },
-      { heading: "Don't switch without a test", paragraphs: [
-        "Being able to log in doesn't mean it works. Before you move your main number, sit down with them and try these 8 things:",
-        { ordered: true, list: ["A call in from a mobile.", "A call out to a landline.", "Each option in the menu.", "A call that nobody answers.", "A call after hours.", "A transfer between 2 people.", "The mobile app, off your Wi-Fi.", "What you hear when the internet's unplugged."] },
-        "Pick a quiet time, like Friday after 6 pm, and ask for the way back. If it isn't working at 9 am on Monday, how do you get your old system running again, and who comes to do it?",
-      ] },
-      { heading: "What you should have at the end", paragraphs: [
-        { list: ["A list of your extensions and who has them", "The final call plan", "A backup, and the name of who makes the next one", "The admin login, sent to you safely and not in a group chat", "A number to call when it stops working"] },
-        "Your staff need about 15 minutes too, just to learn how to answer, transfer a call and check their voicemail. Skip that, and you'll be the help desk.",
-      ] },
-      { heading: "Compare the quotes line by line", paragraphs: [
-        "A cheap quote often leaves things out. Check that all of them include the same things:",
-        { table: { name: "What to compare in 3CX quotes", columns: ["Ask", "Why it matters"], rows: [
-          { label: "License", values: ["Which 3CX edition, for how many users, and who renews it?", "You'll pay for it again"] },
-          { label: "Phones", values: ["How many, and which model?", "They're often a big part of the price"] },
-          { label: "Network work", values: ["Is it included?", "New switches or cables can surprise you"] },
-          { label: "Number transfer", values: ["Who does it?", "Your main number depends on it"] },
-          { label: "Support", values: ["What do we get each month?", "You'll want changes in week 2"] },
+      { heading: "Send everyone the same brief", paragraphs: [
+        "Quotes for a phone system are hard to compare, because every provider fills the gaps with their own assumptions. A one-page brief removes the gaps. This one is for an example office with 12 people. Replace the right side with your own answers.",
+        { table: { name: "One-page brief for a 3CX quote", columns: ["Example"], rows: [
+          { label: "People with an extension", values: ["12"] },
+          { label: "Desk phones", values: ["6. The others use a headset at the computer"] },
+          { label: "Most outside calls at once", values: ["4"] },
+          { label: "Most calls between colleagues at once", values: ["2"] },
+          { label: "Main number", values: ["04 number at Etisalat, in the company's name, not part of an internet bundle"] },
+          { label: "Who answers", values: ["Three sales phones for 20 seconds, then the sales manager"] },
+          { label: "After hours", values: ["Opening times, then voicemail to the sales email"] },
+          { label: "Queues and recording", values: ["One queue for support, no recording"] },
+          { label: "Answering outside the office", values: ["Two sales staff"] },
+          { label: "Network", values: ["Cable at every desk, one 24-port switch with PoE"] },
         ] } },
+        "Take the time to get the two call numbers right. The phone line needs room for all outside calls, also those with suppliers. The 3CX license is sold by calls at the same time and counts both kinds. Each license size also has a maximum number of extensions.",
       ] },
-      { heading: "Where we fit in", paragraphs: [
-        { before: "We set up 3CX and IP phones in Dubai and across the UAE, and we do the cabling and network under them. We don't claim a 3CX partner certification, so ask us the same questions you'd ask anyone. Our ", linkText: "3CX page", href: "/elv-services/3cx/", after: ` has 3 support plans, starting from AED ${carePlanGroups.E.plans[0].price} a month.` },
+      { heading: "What good answers sound like", paragraphs: [
+        { table: { name: "Questions for a 3CX provider", columns: ["A good answer", "Be careful if"], rows: [
+          { label: "Will you check our network before you quote?", values: ["They ask about your switch, cabling, firewall and internet", "You get a price per phone and no questions"] },
+          { label: "Which edition do we need?", values: ["They name the feature from your brief that decides it", "They suggest the highest edition without a reason"] },
+          { label: "In whose name are the license and the line?", values: ["In yours, and you get the logins", "They keep both"] },
+          { label: "Which internet calls are allowed in the UAE?", values: ["They ask you to get a written answer from Etisalat or du", "They promise free calls to other countries"] },
+          { label: "What if the new system fails on the first morning?", values: ["They have a plan for that same morning, for example calls sent to a mobile, and know who switches it on", "They say it won't happen"] },
+        ] } },
+        { before: "The fourth question is specific to the UAE. Our article on ", linkText: "3CX costs and UAE calling rules", href: "/insights/benefits-of-3cx-ip-pbx-for-dubai-businesses/", after: " explains what to ask your telecom provider." },
       ] },
-    ],
-    faqs: [
-      { question: "What should a 3CX quote include?", answer: "The license, the phones, the setup, any network work, your number transfer, testing, staff training and support. If you don't see one of them, ask before you sign." },
-      { question: "Should they check our network first?", answer: "Yes. If your switches, Wi-Fi or firewall aren't ready, your calls won't be clear, and you'll blame the wrong thing." },
-      { question: "Who gives us our phone number in the UAE?", answer: "A licensed provider such as e& or du. Your 3CX installer connects to that line, but they can't create the number for you." },
-      { question: "Is Duotek a certified 3CX partner?", answer: "We don't claim a 3CX partner certification. We do install 3CX, IP phones and the networks they run on." },
-      { question: "What happens after we go live?", answer: "You should have your documents, a trained team and a number to call. Expect 2 or 3 small changes in the first month. That's normal." },
+      { heading: "Can you keep your number?", paragraphs: [
+        "If you move a landline number between Etisalat (called e& until October 2026) and du, the rules come from TDRA, the UAE's telecom regulator:",
+        { list: ["The new provider has to be able to serve your address. Ask this first.", "The new provider handles the transfer, and the transfer itself is free. Your old contract and open bills still have to be settled, or the number can be cut off.", "For a company it can take up to 10 working days, and it only happens during working hours.", "The request can be refused if your details differ from what the old provider has on file. Check this first if your company has changed its name or address.", "If phone and internet are one bundle, moving the number cancels the internet part.", "You can take the number back to the old provider within 7 working days."] },
+        "Changing the type of line at the same provider is a separate question. du, for example, says that only its ISDN 30 numbers can move to its SIP trunk. Ask about your exact number before you sign for a new system.",
+      ] },
+      { heading: "Eight tests before you switch", paragraphs: [
+        "A new business line comes with its own numbers (du's smallest SIP plan includes 100), so you can test the system while customers still use the old one. Try these with your installer in the room:",
+        { ordered: true, list: ["A mobile calls in. The menu plays and the right team rings.", "A desk phone calls a landline and a mobile. Both sides hear each other clearly.", "Nobody answers. The call moves on after the time you chose.", "Someone calls after hours. They hear the opening times and can leave a message.", "A caller is passed to a colleague without being cut off.", "Your busiest moment is copied: everyone calls at once, plus one more. You hear what that last caller hears.", "The internet cable is unplugged. You know what still works.", "The power is switched off. The phones stay on for as long as the battery should last."] },
+        "Write down each result. The sheet shows what was agreed and tested, which helps when something changes later.",
+      ] },
+      { heading: "Plan the day of the switch", paragraphs: [
+        "How you can go back depends on your line. If the line stays and only the phone system changes, keep the old system next to the new one until everything works. If the number moves to another provider or another type of line, plugging the old system in again doesn't help: the old line no longer gets your calls.",
+        "In that case, ask the new provider beforehand if it can forward the main number to a mobile. Forwarding that's set inside 3CX stops when 3CX stops. A transfer to another provider only happens during working hours. Ask the new provider for the day, and book your installer for it. Tell your staff the day before, and repeat the first six tests on the main number as soon as it has moved.",
+      ] },
+      { heading: "What you should own afterward", paragraphs: [
+        { list: ["The license and the phone line, in your company's name", "The admin login, and a list of everyone else who has one", "The call plan and extension list as they are now, not as they were quoted", "A recent backup, and the name of the person who makes the next one", "The sheet with your test results", "One support contact, with hours and price"] },
+        "With these six things, another company can continue the work if you ever want to change.",
+      ] },
+      { heading: "How we can help", paragraphs: [
+        "We install 3CX and IP phones in Dubai and across the UAE, together with the cabling and network they need, and our engineers show your team how to use the phones. We don't claim a 3CX partner certification, so ask us the same questions you'd ask anyone.",
+        { before: "For a system that's already running, you can compare our three ", linkText: "3CX support plans", href: "/elv-services/3cx/", after: `, from AED ${carePlanGroups.E.plans[0].price} a month. VAT applies where applicable.` },
+      ] },
     ],
     references: [
-      { title: "3CX firewall and router configuration", url: "https://www.3cx.com/docs/manual/firewall-router-configuration/" },
-      { title: "3CX SIP trunk configuration", url: "https://www.3cx.com/docs/manual/sip-trunks/" },
-      { title: "3CX call queues and ring groups", url: "https://www.3cx.com/docs/manual/call-center-queues/" },
-      { title: "TDRA internet guidelines and VoIP policy", url: "https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines" },
-      { title: "TDRA VoIP frequently asked questions", url: "https://tdra.gov.ae/en/FAQs?QuestionID=%7B31AB3BDE-26BC-4A19-9E5E-F55B592DBCD8%7D&TopicID=%7BF849358B-23C4-4F52-97F7-A9C909894543%7D" },
+      { title: "TDRA: moving a fixed line number between providers", url: "https://tdra.gov.ae/en/consumer-tool-hub/topics/porting-numbers" },
+      { title: "du: Business SIP Trunk, questions about existing numbers", url: "https://www.du.ae/siptrunk" },
+      { title: "3CX: licensing", url: "https://www.3cx.com/phone-system/licensing/" },
+      { title: "3CX: firewall and router configuration", url: "https://www.3cx.com/docs/manual/firewall-router-configuration/" },
     ],
     relatedLinks: [
       { title: "3CX IP PBX solutions", href: "/elv-services/3cx/" },
