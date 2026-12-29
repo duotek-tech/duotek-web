@@ -140,3 +140,23 @@ jobs:
           git add --force .htaccess
           git commit -m "Deploy static site from $GITHUB_SHA"
           git push origin HEAD:production
+
+  notify-search-engines:
+    # Bing and the other IndexNow engines hear which pages have new text. A problem here never stops publishing.
+    needs: build-and-publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the source branch
+        uses: actions/checkout@v7
+
+      - name: Report pages with new text to IndexNow
+        run: |
+          set -euo pipefail
+          git fetch --depth=2 origin production
+          git worktree add --detach "$RUNNER_TEMP/current" FETCH_HEAD
+          git worktree add --detach "$RUNNER_TEMP/previous" FETCH_HEAD~1
+          node scripts/notify-indexnow.mjs "$RUNNER_TEMP/previous" "$RUNNER_TEMP/current"

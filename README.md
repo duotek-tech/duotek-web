@@ -30,6 +30,7 @@ The static website is written to `out/`. Upload the contents of that directory t
 - `public/images/`: approved local site imagery and client marks.
 - `scripts/prepare-public.mjs`: stages deployable public assets and removes stale public files.
 - `scripts/check-export.mjs`: validates routes, metadata, local asset references and static-host files.
+- `scripts/notify-indexnow.mjs`: runs after each publish and tells Bing and the other IndexNow search engines which pages have new text. The key file is in `public/`.
 
 Enquiry forms use the existing Web3Forms public access keys. Analytics is initialized only after optional analytics consent. No private credentials are stored in this repository.
 

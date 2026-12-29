@@ -37,6 +37,7 @@ for (const file of [".htaccess", "robots.txt", "llms.txt"]) {
 }
 
 const deployable = new Set([".htaccess", "robots.txt", "llms.txt", "favicon.ico", "images", "icons", "fonts", "media"]);
+const indexNowKey = /^[0-9a-f]{32}\.txt$/;
 for (const entry of await readdir(publicDir)) {
-  if (!deployable.has(entry)) await rm(path.join(publicDir, entry), { recursive: true, force: true });
+  if (!deployable.has(entry) && !indexNowKey.test(entry)) await rm(path.join(publicDir, entry), { recursive: true, force: true });
 }

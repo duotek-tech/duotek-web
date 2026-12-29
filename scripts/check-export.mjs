@@ -26,6 +26,8 @@ const exportedRoutes = (await walk(root)).filter((file) => file.endsWith("/index
   const route = path.relative(root, path.dirname(file)).split(path.sep).join("/");
   return route ? `/${route}/` : "/";
 }).filter((route) => route !== "/404/" && route !== "/_not-found/");
+const indexNowKeys = (await readdir(root)).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+if (indexNowKeys.length !== 1 || (await readFile(path.join(root, indexNowKeys[0]), "utf8")).trim() !== indexNowKeys[0].slice(0, -4)) errors.push("The export needs exactly one IndexNow key file, with its own name as content");
 const routeTitles = new Set();
 const routeDescriptions = new Set();
 const serviceRoutes = requiredRoutes.filter((route) => (route.startsWith("/it-services/") && route !== "/it-services/") || (route.startsWith("/elv-services/") && route !== "/elv-services/"));
