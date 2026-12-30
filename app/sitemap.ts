@@ -19,7 +19,7 @@ const staticPages = [
   { path: "/insights/", updated: "2026-12-28" },
   { path: "/careers/", updated: "2026-12-23" },
   { path: "/contact/", updated: "2026-12-28" },
-  { path: "/privacy/", updated: "2026-12-23" },
+  { path: "/privacy/", updated: "2026-12-30" },
   { path: "/terms/", updated: "2026-12-23" },
 ];
 /** All article titles were rewritten on this date, so no article is older than this. */

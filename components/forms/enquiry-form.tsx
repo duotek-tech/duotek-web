@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { carePlanBySlug } from "@/content/care-plans";
 import { navigationServices } from "@/content/navigation-services";
 import { trackEvent } from "@/lib/analytics";
+import { deliverEnquiry } from "@/lib/enquiry-delivery";
 
 type FormKind = "enquiry" | "survey";
 
@@ -54,9 +55,7 @@ export function EnquiryForm({ initialService = "", initialServiceCategory = "", 
     const formData = new FormData(form);
     const serviceInterest = String(formData.get("service") ?? service).trim();
     try {
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData, headers: { Accept: "application/json" } });
-      const result = await response.json() as { success?: boolean; message?: string };
-      if (!response.ok || !result.success) throw new Error(result.message || "Please try again or contact our team directly.");
+      await deliverEnquiry(formData);
       trackEvent("generate_lead", {
         form_location: window.location.pathname,
         form_name: "project_enquiry",
