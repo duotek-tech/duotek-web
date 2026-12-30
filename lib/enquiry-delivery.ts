@@ -6,9 +6,17 @@ async function confirmed(response: Response) {
   if (!response.ok || !result.success) throw new Error("The enquiry was not accepted.");
 }
 
+/** Names the website that brought the visitor here, when the browser tells it. It needs no cookies. */
+function cameFrom() {
+  try {
+    const { hostname } = new URL(document.referrer);
+    return hostname && hostname !== window.location.hostname ? ` (came from ${hostname})` : "";
+  } catch { return ""; }
+}
+
 /** Sends an enquiry by email and to the sheet. One confirmed delivery is enough, so one broken service never loses an enquiry. */
 export function deliverEnquiry(form: FormData) {
-  const row = new URLSearchParams({ website: window.location.hostname, page: window.location.pathname });
+  const row = new URLSearchParams({ website: window.location.hostname, page: window.location.pathname + cameFrom() });
   for (const field of ["name", "email", "phone", "service", "message"]) row.set(field, String(form.get(field) ?? "").slice(0, 5000));
   const deliveries = [
     fetch("https://api.web3forms.com/submit", { method: "POST", body: form, headers: { Accept: "application/json" } }),
