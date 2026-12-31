@@ -13,6 +13,7 @@ const usedImages = new Set([
   "duotek-logo-light.webp", "duotek-logo-transparent.webp", "hero-workspace-v2.webp", "industry-commercial-building.webp", "industry-healthcare.webp", "industry-logistics.webp", "industry-office.webp", "og-duotek-share.jpg",
   "project-finovision-website.webp",
   "service-amc-v2.webp", "service-amc.webp", "service-automation-v2.webp", "service-cabling.webp", "service-cloud.webp", "service-infrastructure-hero.webp", "service-security-v2.webp", "service-security.webp", "service-software-v2.webp", "service-software.webp", "service-telephony.webp", "telephony-options/telephony-03.webp",
+  "work-labelled-patch-panels.webp", "work-switches-patch-panels.webp",
 ]);
 async function pruneImages(folder = path.join(publicDir, "images"), prefix = "") {
   for (const entry of await readdir(folder, { withFileTypes: true })) {

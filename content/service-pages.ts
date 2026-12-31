@@ -30,10 +30,10 @@ const serviceVisuals: Record<string, { image: string; alt: string }> = {
   K: { image: "/images/industry-logistics.webp", alt: "Commercial network infrastructure supporting a facility" },
 };
 
-const serviceSecondaryVisuals: Record<string, { secondaryImage: string; secondaryAlt: string }> = {
+const serviceSecondaryVisuals: Record<string, { secondaryImage: string; secondaryAlt: string; secondaryCaption?: string }> = {
   A: { secondaryImage: "/images/service-infrastructure-hero.webp", secondaryAlt: "A separate view of commercial server infrastructure" },
-  B: { secondaryImage: "/images/service-infrastructure-hero.webp", secondaryAlt: "Network equipment room supporting structured cabling" },
-  C: { secondaryImage: "/images/service-cabling.webp", secondaryAlt: "Patch panels and organized data cabling" },
+  B: { secondaryImage: "/images/work-labelled-patch-panels.webp", secondaryAlt: "Patch panels with printed labels and white network cables in a rack", secondaryCaption: "Labelled patch panels from one of our jobs." },
+  C: { secondaryImage: "/images/work-switches-patch-panels.webp", secondaryAlt: "Rack with two network switches, three patch panels and cable managers", secondaryCaption: "A rack from one of our jobs, with patch panels, switches and cable managers." },
   D: { secondaryImage: "/images/telephony-options/telephony-03.webp", secondaryAlt: "Business communication equipment" },
   E: { secondaryImage: "/images/service-telephony.webp", secondaryAlt: "Office IP telephony system" },
   F: { secondaryImage: "/images/industry-commercial-building.webp", secondaryAlt: "Commercial premises for surveillance planning" },
@@ -41,7 +41,7 @@ const serviceSecondaryVisuals: Record<string, { secondaryImage: string; secondar
   H: { secondaryImage: "/images/industry-office.webp", secondaryAlt: "Office environment for smart control planning" },
   I: { secondaryImage: "/images/service-amc-v2.webp", secondaryAlt: "Enterprise infrastructure in a managed IT environment" },
   J: { secondaryImage: "/images/service-software.webp", secondaryAlt: "Business software and cloud workspace" },
-  K: { secondaryImage: "/images/service-infrastructure-hero.webp", secondaryAlt: "Enterprise networking equipment in a commercial facility" },
+  K: { secondaryImage: "/images/work-switches-patch-panels.webp", secondaryAlt: "Two network switches connected to patch panels in a rack", secondaryCaption: "Switches and patch panels from one of our jobs." },
 };
 
 const serviceFaqs: Record<string, Array<{ question: string; answer: string }>> = {
@@ -173,6 +173,14 @@ export const services = allServicesCatalog.map((service) => {
   if (!path || !additional || !visual || !secondaryVisual || !faqs || !enquiry || !navigationEntry) throw new Error(`Missing service page data for ${service.code}`);
   return { ...service, ...additional, ...visual, ...secondaryVisual, faqs, enquiryDetails: enquiry, enquiryName: navigationEntry.title, topic: navigationEntry.topic, path, slug: path.split("/").filter(Boolean).at(-1)! };
 });
+
+/** Services that are often planned together. A page without an entry shows the first three services of its group. */
+export const relatedServiceCodes: Record<string, string[]> = {
+  B: ["C", "K", "F", "G", "D", "E"],
+  F: ["G", "B", "C"],
+  G: ["F", "B", "C"],
+  H: ["G", "F", "B"],
+};
 
 export type ServicePage = (typeof services)[number];
 export const itServices = services.filter((service) => service.practice === "IT Services");
