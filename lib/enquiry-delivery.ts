@@ -1,3 +1,5 @@
+import { campaignName } from "@/lib/campaign";
+
 /** Address of the Google Sheet script that saves every enquiry and mails it to sales (it ends with /exec). */
 const sheetUrl = "https://script.google.com/macros/s/AKfycbyc0VYhFOqkodzfkvNZtUHGO7rGOXL-ZHBbFh49ZEnkLWtJZcZ1ghMaiFB1QpO_Aq68cw/exec";
 
@@ -6,12 +8,14 @@ async function confirmed(response: Response) {
   if (!response.ok || !result.success) throw new Error("The enquiry was not accepted.");
 }
 
-/** Names the website that brought the visitor here, when the browser tells it. It needs no cookies. */
+/** Names the website and the marked link (ad, post or listing) that brought the visitor here, when we know them. It needs no cookies. */
 function cameFrom() {
-  try {
-    const { hostname } = new URL(document.referrer);
-    return hostname && hostname !== window.location.hostname ? ` (came from ${hostname})` : "";
-  } catch { return ""; }
+  let website = "";
+  try { website = new URL(document.referrer).hostname; } catch { /* opened directly */ }
+  const notes = [];
+  if (website && website !== window.location.hostname) notes.push(`came from ${website}`);
+  if (campaignName()) notes.push(`link: ${campaignName()}`);
+  return notes.length ? ` (${notes.join(", ")})` : "";
 }
 
 /** Sends an enquiry by email and to the sheet. One confirmed delivery is enough, so one broken service never loses an enquiry. */

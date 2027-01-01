@@ -1,3 +1,4 @@
+import { adQuery } from "@/lib/campaign";
 import { site } from "@/lib/site";
 
 export type DuotekEvent = "consultation_click" | "form_start" | "generate_lead" | "careers_application_submit" | "phone_click" | "whatsapp_click" | "email_click" | "software_outbound_click";
@@ -35,7 +36,7 @@ export function trackPageView(pathname: string) {
   }
   window.gtag("event", "page_view", {
     page_title: document.title,
-    page_location: `${window.location.origin}${pathname}`,
+    page_location: `${window.location.origin}${pathname}${previousPath ? "" : adQuery()}`,
     page_path: pathname,
     page_referrer: previousPath ? `${window.location.origin}${previousPath}` : externalReferrer,
   });
